@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "p03_fulfillment_sla",
   "position": {
-    "x": 20,
-    "y": 378,
-    "z": 8000,
-    "height": 306,
-    "width": 400,
-    "tabOrder": 8000
+    "x": 24,
+    "y": 404,
+    "z": 7000,
+    "height": 276,
+    "width": 608,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -51,8 +51,8 @@
                 }
               },
               "queryRef": "Avg(ana_sla_simulation.late_rate_current)",
-              "nativeQueryRef": "Current SLA (3d / 5d)",
-              "displayName": "Current SLA (3d / 5d)"
+              "nativeQueryRef": "Current SLA (3d intra / 5d inter)",
+              "displayName": "Current SLA (3d intra / 5d inter)"
             },
             {
               "field": {
@@ -112,25 +112,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Q4 · Same transit, different promise: late rate under SLA scenarios (excl. Carrier_B BD/CT)'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1F2937'"
-                    }
-                  }
+                  "Value": "'Same transit, different promise: intra-city 37.4% late now, 9.3% at a 4-day SLA (excl. Carrier_B → BD/CT)'"
                 }
               }
             }
@@ -140,6 +122,88 @@
     },
     "drillFilterOtherVisuals": true,
     "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#B45309'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Avg(ana_sla_simulation.late_rate_current)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#3B6E8F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Avg(ana_sla_simulation.late_rate_if_sla_4d)"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#B8C0C8'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Avg(ana_sla_simulation.late_rate_if_sla_5d)"
+          }
+        }
+      ],
       "labels": [
         {
           "properties": {
@@ -147,6 +211,13 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }

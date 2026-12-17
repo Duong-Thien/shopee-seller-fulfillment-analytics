@@ -40,9 +40,9 @@ table ana_carrier_weekly
 
 	column late_rate
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: 6b5201da-2098-409c-a251-1e87968544e1
-		summarizeBy: sum
 		sourceColumn: late_rate
 
 		annotation SummarizationSetBy = Automatic
@@ -60,9 +60,9 @@ table ana_carrier_weekly
 
 	column transit_p50_h
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0
 		lineageTag: 2d30e943-433b-4f58-ac6e-aa963f7b673b
-		summarizeBy: sum
 		sourceColumn: transit_p50_h
 
 		annotation SummarizationSetBy = Automatic
@@ -71,9 +71,9 @@ table ana_carrier_weekly
 
 	column transit_p90_h
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0
 		lineageTag: 7a5defe8-b1af-44a7-82b8-5269f6343558
-		summarizeBy: sum
 		sourceColumn: transit_p90_h
 
 		annotation SummarizationSetBy = Automatic

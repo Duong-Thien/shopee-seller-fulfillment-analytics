@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "p03_fulfillment_weekly",
   "position": {
-    "x": 20,
-    "y": 68,
-    "z": 4000,
+    "x": 24,
+    "y": 88,
+    "z": 5000,
     "height": 300,
-    "width": 800,
-    "tabOrder": 4000
+    "width": 608,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "lineChart",
@@ -104,25 +104,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Q5 · Late rate by order week × carrier — Carrier_B breaks in the week of 30/03 (first late orders 01/04)'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1F2937'"
-                    }
-                  }
+                  "Value": "'Carrier_B jumps from ~4% to 34–42% late in the week of 30/03; A and SPX stay near 5–10%'"
                 }
               }
             }
@@ -130,7 +112,160 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#B45309'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "ana_carrier_weekly"
+                          }
+                        },
+                        "Property": "carrier"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Carrier_B_SIM'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#3B6E8F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "ana_carrier_weekly"
+                          }
+                        },
+                        "Property": "carrier"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Carrier_A_SIM'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#B8C0C8'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "ana_carrier_weekly"
+                          }
+                        },
+                        "Property": "carrier"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'SPX_SIM'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
   },
   "filterConfig": {
     "filters": [

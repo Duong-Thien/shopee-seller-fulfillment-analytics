@@ -108,12 +108,12 @@ table ana_cash_reconciliation
 
 		annotation SummarizationSetBy = Automatic
 
-	column due_not_charged_vnd
+	column not_collected_vnd
 		dataType: int64
 		formatString: #,0
 		lineageTag: 8f85676b-02ae-4426-8aed-c9c7dfbd3d3c
 		summarizeBy: sum
-		sourceColumn: due_not_charged_vnd
+		sourceColumn: not_collected_vnd
 
 		annotation SummarizationSetBy = Automatic
 

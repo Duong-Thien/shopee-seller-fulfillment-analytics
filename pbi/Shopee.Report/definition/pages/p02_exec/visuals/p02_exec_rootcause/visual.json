@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "p02_exec_rootcause",
   "position": {
-    "x": 600,
-    "y": 166,
-    "z": 13000,
-    "height": 300,
-    "width": 660,
-    "tabOrder": 13000
+    "x": 648,
+    "y": 188,
+    "z": 14000,
+    "height": 262,
+    "width": 608,
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -23,12 +23,12 @@
                       "Entity": "ana_late_root_cause"
                     }
                   },
-                  "Property": "root_cause"
+                  "Property": "Cause"
                 }
               },
-              "queryRef": "ana_late_root_cause.root_cause",
-              "nativeQueryRef": "Root cause",
-              "displayName": "Root cause"
+              "queryRef": "ana_late_root_cause.Cause",
+              "nativeQueryRef": "Cause",
+              "displayName": "Cause"
             }
           ]
         },
@@ -50,6 +50,25 @@
               "displayName": "Late orders"
             }
           ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Share of Late Orders"
+                }
+              },
+              "queryRef": "_Measures.Share of Late Orders",
+              "nativeQueryRef": "Share of late orders",
+              "displayName": "Share of late orders"
+            }
+          ]
         }
       },
       "sortDefinition": {
@@ -62,7 +81,7 @@
                     "Entity": "ana_late_root_cause"
                   }
                 },
-                "Property": "root_cause"
+                "Property": "Cause"
               }
             },
             "direction": "Ascending"
@@ -85,25 +104,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Late orders by root cause — 5,041 incl. overdue backlog, each order in exactly one group'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1F2937'"
-                    }
-                  }
+                  "Value": "'Intra-city SLA and Carrier_B → BD/CT account for 73% of 5,041 late orders'"
                 }
               }
             }
@@ -113,6 +114,23 @@
     },
     "drillFilterOtherVisuals": true,
     "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#B45309'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
       "labels": [
         {
           "properties": {
@@ -122,21 +140,62 @@
                   "Value": "true"
                 }
               }
-            }
-          }
-        }
-      ],
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
+            },
+            "color": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#EE4D2D'"
+                      "Value": "'#1F2933'"
                     }
                   }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "45D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -144,5 +203,83 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "causes",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ana_late_root_cause"
+              }
+            },
+            "Property": "root_cause_code"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "ana_late_root_cause",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "root_cause_code"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'a'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'b'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'c'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'d'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

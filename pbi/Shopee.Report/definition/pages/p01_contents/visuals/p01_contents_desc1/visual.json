@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "p01_contents_desc1",
   "position": {
-    "x": 400,
-    "y": 168,
-    "z": 3000,
-    "height": 60,
-    "width": 820,
-    "tabOrder": 3000
+    "x": 304,
+    "y": 357,
+    "z": 8000,
+    "height": 26,
+    "width": 952,
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "KPIs, root cause of late orders, the two changes that avoid 73% of them.",
+                    "value": "KPIs, root causes of late orders, and the changes that avoid most of them.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "color": "#1F2937",
-                      "fontSize": "12pt"
+                      "fontSize": "11pt",
+                      "color": "#6B7280"
                     }
                   }
                 ]

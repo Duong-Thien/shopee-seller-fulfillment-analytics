@@ -16,7 +16,7 @@ Late = delivered after `promised_at`; overall late rate **10.6%** (4,985 / 46,91
 4. **Campaign days** bring 2.9× more orders per day and 2.6× more late deliveries within the same month, carrier and route type, because transit adds about 24h. Seller processing does not slow down.
 5. **Late deliveries rate 2.9★ vs 4.4★** (1–2★ share 27.5% vs 0.15%). This is an observed association, not causal.
 
-**Brief question 9 ("10 sellers + 3 routes"):** the selected 10 sellers and 3 routes avoid 1,065 late orders (21%). The two changes above avoid 3,658 (73%); doing the 10 sellers as well brings the total to 4,236 (84%), with no double counting.
+**Prioritisation (10 sellers + 3 routes):** the 10 sellers and 3 routes ranked by avoidable late orders avoid 1,065 late orders (21%). The two changes above avoid 3,658 (73%); doing the 10 sellers as well brings the total to 4,236 (84%), with no double counting.
 
 ## Pipeline
 

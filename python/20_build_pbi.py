@@ -301,8 +301,8 @@ GLOSSARY = [
     ("Cash", "Shipping Funding Gap", "SUM shipping_cost - (shipping_fee - shipping_subsidy).", "Handed-over shipments only. Shipping only; not company profit."),
     ("Analysis", "Late root cause", "Each late order (incl. overdue backlog) gets exactly one group, in priority: (a) Carrier_B to Binh Duong/Can Tho from 01/04, (b) intra-city and on time if SLA = 4 days, (c) one of 18 slow sellers and processing > overall P90, (d) campaign day, (e) other.", "5,041 late orders."),
     ("Analysis", "Slow seller", "Seller with median processing >= 18h (natural gap between 14.2h and 19.5h). 18 sellers.", "All sellers have >= 269 delivered orders (threshold 200)."),
-    ("Analysis", "Seller-avoidable late", "Late order that would be on time if the seller processed in the overall median (13.5h).", "Used to rank sellers (Q9)."),
-    ("Analysis", "Carrier-avoidable late", "Late order that would be on time if transit did not exceed normal-operations P90 (Q1 non-campaign: 65h).", "Used to rank routes (Q9)."),
+    ("Analysis", "Seller-avoidable late", "Late order that would be on time if the seller processed in the overall median (13.5h).", "Used to rank sellers."),
+    ("Analysis", "Carrier-avoidable late", "Late order that would be on time if transit did not exceed normal-operations P90 (Jan–Mar, normal days: 65h).", "Used to rank routes."),
     ("Analysis", "Wilson 95% CI", "Confidence interval for a late rate; a seller is flagged only if the lower bound exceeds the overall rate.", "Seller scorecard."),
     ("Data", "Synthetic data", "All data is simulated for training. Not real Shopee operations.", "Period 2026-01-01 to 2026-06-30; snapshot 2026-07-01 00:00 (Asia/Ho_Chi_Minh); VND."),
 ]
@@ -311,28 +311,75 @@ GLOSSARY = [
 def write_glossary_table() -> None:
     def q(s: str) -> str:
         return '"' + s.replace('"', '""') + '"'
-    rows = ",\n".join("\t\t\t\t\t{" + ", ".join([str(i + 1)] + [q(x) for x in r]) + "}"
+    # Area sắp theo thứ tự xuất hiện trong GLOSSARY (Volume → Fulfillment → Customer → Cash → Analysis → Data)
+    area_order = {a: i + 1 for i, a in enumerate(dict.fromkeys(r[0] for r in GLOSSARY))}
+    rows = ",\n".join("\t\t\t\t\t{" + ", ".join([str(i + 1), str(area_order[r[0]])] + [q(x) for x in r]) + "}"
                       for i, r in enumerate(GLOSSARY))
-    cols = [("Order", "int64"), ("Area", "string"), ("Metric", "string"), ("Definition", "string"),
-            ("Scope", "string")]
+    cols = [("Order", "int64"), ("AreaOrder", "int64"), ("Area", "string"), ("Metric", "string"),
+            ("Definition", "string"), ("Scope", "string")]
+    sort_by = {"Area": "AreaOrder", "Metric": "Order"}
     lines = ["table Glossary", f"\tlineageTag: {tag('table', 'Glossary')}", ""]
     for c, t in cols:
-        lines += [f"\tcolumn {c}", f"\t\tdataType: {t}", f"\t\tlineageTag: {tag('Glossary', c)}",
+        extra = ([f"\t\tsortByColumn: {sort_by[c]}"] if c in sort_by else []) + \
+                (["\t\tisHidden"] if c in ("Order", "AreaOrder") else [])
+        lines += [f"\tcolumn {c}", f"\t\tdataType: {t}", *extra, f"\t\tlineageTag: {tag('Glossary', c)}",
                   "\t\tsummarizeBy: none", f"\t\tsourceColumn: [{c}]", "",
                   "\t\tannotation SummarizationSetBy = Automatic", ""]
     lines += ["\tpartition Glossary = calculated", "\t\tmode: import", "\t\tsource =",
               "\t\t\t\tDATATABLE (",
-              '\t\t\t\t\t"Order", INTEGER, "Area", STRING, "Metric", STRING, "Definition", STRING, "Scope", STRING,',
+              '\t\t\t\t\t"Order", INTEGER, "AreaOrder", INTEGER, "Area", STRING, "Metric", STRING, '
+              '"Definition", STRING, "Scope", STRING,',
               "\t\t\t\t\t{", rows, "\t\t\t\t\t}", "\t\t\t\t)", ""]
     (TABLES / "Glossary.tmdl").write_text("\n".join(lines), encoding="utf-8")
     print(f"[model] Glossary: {len(GLOSSARY)} rows")
+
+
+def ensure_column(table: str, col: str, dtype: str, fmt: str) -> None:
+    """Thêm vào TMDL cột mới mà 10_analysis.py đã thêm vào bảng BQ."""
+    f = TABLES / f"{table}.tmdl"
+    s = f.read_text(encoding="utf-8")
+    if any(n == col for _, _, n in column_blocks(s)):
+        return
+    block = (f"\tcolumn {col}\n\t\tdataType: {dtype}\n\t\tformatString: {fmt}\n\t\tlineageTag: {tag(table, col)}\n"
+             f"\t\tsummarizeBy: none\n\t\tsourceColumn: {col}\n\n\t\tannotation SummarizationSetBy = Automatic\n\n")
+    f.write_text(s.replace("\tpartition ", block + "\tpartition ", 1), encoding="utf-8")
+
+
+def rename_column(table: str, old: str, new: str) -> None:
+    f = TABLES / f"{table}.tmdl"
+    s = f.read_text(encoding="utf-8")
+    s2 = s.replace(f"\tcolumn {old}\n", f"\tcolumn {new}\n").replace(f"sourceColumn: {old}\n", f"sourceColumn: {new}\n")
+    if s2 != s:
+        f.write_text(s2, encoding="utf-8")
+
+
+NO_SUM = re.compile(r"(rate|share|pct_|_ci_|_h$|^avg_|priority_rank|row_order|sort_order|orders_per_day|"
+                    r"n_late_avoidable)")
+
+
+def no_summarize_ana() -> None:
+    """Cột tỷ lệ/thứ hạng/giờ trong ana_* không được tự cộng (dòng Total chỉ cộng cột đếm)."""
+    for f in TABLES.glob("ana_*.tmdl"):
+        s = f.read_text(encoding="utf-8")
+        for _, _, col in column_blocks(s):
+            if NO_SUM.search(col):
+                set_column_prop(f.stem, col, "summarizeBy: none", "summarizeBy")
 
 
 def build_model() -> None:
     clean_auto_date()
     write_relationships()
     mark_date_table()
+    rename_column("ana_cash_reconciliation", "due_not_charged_vnd", "not_collected_vnd")
+    ensure_column("ana_q9_scenarios", "row_order", "int64", "0")
     format_ana_columns()
+    set_column_prop("ana_seller_scorecard", "priority_rank", "formatString: 0", "formatString")
+    set_column_prop("ana_route_scorecard", "priority_rank", "formatString: 0", "formatString")
+    no_summarize_ana()
+    add_calc_column("ana_late_root_cause", "Cause",
+                    'SWITCH ( ana_late_root_cause[root_cause_code], "a", "Carrier_B → Binh Duong/Can Tho (from 01/04)", '
+                    '"b", "Intra-city SLA 3 days", "c", "18 slow sellers, processing > P90", "d", "Campaign day", "Other" )')
+    set_column_prop("ana_late_root_cause", "Cause", "sortByColumn: sort_order", "sortByColumn")
     add_calc_column("ana_campaign_month", "Day Type",
                     'IF ( ana_campaign_month[is_campaign], "Campaign day", "Normal day" )')
     add_calc_column("ana_campaign_late", "Day Type",
@@ -360,9 +407,51 @@ VC_SCHEMA = SCHEMA + "visualContainer/2.6.0/schema.json"
 PAGE_SCHEMA = SCHEMA + "page/2.1.0/schema.json"
 PAGES_SCHEMA = SCHEMA + "pagesMetadata/1.0.0/schema.json"
 
+# ---- design tokens
 W, H = 1280, 720
-INK, MUTED, ACCENT, BG_SOFT = "#1F2937", "#6B7280", "#EE4D2D", "#F3F4F6"
+MARGIN, GAP = 24, 16
+COL_W = (W - 2 * MARGIN - GAP) // 2          # 608: lưới 2 cột
+X1, X2 = MARGIN, MARGIN + COL_W + GAP        # 24, 648
+FULL_W = W - 2 * MARGIN                      # 1232
+TOP = 88                                     # dưới tiêu đề + phụ đề
+BOTTOM = 680                                 # trên footer
+INK, MUTED, FAINT = "#1F2933", "#6B7280", "#9CA3AF"
+BORDER, GRID = "#E5E7EB", "#EEF0F2"
+PRIMARY, COMPARE, ISSUE = "#3B6E8F", "#B8C0C8", "#B45309"
+FONT, FONT_SB = "Segoe UI", "Segoe UI Semibold"
 FOOTER = "Synthetic simulated data — not real Shopee operations · Period 01/01–30/06/2026 · Snapshot 01/07/2026 00:00 · VND"
+THEME_NAME = "ShopeeAnalytics"
+
+THEME = {
+    "name": THEME_NAME,
+    "dataColors": [PRIMARY, COMPARE, ISSUE, "#7FA3BC", MUTED, "#D9DEE3", "#5B8DB0", "#E0A36B"],
+    "background": "#FFFFFF", "foreground": INK, "tableAccent": PRIMARY,
+    "textClasses": {
+        "title": {"fontFace": FONT_SB, "fontSize": 11, "color": INK},
+        "header": {"fontFace": FONT_SB, "fontSize": 10, "color": INK},
+        "label": {"fontFace": FONT, "fontSize": 10, "color": INK},
+        "callout": {"fontFace": FONT_SB, "fontSize": 22, "color": INK},
+    },
+    "visualStyles": {
+        "*": {"*": {
+            "background": [{"show": True, "color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
+            "border": [{"show": True, "color": {"solid": {"color": BORDER}}, "radius": 4}],
+            "dropShadow": [{"show": False}],
+            "title": [{"show": True, "fontFamily": FONT_SB, "fontSize": 11, "fontColor": {"solid": {"color": INK}}}],
+            "valueAxis": [{"gridlineColor": {"solid": {"color": GRID}}, "labelColor": {"solid": {"color": MUTED}},
+                           "fontSize": 9, "titleColor": {"solid": {"color": MUTED}}}],
+            "categoryAxis": [{"gridlineColor": {"solid": {"color": GRID}}, "labelColor": {"solid": {"color": MUTED}},
+                              "fontSize": 9, "titleColor": {"solid": {"color": MUTED}}}],
+            "legend": [{"labelColor": {"solid": {"color": MUTED}}, "fontSize": 9}],
+            "padding": [{"top": 8, "bottom": 8, "left": 10, "right": 10}],
+        }},
+        "page": {"*": {"background": [{"color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
+                       "outspace": [{"color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}]}},
+        "textbox": {"*": {"border": [{"show": False}], "background": [{"show": False}],
+                          "padding": [{"top": 0, "bottom": 0, "left": 0, "right": 0}]}},
+        "actionButton": {"*": {"border": [{"show": False}], "background": [{"show": False}]}},
+    },
+}
 
 
 def lit(v) -> dict:
@@ -371,6 +460,14 @@ def lit(v) -> dict:
     if isinstance(v, (int, float)):
         return {"expr": {"Literal": {"Value": f"{v}D"}}}
     return {"expr": {"Literal": {"Value": "'" + str(v).replace("'", "''") + "'"}}}
+
+
+def litL(v: int) -> dict:
+    return {"expr": {"Literal": {"Value": f"{v}L"}}}
+
+
+def solid(color: str) -> dict:
+    return {"solid": {"color": lit(color)}}
 
 
 def M(name: str) -> dict:
@@ -403,16 +500,37 @@ def proj(f: dict, display: str | None = None) -> dict:
     return p
 
 
-def title_obj(text: str, size: int = 11) -> dict:
-    return {"title": [{"properties": {"show": lit(True), "text": lit(text), "fontSize": lit(size),
-                                      "fontColor": {"solid": {"color": lit(INK)}}}}]}
+def color_by(table: str, col: str, mapping: dict[str, str]) -> list[dict]:
+    """dataPoint: màu theo giá trị của category/series."""
+    return [{"properties": {"fill": solid(c)},
+             "selector": {"data": [{"scopeId": {"Comparison": {
+                 "ComparisonKind": 0, "Left": C(table, col),
+                 "Right": {"Literal": {"Value": "'" + v + "'"}}}}}]}} for v, c in mapping.items()]
+
+
+def color_measures(mapping: dict[str, str]) -> list[dict]:
+    """dataPoint: màu cho từng series là measure/aggregation (selector metadata = queryRef)."""
+    return [{"properties": {"fill": solid(c)}, "selector": {"metadata": q}} for q, c in mapping.items()]
+
+
+NO_AXIS_TITLES = {"valueAxis": [{"properties": {"showAxisTitle": lit(False)}}],
+                  "categoryAxis": [{"properties": {"showAxisTitle": lit(False)}}]}
+NO_TOTALS = {"total": [{"properties": {"totals": lit(False)}}]}
+
+
+def run(text: str, size: int = 10, color: str = INK, bold: bool = False, italic: bool = False) -> dict:
+    st = {"fontFamily": FONT_SB if bold else FONT, "fontSize": f"{size}pt", "color": color}
+    if italic:
+        st["fontStyle"] = "italic"
+    return {"value": text, "textStyle": st}
 
 
 class Page:
     def __init__(self, name: str, display: str):
         self.name, self.display, self.visuals, self.z = name, display, [], 0
 
-    def add(self, vid: str, x, y, w, h, visual: dict, filters: dict | None = None, how: str | None = None):
+    def add(self, vid, x, y, w, h, visual: dict, filters: dict | None = None, how: str | None = None):
+        assert x + w <= W and y + h <= H, f"{self.name}/{vid} nằm ngoài trang"
         self.z += 1
         vc = {"$schema": VC_SCHEMA, "name": f"{self.name}_{vid}",
               "position": {"x": x, "y": y, "z": self.z * 1000, "height": h, "width": w, "tabOrder": self.z * 1000},
@@ -423,29 +541,27 @@ class Page:
             vc["howCreated"] = how
         self.visuals.append(vc)
 
-    # ---- visual builders
-    def text(self, vid, x, y, w, h, paragraphs: list[list[tuple[str, dict]]], bg: str | None = None):
-        paras = []
-        for runs in paragraphs:
-            paras.append({"textRuns": [{"value": t, "textStyle": {"fontFamily": "Segoe UI", "color": INK,
-                                                                   "fontSize": "11pt", **st}} for t, st in runs]})
-        vis = {"visualType": "textbox", "objects": {"general": [{"properties": {"paragraphs": paras}}]},
+    def text(self, vid, x, y, w, h, paragraphs: list[list[dict]], boxed: bool = False):
+        vis = {"visualType": "textbox",
+               "objects": {"general": [{"properties": {"paragraphs": [{"textRuns": r} for r in paragraphs]}}]},
                "drillFilterOtherVisuals": True}
-        if bg:
-            vis["visualContainerObjects"] = {"background": [{"properties": {"show": lit(True),
-                                                                            "color": {"solid": {"color": lit(bg)}},
-                                                                            "transparency": lit(0)}}]}
+        if boxed:   # khung giống card (theme tắt viền textbox mặc định)
+            vis["visualContainerObjects"] = {
+                "border": [{"properties": {"show": lit(True), "color": solid(BORDER), "radius": lit(4)}}],
+                "padding": [{"properties": {"top": lit(14), "bottom": lit(14), "left": lit(16), "right": lit(16)}}]}
         self.add(vid, x, y, w, h, vis)
 
-    def card(self, vid, x, y, w, h, measure: str, label: str):
+    def card(self, vid, x, y, w, h, measure: str, label: str, units: int | None = None, precision: int | None = None):
+        lab = {"fontSize": lit(20), "color": solid(INK), "fontFamily": lit(FONT_SB)}
+        if units:
+            lab["labelDisplayUnits"] = lit(units)
+        if precision is not None:
+            lab["labelPrecision"] = litL(precision)
         self.add(vid, x, y, w, h, {
             "visualType": "card",
             "query": {"queryState": {"Values": {"projections": [proj(M(measure), label)]}}},
-            "objects": {"labels": [{"properties": {"fontSize": lit(20), "color": {"solid": {"color": lit(INK)}}}}],
-                        "categoryLabels": [{"properties": {"show": lit(True), "fontSize": lit(9)}}]},
-            "visualContainerObjects": {"background": [{"properties": {"show": lit(True),
-                                                                      "color": {"solid": {"color": lit(BG_SOFT)}},
-                                                                      "transparency": lit(0)}}]},
+            "objects": {"labels": [{"properties": lab}],
+                        "categoryLabels": [{"properties": {"show": lit(True), "fontSize": lit(9), "color": solid(MUTED)}}]},
             "drillFilterOtherVisuals": True})
 
     def chart(self, vid, x, y, w, h, vtype: str, roles: dict[str, list[dict]], title: str,
@@ -453,35 +569,41 @@ class Page:
         q = {"queryState": {r: {"projections": ps} for r, ps in roles.items()}}
         if sort:
             q["sortDefinition"] = {"sort": [{"field": f, "direction": d} for f, d in sort], "isDefaultSort": False}
-        vis = {"visualType": vtype, "query": q, "visualContainerObjects": title_obj(title),
+        vis = {"visualType": vtype, "query": q,
+               "visualContainerObjects": {"title": [{"properties": {"show": lit(True), "text": lit(title)}}]},
                "drillFilterOtherVisuals": True}
         if objects:
             vis["objects"] = objects
         self.add(vid, x, y, w, h, vis, filters)
 
-    def button(self, vid, x, y, w, h, label: str, target: str, fill: str = ACCENT, color: str = "#FFFFFF"):
+    def link(self, vid, x, y, w, h, label: str, target: str, size: int = 12, color: str = PRIMARY,
+             align: str = "left"):
+        """Nút điều hướng dạng link chữ: không nền, không viền."""
         self.add(vid, x, y, w, h, {
             "visualType": "actionButton",
             "objects": {
                 "icon": [{"properties": {"shapeType": lit("blank")}, "selector": {"id": "default"}}],
                 "text": [{"properties": {"show": lit(True)}},
-                         {"properties": {"text": lit(label), "fontColor": {"solid": {"color": lit(color)}},
-                                         "fontSize": lit(12), "bold": lit(True)},
+                         {"properties": {"text": lit(label), "fontColor": solid(color), "fontSize": lit(size),
+                                         "fontFamily": lit(FONT_SB), "horizontalAlignment": lit(align)},
                           "selector": {"id": "default"}}],
-                "fill": [{"properties": {"show": lit(True)}},
-                         {"properties": {"fillColor": {"solid": {"color": lit(fill)}}, "transparency": lit(0)},
-                          "selector": {"id": "default"}}],
+                "fill": [{"properties": {"show": lit(False)}}],
+                "outline": [{"properties": {"show": lit(False)}}],
             },
             "visualContainerObjects": {"visualLink": [{"properties": {
                 "show": lit(True), "type": lit("PageNavigation"), "navigationSection": lit(target)}}]},
             "drillFilterOtherVisuals": True}, how="InsertVisualButton")
 
-    def chrome(self, title: str, subtitle: str, home: bool = True):
-        self.text("hdr", 20, 8, 1080, 52, [[(title, {"fontSize": "20pt", "fontWeight": "bold"})],
-                                           [(subtitle, {"fontSize": "10pt", "color": MUTED})]])
-        if home:
-            self.button("home", 1130, 14, 130, 34, "← Contents", "p01_contents", fill=INK)
-        self.text("footer", 20, 692, 1240, 24, [[(FOOTER, {"fontSize": "9pt", "color": MUTED, "fontStyle": "italic"})]])
+    def chrome(self, title: str, subtitle: str):
+        # tiêu đề và phụ đề tách 2 textbox, đủ chiều cao để không bị cắt chữ
+        self.text("title", X1, 14, 1080, 36, [[run(title, 20, bold=True)]])
+        self.text("subtitle", X1, 52, FULL_W, 26, [[run(subtitle, 10, MUTED)]])
+        self.link("home", W - MARGIN - 120, 18, 120, 26, "← Contents", "p01_contents", size=9, color=MUTED,
+                  align="right")
+        self.footer()
+
+    def footer(self):
+        self.text("footer", X1, 694, FULL_W, 18, [[run(FOOTER, 8, FAINT, italic=True)]])
 
     def write(self, root: pathlib.Path):
         d = root / self.name
@@ -496,190 +618,262 @@ class Page:
             (vd / "visual.json").write_text(json.dumps(v, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-def cat_filter(name: str, table: str, col: str, value_literal: str) -> dict:
-    return {"filters": [{"name": name, "field": C(table, col), "type": "Categorical", "filter": {
-        "Version": 2, "From": [{"Name": "t", "Entity": table, "Type": 0}],
-        "Where": [{"Condition": {"In": {
-            "Expressions": [{"Column": {"Expression": {"SourceRef": {"Source": "t"}}, "Property": col}}],
-            "Values": [[{"Literal": {"Value": value_literal}}]]}}}]}}]}
+def tcol(col: str) -> dict:
+    return {"Column": {"Expression": {"SourceRef": {"Source": "t"}}, "Property": col}}
+
+
+def where_filter(name: str, table: str, col: str, condition: dict, ftype: str = "Categorical") -> dict:
+    return {"name": name, "field": C(table, col), "type": ftype, "filter": {
+        "Version": 2, "From": [{"Name": "t", "Entity": table, "Type": 0}], "Where": [{"Condition": condition}]}}
+
+
+def in_filter(name: str, table: str, col: str, values: list[str]) -> dict:
+    return {"filters": [where_filter(name, table, col, {"In": {
+        "Expressions": [tcol(col)], "Values": [[{"Literal": {"Value": v}}] for v in values]}})]}
 
 
 def date_range_filter(name: str, table: str, col: str, start: str, end_excl: str) -> dict:
-    colref = {"Column": {"Expression": {"SourceRef": {"Source": "t"}}, "Property": col}}
-    return {"filters": [{"name": name, "field": C(table, col), "type": "Advanced", "filter": {
-        "Version": 2, "From": [{"Name": "t", "Entity": table, "Type": 0}],
-        "Where": [{"Condition": {"And": {
-            "Left": {"Comparison": {"ComparisonKind": 2, "Left": colref,
-                                    "Right": {"Literal": {"Value": f"datetime'{start}T00:00:00'"}}}},
-            "Right": {"Comparison": {"ComparisonKind": 3, "Left": colref,
-                                     "Right": {"Literal": {"Value": f"datetime'{end_excl}T00:00:00'"}}}}}}}]}}]}
+    def cmp(kind: int, d: str) -> dict:
+        return {"Comparison": {"ComparisonKind": kind, "Left": tcol(col),
+                               "Right": {"Literal": {"Value": f"datetime'{d}T00:00:00'"}}}}
+    return {"filters": [where_filter(name, table, col, {"And": {"Left": cmp(2, start), "Right": cmp(3, end_excl)}},
+                                     "Advanced")]}
 
 
-def build_pages() -> list[Page]:
-    pages = []
+CARRIER_COLORS = {"Carrier_B_SIM": ISSUE, "Carrier_A_SIM": PRIMARY, "SPX_SIM": COMPARE}
+SELLER_COLORS = {"Slow processing (18)": ISSUE, "Normal (132)": COMPARE}
 
-    # ---- 1. Contents -------------------------------------------------------------------
+
+def page_contents() -> Page:
     p = Page("p01_contents", "Contents")
-    p.text("hdr", 60, 40, 1160, 90, [
-        [("Shopee Seller Performance & Fulfillment — H1 2026", {"fontSize": "24pt", "fontWeight": "bold"})],
-        [("For Head of Operations, Seller Management and Commercial. Late deliveries, sellers, carriers, "
-          "campaigns and cash. Each page answers questions from the brief.", {"fontSize": "11pt", "color": MUTED})]])
-    nav = [("p02_exec", "Executive overview", "KPIs, root cause of late orders, the two changes that avoid 73% of them."),
-           ("p03_fulfillment", "Fulfillment", "Q4–Q5: late rate by week × carrier (Carrier_B break on 01/04), route heatmap, SLA simulation."),
-           ("p04_seller", "Seller", "Q3, Q9: sellers by volume vs late rate (min sample, Wilson CI), the 10 sellers to act on."),
-           ("p05_campaign_cash", "Campaign & cash", "Q2, Q7: campaign vs normal days in the same month and carrier; GMV → cash reconciliation."),
-           ("p06_glossary", "Glossary", "Definition, numerator/denominator and scope of every metric; limitations.")]
+    p.text("title", X1, 24, FULL_W, 40, [[run("Shopee Seller Performance & Fulfillment — H1 2026", 22, bold=True)]])
+    p.text("subtitle", X1, 68, FULL_W, 26, [[run(
+        "Late deliveries, sellers, carriers, campaigns and cash, for Head of Operations, Seller Management and Commercial.",
+        11, MUTED)]])
+    hw = (FULL_W - 2 * GAP) // 3
+    heads = [("73%", "of late orders avoided by two changes: move Carrier_B off routes to Binh Duong/Can Tho, "
+                     "and set the intra-city delivery promise to 4 days."),
+             ("10.6% → 6.1%", "overall late rate if the intra-city promise moves from 3 to 4 days. Intra- and "
+                              "inter-city transit are the same (median ~50h)."),
+             ("93%", "of Carrier_B orders to Binh Duong/Can Tho delivered late since 01/04, up from 6–7% before.")]
+    for i, (num, cap) in enumerate(heads):
+        p.text(f"head{i+1}", X1 + i * (hw + GAP), 116, hw, 170,
+               [[run(num, 34, ISSUE, bold=True)], [run(cap, 11, INK)]], boxed=True)
+    p.text("pages_hdr", X1, 314, FULL_W, 28, [[run("Pages", 13, bold=True)]])
+    nav = [("p02_exec", "Executive overview", "KPIs, root causes of late orders, and the changes that avoid most of them."),
+           ("p03_fulfillment", "Fulfillment", "Late rate by week and carrier, origin × destination heatmap, SLA scenarios."),
+           ("p04_seller", "Seller", "Volume vs late rate for every seller, and the 10 sellers to act on."),
+           ("p05_campaign_cash", "Campaign & cash", "Campaign vs normal days within the same month; GMV to cash reconciliation."),
+           ("p06_glossary", "Glossary", "Definition and scope of every metric; limitations.")]
     for i, (target, label, desc) in enumerate(nav):
-        y = 160 + i * 96
-        p.button(f"nav{i+1}", 80, y, 300, 70, label, target)
-        p.text(f"desc{i+1}", 400, y + 8, 820, 60, [[(desc, {"fontSize": "12pt"})]])
-    p.text("footer", 20, 692, 1240, 24, [[(FOOTER, {"fontSize": "9pt", "color": MUTED, "fontStyle": "italic"})]])
-    pages.append(p)
+        y = 350 + i * 52
+        p.link(f"nav{i+1}", X1, y, 260, 34, label + " →", target, size=12)
+        p.text(f"desc{i+1}", X1 + 280, y + 7, FULL_W - 280, 26, [[run(desc, 11, MUTED)]])
+    p.footer()
+    return p
 
-    # ---- 2. Executive ------------------------------------------------------------------
+
+def page_exec() -> Page:
     p = Page("p02_exec", "Executive overview")
-    p.chrome("Executive overview", "Whole period, all orders unless stated. On-time rate by delivery date; other KPIs by order date.")
-    cards = [("Orders Placed", "Orders placed"), ("Delivered GMV", "Delivered GMV (VND)"),
-             ("Delivered AOV", "Delivered AOV (VND)"), ("On-time Delivery Rate", "On-time delivery"),
-             ("Cancellation Rate", "Cancellation rate"), ("Net Captured Cash", "Net captured cash (VND)"),
-             ("Average Review", "Average review"), ("30-day Repeat Rate", "30-day repeat")]
-    for i, (m, lbl) in enumerate(cards):
-        p.card(f"card{i+1}", 20 + i * 155, 68, 148, 86, m, lbl)
-    p.text("headlines", 20, 166, 560, 300, [
-        [("Two changes avoid 73% of late orders", {"fontSize": "15pt", "fontWeight": "bold", "color": ACCENT})],
-        [("Moving Carrier_B off routes to Binh Duong/Can Tho and setting the intra-city SLA to 4 days would avoid "
-          "3,658 of 5,041 late orders. The brief's '10 sellers + 3 routes' avoids 1,065 (21%).", {})],
-        [("", {})],
-        [("Intra-city SLA 3 → 4 days: late rate 10.6% → 6.1%", {"fontSize": "13pt", "fontWeight": "bold"})],
-        [("62% of late orders are intra-city, while intra- and inter-city transit are the same (median ~50h). "
-          "The promise is 3 days vs 5 days. Trade-off: a longer promise may lower conversion (not measurable here).", {})],
-        [("", {})],
-        [("Carrier_B to Binh Duong/Can Tho: 93% late since 01/04", {"fontSize": "13pt", "fontWeight": "bold"})],
-        [("Was 6–7% before; transit median 49h → 145h. Other carriers on the same routes ≈ 10%.", {})],
-    ])
-    p.chart("rootcause", 600, 166, 660, 300, "clusteredBarChart",
-            {"Category": [proj(C("ana_late_root_cause", "root_cause"), "Root cause")],
-             "Y": [proj(M("Late Orders (root cause)"), "Late orders")]},
-            "Late orders by root cause — 5,041 incl. overdue backlog, each order in exactly one group",
-            sort=[(C("ana_late_root_cause", "root_cause"), "Ascending")],
-            objects={"labels": [{"properties": {"show": lit(True)}}],
-                     "dataPoint": [{"properties": {"fill": {"solid": {"color": lit(ACCENT)}}}}]})
-    p.chart("trend", 20, 478, 560, 206, "lineClusteredColumnComboChart",
+    p.chrome("Executive overview",
+             "Whole period. On-time delivery by delivery date; other KPIs by order date. Late orders include overdue backlog where stated.")
+    cw = (FULL_W - 7 * GAP) // 8
+    cards = [("Orders Placed", "Orders placed", None, 0), ("Delivered GMV", "Delivered GMV (VND)", None, 2),
+             ("Delivered AOV", "Delivered AOV (VND)", 1000000, 2), ("On-time Delivery Rate", "On-time delivery", None, None),
+             ("Cancellation Rate", "Cancellation rate", None, None), ("Net Captured Cash", "Net captured cash (VND)", None, 2),
+             ("Average Review", "Average review", None, None), ("30-day Repeat Rate", "30-day repeat", None, None)]
+    for i, (m, lbl, units, prec) in enumerate(cards):
+        p.card(f"card{i+1}", X1 + i * (cw + GAP), TOP, cw, 84, m, lbl, units, prec)
+    r2, h2 = TOP + 84 + GAP, 262
+    p.text("headlines", X1, r2, COL_W, h2, [
+        [run("Two changes would avoid 73% of late orders", 13, ISSUE, bold=True)],
+        [run("Moving Carrier_B off routes to Binh Duong/Can Tho and setting the intra-city SLA to 4 days avoids "
+             "3,658 of 5,041 late orders. Acting on the top 10 sellers + 3 routes avoids 1,065 (21%).", 10)],
+        [run(" ", 6)],
+        [run("Intra-city SLA 3 → 4 days: late rate 10.6% → 6.1%", 12, bold=True)],
+        [run("62% of late orders are intra-city, while intra- and inter-city transit are the same (median ~50h). "
+             "Trade-off: a longer promise may lower conversion, which this data cannot measure.", 10)],
+        [run(" ", 6)],
+        [run("Carrier_B to Binh Duong/Can Tho: 93% late since 01/04", 12, bold=True)],
+        [run("6–7% before; median transit 49h → 145h. Other carriers on the same routes stay around 10%.", 10)],
+    ], boxed=True)
+    p.chart("rootcause", X2, r2, COL_W, h2, "clusteredBarChart",
+            {"Category": [proj(C("ana_late_root_cause", "Cause"), "Cause")],
+             "Y": [proj(M("Late Orders (root cause)"), "Late orders")],
+             "Tooltips": [proj(M("Share of Late Orders"), "Share of late orders")]},
+            "Intra-city SLA and Carrier_B → BD/CT account for 73% of 5,041 late orders",
+            sort=[(C("ana_late_root_cause", "Cause"), "Ascending")],
+            filters=in_filter("causes", "ana_late_root_cause", "root_cause_code", ["'a'", "'b'", "'c'", "'d'"]),
+            objects={"dataPoint": [{"properties": {"fill": solid(ISSUE)}}],
+                     "labels": [{"properties": {"show": lit(True), "color": solid(INK), "fontSize": lit(9)}}],
+                     "categoryAxis": [{"properties": {"showAxisTitle": lit(False), "maxMarginFactor": lit(45)}}],
+                     "valueAxis": [{"properties": {"show": lit(False), "showAxisTitle": lit(False)}}]})
+    r3 = r2 + h2 + GAP
+    h3 = BOTTOM - r3
+    p.chart("trend", X1, r3, COL_W, h3, "clusteredColumnChart",
             {"Category": [proj(C("dim_date", "year_month"), "Order month")],
-             "Y": [proj(M("Orders Placed"), "Orders placed")],
-             "Y2": [proj(M("Delivered AOV"), "Delivered AOV")]},
-            "Q1 · Orders grow +18% Jan→Jun while AOV stays flat (growth from volume)",
+             "Y": [proj(M("Orders Placed"), "Orders placed")]},
+            "Orders +18% Jan→Jun while delivered AOV stays flat at ~3.55–3.59M VND: growth comes from volume",
             sort=[(C("dim_date", "year_month"), "Ascending")],
-            filters=cat_filter("inperiod", "dim_date", "is_in_period", "true"))
-    p.chart("q9", 600, 478, 660, 206, "tableEx",
+            filters=in_filter("inperiod", "dim_date", "is_in_period", ["true"]),
+            objects={**NO_AXIS_TITLES, "dataPoint": [{"properties": {"fill": solid(PRIMARY)}}],
+                     "labels": [{"properties": {"show": lit(True), "fontSize": lit(9)}}]})
+    p.chart("scenarios", X2, r3, COL_W, h3, "tableEx",
             {"Values": [proj(C("ana_q9_scenarios", "scenario"), "Scenario"),
-                        proj(C("ana_q9_scenarios", "component"), "Component"),
-                        proj(A("ana_q9_scenarios", "n_late_avoidable"), "Late orders avoided"),
-                        proj(A("ana_q9_scenarios", "pct_of_late"), "% of 5,041")]},
-            "Q9 · Late orders avoided: brief answer vs practical recommendation")
-    pages.append(p)
+                        proj(C("ana_q9_scenarios", "component"), "Change"),
+                        proj(C("ana_q9_scenarios", "n_late_avoidable"), "Late orders avoided"),
+                        proj(C("ana_q9_scenarios", "pct_of_late"), "% of 5,041")]},
+            "Scenario B avoids 3.4× more late orders than acting on 10 sellers + 3 routes",
+            sort=[(C("ana_q9_scenarios", "scenario"), "Ascending"),
+                  (C("ana_q9_scenarios", "n_late_avoidable"), "Ascending")],
+            objects=NO_TOTALS)
+    return p
 
-    # ---- 3. Fulfillment ----------------------------------------------------------------
+
+def page_fulfillment() -> Page:
     p = Page("p03_fulfillment", "Fulfillment")
-    p.chrome("Fulfillment", "Late rate by ORDER week/month counts overdue backlog as late. Heatmap and slicers use ana_carrier_route_month.")
-    p.chart("weekly", 20, 68, 800, 300, "lineChart",
+    p.chrome("Fulfillment",
+             "Late rate by order week and by route counts overdue backlog (in transit past its promise at snapshot) as late.")
+    h1 = 300
+    p.chart("weekly", X1, TOP, COL_W, h1, "lineChart",
             {"Category": [proj(C("ana_carrier_weekly", "order_week"), "Order week")],
              "Series": [proj(C("ana_carrier_weekly", "carrier"), "Carrier")],
              "Y": [proj(M("Weekly Late Rate"), "Late rate")]},
-            "Q5 · Late rate by order week × carrier — Carrier_B breaks in the week of 30/03 (first late orders 01/04)",
+            "Carrier_B jumps from ~4% to 34–42% late in the week of 30/03; A and SPX stay near 5–10%",
             sort=[(C("ana_carrier_weekly", "order_week"), "Ascending")],
-            filters=date_range_filter("fullweeks", "ana_carrier_weekly", "order_week", "2026-01-05", "2026-06-29"))
+            filters=date_range_filter("fullweeks", "ana_carrier_weekly", "order_week", "2026-01-05", "2026-06-29"),
+            objects={**NO_AXIS_TITLES, "dataPoint": color_by("ana_carrier_weekly", "carrier", CARRIER_COLORS)})
     fill_rule = {"FillRule": {"Input": M("Route Late Rate"), "FillRule": {"linearGradient2": {
         "min": {"color": {"Literal": {"Value": "'#FFFFFF'"}}},
-        "max": {"color": {"Literal": {"Value": "'#D64550'"}}},
+        "max": {"color": {"Literal": {"Value": f"'{ISSUE}'"}}},
         "nullColoringStrategy": {"strategy": {"Literal": {"Value": "'asZero'"}}}}}}}
-    p.chart("heatmap", 840, 68, 420, 300, "pivotTable",
+    p.chart("heatmap", X2, TOP, COL_W, h1, "pivotTable",
             {"Rows": [proj(C("ana_carrier_route_month", "origin_city"), "Origin")],
              "Columns": [proj(C("ana_carrier_route_month", "delivery_city"), "Destination")],
              "Values": [proj(M("Route Late Rate"), "Late rate")]},
-            "Route heatmap · late rate origin × destination",
+            "Hot spots: the intra-city diagonal and deliveries to Binh Duong / Can Tho",
             objects={"values": [{"properties": {"backColor": {"solid": {"color": {"expr": fill_rule}}}},
                                  "selector": {"data": [{"dataViewWildcard": {"matchingOption": 1}}],
-                                              "metadata": "_Measures.Route Late Rate"}}]})
-    p.chart("slc_carrier", 840, 376, 205, 110, "slicer",
-            {"Values": [proj(C("ana_carrier_route_month", "carrier"), "Carrier (heatmap)")]}, "Carrier (heatmap)")
-    p.chart("slc_month", 1055, 376, 205, 110, "slicer",
-            {"Values": [proj(C("ana_carrier_route_month", "ordered_month"), "Order month (heatmap)")]},
-            "Order month (heatmap)")
-    p.chart("sla", 20, 378, 400, 306, "clusteredColumnChart",
+                                              "metadata": "_Measures.Route Late Rate"}},
+                                {"properties": {"fontSize": lit(9)}}],
+                     "columnHeaders": [{"properties": {"wordWrap": lit(True), "fontSize": lit(9)}}],
+                     "rowHeaders": [{"properties": {"fontSize": lit(9)}}],
+                     "columnWidth": [{"properties": {"value": lit(76)},
+                                      "selector": {"metadata": "_Measures.Route Late Rate"}}],
+                     "subTotals": [{"properties": {"rowSubtotals": lit(False), "columnSubtotals": lit(False)}}]})
+    r2 = TOP + h1 + GAP
+    h2 = BOTTOM - r2
+    sla_colors = {qref(A("ana_sla_simulation", "late_rate_current", 1)): ISSUE,
+                  qref(A("ana_sla_simulation", "late_rate_if_sla_4d", 1)): PRIMARY,
+                  qref(A("ana_sla_simulation", "late_rate_if_sla_5d", 1)): COMPARE}
+    p.chart("sla", X1, r2, COL_W, h2, "clusteredColumnChart",
             {"Category": [proj(C("ana_sla_simulation", "route_type"), "Route type")],
-             "Y": [proj(A("ana_sla_simulation", "late_rate_current", 1), "Current SLA (3d / 5d)"),
+             "Y": [proj(A("ana_sla_simulation", "late_rate_current", 1), "Current SLA (3d intra / 5d inter)"),
                    proj(A("ana_sla_simulation", "late_rate_if_sla_4d", 1), "If SLA = 4 days"),
                    proj(A("ana_sla_simulation", "late_rate_if_sla_5d", 1), "If SLA = 5 days")]},
-            "Q4 · Same transit, different promise: late rate under SLA scenarios (excl. Carrier_B BD/CT)",
-            objects={"labels": [{"properties": {"show": lit(True)}}]})
-    fcards = [("On-time Delivery Rate", "On-time delivery"), ("Overdue Backlog", "Overdue backlog"),
-              ("Processing P50 (h)", "Processing P50 (h)"), ("Processing P90 (h)", "Processing P90 (h)"),
-              ("Transit P50 (h)", "Transit P50 (h)"), ("Transit P90 (h)", "Transit P90 (h)")]
-    for i, (m, lbl) in enumerate(fcards):
-        p.card(f"card{i+1}", 435 + (i % 2) * 197, 378 + (i // 2) * 104, 190, 96, m, lbl)
-    p.chart("routes", 840, 494, 420, 190, "tableEx",
+            "Same transit, different promise: intra-city 37.4% late now, 9.3% at a 4-day SLA (excl. Carrier_B → BD/CT)",
+            objects={**NO_AXIS_TITLES, "dataPoint": color_measures(sla_colors),
+                     "labels": [{"properties": {"show": lit(True), "fontSize": lit(9)}}]})
+    ht = 150
+    p.chart("carriers", X2, r2, COL_W, ht, "tableEx",
+            {"Values": [proj(C("dim_carrier", "carrier_name"), "Carrier"),
+                        proj(M("Late Delivery Rate"), "Late rate"),
+                        proj(M("Transit P50 (h)"), "Transit P50 (h)"),
+                        proj(M("Transit P90 (h)"), "Transit P90 (h)"),
+                        proj(M("Processing P50 (h)"), "Processing P50 (h)"),
+                        proj(M("Processing P90 (h)"), "Processing P90 (h)"),
+                        proj(M("Overdue Backlog"), "Overdue backlog")]},
+            "Carrier_B: transit P90 139h vs ~73h and 48 of 56 overdue orders; seller processing is the same",
+            objects={"values": [{"properties": {"fontSize": lit(9)}}],
+                     "columnHeaders": [{"properties": {"fontSize": lit(9), "wordWrap": lit(True)}}]})
+    p.chart("routes", X2, r2 + ht + GAP, COL_W, h2 - ht - GAP, "tableEx",
             {"Values": [proj(C("ana_route_scorecard", "route"), "Route"),
-                        proj(A("ana_route_scorecard", "late_rate", 1), "Late rate"),
-                        proj(A("ana_route_scorecard", "n_carrier_avoidable"), "Carrier-avoidable"),
+                        proj(C("ana_route_scorecard", "late_rate"), "Late rate"),
+                        proj(A("ana_route_scorecard", "n_carrier_avoidable"), "Carrier-avoidable late"),
                         proj(C("ana_route_scorecard", "top_avoidable_carrier"), "Main carrier")]},
-            "Q9 · Routes ranked by carrier-avoidable late orders",
-            sort=[(A("ana_route_scorecard", "n_carrier_avoidable"), "Descending")])
-    pages.append(p)
+            "Top 3 routes by carrier-avoidable late orders: all Carrier_B into BD/CT",
+            sort=[(A("ana_route_scorecard", "n_carrier_avoidable"), "Descending")],
+            filters=in_filter("sel", "ana_route_scorecard", "is_selected", ["true"]),
+            objects={**NO_TOTALS, "values": [{"properties": {"fontSize": lit(9)}}]})
+    return p
 
-    # ---- 4. Seller ---------------------------------------------------------------------
+
+def page_seller() -> Page:
     p = Page("p04_seller", "Seller")
     p.chrome("Seller", "All 150 sellers have ≥ 269 delivered orders (minimum sample 200), so no seller is ranked on a handful of orders.")
-    p.chart("scatter_vol", 20, 68, 620, 370, "scatterChart",
+    h1 = 266
+    p.chart("scatter_vol", X1, TOP, COL_W, h1, "scatterChart",
             {"Category": [proj(C("ana_seller_scorecard", "seller_id"), "Seller")],
              "Series": [proj(C("ana_seller_scorecard", "Seller Group"), "Seller group")],
              "X": [proj(A("ana_seller_scorecard", "n_delivered"), "Delivered orders")],
              "Y": [proj(A("ana_seller_scorecard", "late_rate", 1), "Late rate")]},
-            "Q3 · Delivered orders vs late rate per seller — 18 slow sellers sit at 24–30%")
-    p.chart("scatter_proc", 660, 68, 600, 370, "scatterChart",
+            "18 slow sellers run 24–30% late at the same volume as everyone else (8.7%)",
+            objects={"dataPoint": color_by("ana_seller_scorecard", "Seller Group", SELLER_COLORS)})
+    p.chart("scatter_proc", X2, TOP, COL_W, h1, "scatterChart",
             {"Category": [proj(C("ana_seller_scorecard", "seller_id"), "Seller")],
              "Series": [proj(C("ana_seller_scorecard", "Seller Group"), "Seller group")],
              "X": [proj(A("ana_seller_scorecard", "processing_p50_h", 1), "Processing P50 (h)")],
              "Y": [proj(A("ana_seller_scorecard", "late_rate", 1), "Late rate")]},
-            "Q4 · Processing median vs late rate — gap between 14.2h and 19.5h, no seller in between")
-    p.chart("top10", 20, 450, 1240, 234, "tableEx",
-            {"Values": [proj(A("ana_seller_scorecard", "priority_rank", 3), "Rank"),
+            "Processing time splits sellers in two: ≤ 14.2h vs ≥ 19.5h, nobody in between",
+            objects={"dataPoint": color_by("ana_seller_scorecard", "Seller Group", SELLER_COLORS)})
+    r2 = TOP + h1 + GAP
+    p.chart("top10", X1, r2, FULL_W, BOTTOM - r2, "tableEx",
+            {"Values": [proj(C("ana_seller_scorecard", "priority_rank"), "Rank"),
                         proj(C("ana_seller_scorecard", "seller_id"), "Seller"),
                         proj(A("ana_seller_scorecard", "n_delivered"), "Delivered"),
-                        proj(A("ana_seller_scorecard", "late_rate", 1), "Late rate"),
-                        proj(A("ana_seller_scorecard", "late_rate_ci_low", 1), "CI low"),
-                        proj(A("ana_seller_scorecard", "late_rate_ci_high", 1), "CI high"),
-                        proj(A("ana_seller_scorecard", "processing_p50_h", 1), "Processing P50 (h)"),
-                        proj(A("ana_seller_scorecard", "processing_p90_h", 1), "Processing P90 (h)"),
+                        proj(C("ana_seller_scorecard", "late_rate"), "Late rate"),
+                        proj(C("ana_seller_scorecard", "late_rate_ci_low"), "CI low (95%)"),
+                        proj(C("ana_seller_scorecard", "late_rate_ci_high"), "CI high (95%)"),
+                        proj(C("ana_seller_scorecard", "processing_p50_h"), "Processing P50 (h)"),
+                        proj(C("ana_seller_scorecard", "processing_p90_h"), "Processing P90 (h)"),
                         proj(A("ana_seller_scorecard", "n_seller_avoidable"), "Seller-avoidable late"),
-                        proj(A("ana_seller_scorecard", "avg_rating", 1), "Avg rating")]},
-            "Q9 · The 10 sellers to act on — ranked by seller-avoidable late orders (Wilson 95% CI on late rate)",
-            sort=[(A("ana_seller_scorecard", "priority_rank", 3), "Ascending")],
-            filters=cat_filter("selected", "ana_seller_scorecard", "is_selected", "true"))
-    pages.append(p)
+                        proj(C("ana_seller_scorecard", "avg_rating"), "Avg rating")]},
+            "10 sellers to act on: 564 seller-avoidable late orders; every CI lower bound is above the 10.6% average",
+            sort=[(C("ana_seller_scorecard", "priority_rank"), "Ascending")],
+            filters=in_filter("selected", "ana_seller_scorecard", "is_selected", ["true"]),
+            objects={"values": [{"properties": {"fontSize": lit(9)}}],
+                     "columnHeaders": [{"properties": {"fontSize": lit(9)}}]})
+    return p
 
-    # ---- 5. Campaign & cash ------------------------------------------------------------
+
+def page_campaign_cash() -> Page:
     p = Page("p05_campaign_cash", "Campaign & cash")
-    p.chrome("Campaign & cash", "Campaign = 6 shopping events (X.X), 3 days each. Comparisons are within the same month; late rate excludes Carrier_B to BD/CT.")
-    p.chart("opd", 20, 68, 400, 290, "clusteredColumnChart",
+    p.chrome("Campaign & cash", "Campaign = 6 shopping events (X.X), 3 days each. Campaign vs normal days compared within the same month.")
+    h1 = 236
+    p.chart("opd", X1, TOP, COL_W, h1, "clusteredColumnChart",
             {"Category": [proj(C("ana_campaign_month", "ordered_month"), "Order month")],
              "Series": [proj(C("ana_campaign_month", "Day Type"), "Day type")],
              "Y": [proj(M("Campaign Orders per Day"), "Orders per day")]},
-            "Q2 · Orders per day: campaign 2.9× normal in every month",
-            sort=[(C("ana_campaign_month", "ordered_month"), "Ascending")])
-    p.chart("cancel", 440, 68, 400, 290, "clusteredColumnChart",
-            {"Category": [proj(C("ana_campaign_month", "ordered_month"), "Order month")],
-             "Series": [proj(C("ana_campaign_month", "Day Type"), "Day type")],
-             "Y": [proj(M("Campaign Cancellation Rate"), "Cancellation rate")]},
-            "Q2 · Cancellation rate: 6.3% campaign vs 4.3% normal",
-            sort=[(C("ana_campaign_month", "ordered_month"), "Ascending")])
-    p.chart("late", 860, 68, 400, 290, "clusteredColumnChart",
+            "Campaign days bring 2.9× the orders per day, in every month",
+            sort=[(C("ana_campaign_month", "ordered_month"), "Ascending")],
+            objects={**NO_AXIS_TITLES,
+                     "dataPoint": color_by("ana_campaign_month", "Day Type",
+                                           {"Campaign day": PRIMARY, "Normal day": COMPARE})})
+    p.chart("late", X2, TOP, COL_W, h1, "clusteredColumnChart",
             {"Category": [proj(C("ana_campaign_late", "carrier"), "Carrier")],
              "Series": [proj(C("ana_campaign_late", "Day Type"), "Day type")],
              "Y": [proj(M("Campaign Late Rate"), "Late rate")]},
-            "Q2 · Late rate within each carrier: 2.3–2.8× on campaign days (transit +24h)",
-            objects={"labels": [{"properties": {"show": lit(True)}}]})
-    p.chart("recon", 20, 370, 1240, 200, "tableEx",
+            "Within each carrier, campaign days are 2.3–2.8× later (excludes Carrier_B → Binh Duong/Can Tho from 01/04)",
+            objects={**NO_AXIS_TITLES,
+                     "dataPoint": color_by("ana_campaign_late", "Day Type", {"Campaign day": ISSUE, "Normal day": COMPARE}),
+                     "labels": [{"properties": {"show": lit(True), "fontSize": lit(9)}}]})
+    r2, h2 = TOP + h1 + GAP, 150
+    p.chart("cancel", X1, r2, COL_W, h2, "clusteredColumnChart",
+            {"Category": [proj(C("ana_campaign_month", "ordered_month"), "Order month")],
+             "Series": [proj(C("ana_campaign_month", "Day Type"), "Day type")],
+             "Y": [proj(M("Campaign Cancellation Rate"), "Cancellation rate")]},
+            "Cancellation is higher on campaign days in every month: 6.3% vs 4.3%",
+            sort=[(C("ana_campaign_month", "ordered_month"), "Ascending")],
+            objects={**NO_AXIS_TITLES,
+                     "dataPoint": color_by("ana_campaign_month", "Day Type", {"Campaign day": ISSUE, "Normal day": COMPARE})})
+    p.card("gap", X2, r2, 240, h2, "Shipping Funding Gap", "Shipping funding gap (VND)", None, 2)
+    p.text("gap_note", X2 + 240 + GAP, r2, COL_W - 240 - GAP, h2, [
+        [run("Shipping cost > fee collected", 11, bold=True)],
+        [run("Shipping cost exceeded the fee collected (net of subsidy) by 342M VND on handed-over orders; 250M of it "
+             "on the 18 campaign days, close to the 237M shipping subsidy. Shipping only, not company profit.", 10, MUTED)]],
+        boxed=True)
+    r3 = r2 + h2 + GAP
+    p.chart("recon", X1, r3, FULL_W, 662 - r3, "tableEx",
             {"Values": [proj(C("ana_cash_reconciliation", "order_status"), "Order status"),
                         proj(A("ana_cash_reconciliation", "n_orders"), "Orders"),
                         proj(A("ana_cash_reconciliation", "gross_merchandise_vnd"), "Gross merchandise"),
@@ -690,44 +884,74 @@ def build_pages() -> list[Page]:
                         proj(A("ana_cash_reconciliation", "refund_cancelled_vnd"), "Refund: cancelled"),
                         proj(A("ana_cash_reconciliation", "refund_partial_return_vnd"), "Refund: return"),
                         proj(A("ana_cash_reconciliation", "net_captured_vnd"), "Net captured"),
-                        proj(A("ana_cash_reconciliation", "due_not_charged_vnd"), "Due not charged")]},
-            "Q7 · Reconciliation (VND): gross → net merchandise → customer due → charged → refunds → net captured cash")
-    for i, (m, lbl) in enumerate([("Charge Success", "Charged, success (VND)"), ("Refund Success", "Refunded, success (VND)"),
-                                  ("Net Captured Cash", "Net captured cash (VND)"),
-                                  ("Shipping Funding Gap", "Shipping funding gap (VND)")]):
-        p.card(f"card{i+1}", 20 + i * 312, 582, 304, 100, m, lbl)
-    pages.append(p)
+                        proj(A("ana_cash_reconciliation", "not_collected_vnd"), "Not collected")]},
+            "Net captured cash 168.8bn = 176.0bn charged − 7.2bn refunded (VND)",
+            objects={"values": [{"properties": {"fontSize": lit(9)}}],
+                     "columnHeaders": [{"properties": {"fontSize": lit(9), "wordWrap": lit(True)}}]})
+    p.text("recon_note", X1, 666, FULL_W, 22, [[run(
+        "Cancelled orders owe nothing: every charged cancelled order was refunded in full. Not collected = COD still to be "
+        "paid on open orders. Failed and pending charges are excluded.", 9, MUTED)]])
+    return p
 
-    # ---- 6. Glossary -------------------------------------------------------------------
+
+def page_glossary() -> Page:
     p = Page("p06_glossary", "Glossary")
-    p.chrome("Glossary", "Definition, numerator / denominator and scope of every metric used in this report.")
-    p.chart("glossary", 20, 68, 1240, 470, "tableEx",
+    p.chrome("Glossary", "Definition, numerator / denominator and scope of every metric in this report.")
+    widths = {"Area": 110, "Metric": 190, "Definition": 560, "Scope": 330}
+    hg = 452
+    p.chart("glossary", X1, TOP, FULL_W, hg, "tableEx",
             {"Values": [proj(C("Glossary", "Area"), "Area"), proj(C("Glossary", "Metric"), "Metric"),
                         proj(C("Glossary", "Definition"), "Definition"), proj(C("Glossary", "Scope"), "Scope / filter")]},
-            "Metric definitions", sort=[(A("Glossary", "Order", 3), "Ascending")])
-    p.text("limits", 20, 548, 1240, 136, [
-        [("Limitations", {"fontSize": "12pt", "fontWeight": "bold"})],
-        [("• Synthetic data: the root-cause split leaves group (e) 'Other' at 0 because the simulator generated late orders "
-          "from exactly these mechanisms. Real data would always have a residual, and the priority order would change the split.", {})],
-        [("• Correlation ≠ causation (e.g., late delivery vs rating). SLA change: the effect on conversion cannot be measured "
-          "(no funnel data). No commission, inventory or acquisition cost data.", {})],
-        [("• June cohort is not mature (713 open orders at snapshot); 30-day repeat excludes customers without 30 days of observation.", {})],
-    ])
-    pages.append(p)
-    return pages
+            "Metric definitions",
+            sort=[(C("Glossary", "Area"), "Ascending"), (C("Glossary", "Metric"), "Ascending")],
+            objects={"values": [{"properties": {"wordWrap": lit(True), "fontSize": lit(9)}}],
+                     "columnHeaders": [{"properties": {"fontSize": lit(9)}}],
+                     "columnWidth": [{"properties": {"value": lit(w)}, "selector": {"metadata": f"Glossary.{c}"}}
+                                     for c, w in widths.items()],
+                     **NO_TOTALS})
+    p.text("limits", X1, TOP + hg + GAP, FULL_W, BOTTOM - TOP - hg - GAP, [
+        [run("Limitations", 11, bold=True)],
+        [run("• Synthetic data. In the root-cause split the residual group 'Other' is 0, because the simulator generated "
+             "late orders from exactly these mechanisms. Real data would leave a residual, and the priority order would change the split.", 9)],
+        [run("• Correlation ≠ causation (e.g., late delivery vs rating). The conversion cost of a longer SLA cannot be measured "
+             "(no funnel data). No commission, inventory or acquisition cost data.", 9)],
+        [run("• June is not mature (713 open orders at snapshot); 30-day repeat excludes customers without 30 days of observation.", 9)],
+    ], boxed=True)
+    return p
+
+
+def write_theme() -> None:
+    tdir = RPT.parent / "StaticResources" / "RegisteredResources"
+    tdir.mkdir(parents=True, exist_ok=True)
+    (tdir / f"{THEME_NAME}.json").write_text(json.dumps(THEME, indent=2), encoding="utf-8")
+    rj = RPT / "report.json"
+    r = json.loads(rj.read_text(encoding="utf-8"))
+    base = r["themeCollection"]["baseTheme"]
+    r["themeCollection"]["customTheme"] = {"name": THEME_NAME, "reportVersionAtImport": base["reportVersionAtImport"],
+                                           "type": "RegisteredResources"}
+    pk = [x for x in r.get("resourcePackages", []) if x["name"] != "RegisteredResources"]
+    pk.append({"name": "RegisteredResources", "type": "RegisteredResources",
+               "items": [{"name": f"{THEME_NAME}.json", "path": f"{THEME_NAME}.json", "type": "CustomTheme"}]})
+    r["resourcePackages"] = pk
+    rj.write_text(json.dumps(r, indent=2), encoding="utf-8")
+    print(f"[report] custom theme {THEME_NAME}")
 
 
 def build_report() -> None:
+    write_theme()
     pages_dir = RPT / "pages"
     if pages_dir.exists():
         shutil.rmtree(pages_dir)
     pages_dir.mkdir(parents=True)
-    pages = build_pages()
+    pages = [page_contents(), page_exec(), page_fulfillment(), page_seller(), page_campaign_cash(), page_glossary()]
     for p in pages:
         p.write(pages_dir)
     (pages_dir / "pages.json").write_text(json.dumps({
         "$schema": PAGES_SCHEMA, "pageOrder": [p.name for p in pages], "activePageName": pages[0].name},
         indent=2), encoding="utf-8")
+    text = json.dumps([v for p in pages for v in p.visuals], ensure_ascii=False)
+    shown = re.sub(r'"(name|queryRef|nativeQueryRef|Entity|Property|metadata|navigationSection)": "[^"]*"', "", text)
+    assert not re.search(r"\bQ[1-9]\b|\bbrief\b", shown, re.I), "Còn tiền tố Q.. hoặc nhắc tới brief"
     print(f"[report] {len(pages)} pages, {sum(len(p.visuals) for p in pages)} visuals")
 
 

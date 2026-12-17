@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "p05_campaign_cash_recon",
   "position": {
-    "x": 20,
-    "y": 370,
-    "z": 7000,
-    "height": 200,
-    "width": 1240,
-    "tabOrder": 7000
+    "x": 24,
+    "y": 506,
+    "z": 10000,
+    "height": 156,
+    "width": 1232,
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "tableEx",
@@ -220,15 +220,15 @@
                           "Entity": "ana_cash_reconciliation"
                         }
                       },
-                      "Property": "due_not_charged_vnd"
+                      "Property": "not_collected_vnd"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(ana_cash_reconciliation.due_not_charged_vnd)",
-              "nativeQueryRef": "Due not charged",
-              "displayName": "Due not charged"
+              "queryRef": "Sum(ana_cash_reconciliation.not_collected_vnd)",
+              "nativeQueryRef": "Not collected",
+              "displayName": "Not collected"
             }
           ]
         }
@@ -248,25 +248,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Q7 · Reconciliation (VND): gross → net merchandise → customer due → charged → refunds → net captured cash'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1F2937'"
-                    }
-                  }
+                  "Value": "'Net captured cash 168.8bn = 176.0bn charged − 7.2bn refunded (VND)'"
                 }
               }
             }
@@ -274,6 +256,41 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

@@ -3,14 +3,25 @@ table Glossary
 
 	column Order
 		dataType: int64
+		isHidden
 		lineageTag: d1f374b4-64ac-5715-9c60-328567f7de81
 		summarizeBy: none
 		sourceColumn: [Order]
 
 		annotation SummarizationSetBy = Automatic
 
+	column AreaOrder
+		dataType: int64
+		isHidden
+		lineageTag: 778139c6-a202-503f-be6b-8e67caafb6ed
+		summarizeBy: none
+		sourceColumn: [AreaOrder]
+
+		annotation SummarizationSetBy = Automatic
+
 	column Area
 		dataType: string
+		sortByColumn: AreaOrder
 		lineageTag: 33e67862-8dea-5389-9125-a7961a20accf
 		summarizeBy: none
 		sourceColumn: [Area]
@@ -19,6 +30,7 @@ table Glossary
 
 	column Metric
 		dataType: string
+		sortByColumn: Order
 		lineageTag: 693221b2-b413-5cce-b3b7-8a359e5385d4
 		summarizeBy: none
 		sourceColumn: [Metric]
@@ -45,30 +57,30 @@ table Glossary
 		mode: import
 		source =
 				DATATABLE (
-					"Order", INTEGER, "Area", STRING, "Metric", STRING, "Definition", STRING, "Scope", STRING,
+					"Order", INTEGER, "AreaOrder", INTEGER, "Area", STRING, "Metric", STRING, "Definition", STRING, "Scope", STRING,
 					{
-					{1, "Volume & value", "Orders Placed", "COUNT DISTINCT order_id (one row per seller sub-order in fct_orders).", "All statuses; by order date."},
-					{2, "Volume & value", "Delivered Orders", "Orders with order_status = delivered.", "Order cohort (order date)."},
-					{3, "Volume & value", "Delivered GMV", "SUM gross_merchandise_vnd on delivered orders. Before discount; not platform revenue.", "Order cohort."},
-					{4, "Volume & value", "Net Merchandise", "SUM (gross - item discount) on delivered orders. Refunds not deducted.", "Order cohort."},
-					{5, "Volume & value", "Delivered AOV", "Net Merchandise / Delivered Orders. BLANK if no delivered order.", "Same scope as numerator and denominator."},
-					{6, "Volume & value", "Cancellation Rate", "Cancelled orders / Orders Placed.", "Order cohort; latest month not yet stable."},
-					{7, "Fulfillment", "On-time Delivery Rate", "Delivered with delivered_at <= promised_at / delivered orders.", "By delivery date; in-transit excluded from denominator."},
-					{8, "Fulfillment", "Late Rate (order cohort)", "(Delivered late + overdue backlog) / (delivered + overdue backlog). Overdue backlog COUNTS AS LATE.", "By order date/week. Used for carrier trends and root cause."},
-					{9, "Fulfillment", "Overdue Backlog", "In-transit shipments with promised_at before snapshot.", "As of 2026-07-01 00:00. Not-yet-due in-transit is not late."},
-					{10, "Fulfillment", "Seller Processing P50 / P90", "handed_over_at - confirmed_at, median and P90, hours.", "Handed-over shipments."},
-					{11, "Fulfillment", "Transit P50 / P90", "delivered_at - handed_over_at, median and P90, hours.", "Delivered shipments."},
-					{12, "Fulfillment", "SLA days", "promised_at - ordered_at: 3 days intra-city, 5 days inter-city (every order).", "Intra-city = seller origin city = delivery city."},
-					{13, "Customer", "Average Review", "AVERAGE rating and number of reviews.", "Orders with a review; no review is not 0."},
-					{14, "Customer", "Low Rating Share", "1-2 star reviews / reviews.", "Orders with a review."},
-					{15, "Customer", "30-day Repeat Rate", "Customers with another non-cancelled order placed in (t0, t0 + 30 days] / eligible customers. t0 = earliest delivered_at.", "Eligible = t0 + 30 days <= snapshot (end-of-period censoring)."},
-					{16, "Cash", "Net Captured Cash", "SUM charge success - SUM refund success.", "By payment date; failed/pending excluded. Not profit."},
-					{17, "Cash", "Shipping Funding Gap", "SUM shipping_cost - (shipping_fee - shipping_subsidy).", "Handed-over shipments only. Shipping only; not company profit."},
-					{18, "Analysis", "Late root cause", "Each late order (incl. overdue backlog) gets exactly one group, in priority: (a) Carrier_B to Binh Duong/Can Tho from 01/04, (b) intra-city and on time if SLA = 4 days, (c) one of 18 slow sellers and processing > overall P90, (d) campaign day, (e) other.", "5,041 late orders."},
-					{19, "Analysis", "Slow seller", "Seller with median processing >= 18h (natural gap between 14.2h and 19.5h). 18 sellers.", "All sellers have >= 269 delivered orders (threshold 200)."},
-					{20, "Analysis", "Seller-avoidable late", "Late order that would be on time if the seller processed in the overall median (13.5h).", "Used to rank sellers (Q9)."},
-					{21, "Analysis", "Carrier-avoidable late", "Late order that would be on time if transit did not exceed normal-operations P90 (Q1 non-campaign: 65h).", "Used to rank routes (Q9)."},
-					{22, "Analysis", "Wilson 95% CI", "Confidence interval for a late rate; a seller is flagged only if the lower bound exceeds the overall rate.", "Seller scorecard."},
-					{23, "Data", "Synthetic data", "All data is simulated for training. Not real Shopee operations.", "Period 2026-01-01 to 2026-06-30; snapshot 2026-07-01 00:00 (Asia/Ho_Chi_Minh); VND."}
+					{1, 1, "Volume & value", "Orders Placed", "COUNT DISTINCT order_id (one row per seller sub-order in fct_orders).", "All statuses; by order date."},
+					{2, 1, "Volume & value", "Delivered Orders", "Orders with order_status = delivered.", "Order cohort (order date)."},
+					{3, 1, "Volume & value", "Delivered GMV", "SUM gross_merchandise_vnd on delivered orders. Before discount; not platform revenue.", "Order cohort."},
+					{4, 1, "Volume & value", "Net Merchandise", "SUM (gross - item discount) on delivered orders. Refunds not deducted.", "Order cohort."},
+					{5, 1, "Volume & value", "Delivered AOV", "Net Merchandise / Delivered Orders. BLANK if no delivered order.", "Same scope as numerator and denominator."},
+					{6, 1, "Volume & value", "Cancellation Rate", "Cancelled orders / Orders Placed.", "Order cohort; latest month not yet stable."},
+					{7, 2, "Fulfillment", "On-time Delivery Rate", "Delivered with delivered_at <= promised_at / delivered orders.", "By delivery date; in-transit excluded from denominator."},
+					{8, 2, "Fulfillment", "Late Rate (order cohort)", "(Delivered late + overdue backlog) / (delivered + overdue backlog). Overdue backlog COUNTS AS LATE.", "By order date/week. Used for carrier trends and root cause."},
+					{9, 2, "Fulfillment", "Overdue Backlog", "In-transit shipments with promised_at before snapshot.", "As of 2026-07-01 00:00. Not-yet-due in-transit is not late."},
+					{10, 2, "Fulfillment", "Seller Processing P50 / P90", "handed_over_at - confirmed_at, median and P90, hours.", "Handed-over shipments."},
+					{11, 2, "Fulfillment", "Transit P50 / P90", "delivered_at - handed_over_at, median and P90, hours.", "Delivered shipments."},
+					{12, 2, "Fulfillment", "SLA days", "promised_at - ordered_at: 3 days intra-city, 5 days inter-city (every order).", "Intra-city = seller origin city = delivery city."},
+					{13, 3, "Customer", "Average Review", "AVERAGE rating and number of reviews.", "Orders with a review; no review is not 0."},
+					{14, 3, "Customer", "Low Rating Share", "1-2 star reviews / reviews.", "Orders with a review."},
+					{15, 3, "Customer", "30-day Repeat Rate", "Customers with another non-cancelled order placed in (t0, t0 + 30 days] / eligible customers. t0 = earliest delivered_at.", "Eligible = t0 + 30 days <= snapshot (end-of-period censoring)."},
+					{16, 4, "Cash", "Net Captured Cash", "SUM charge success - SUM refund success.", "By payment date; failed/pending excluded. Not profit."},
+					{17, 4, "Cash", "Shipping Funding Gap", "SUM shipping_cost - (shipping_fee - shipping_subsidy).", "Handed-over shipments only. Shipping only; not company profit."},
+					{18, 5, "Analysis", "Late root cause", "Each late order (incl. overdue backlog) gets exactly one group, in priority: (a) Carrier_B to Binh Duong/Can Tho from 01/04, (b) intra-city and on time if SLA = 4 days, (c) one of 18 slow sellers and processing > overall P90, (d) campaign day, (e) other.", "5,041 late orders."},
+					{19, 5, "Analysis", "Slow seller", "Seller with median processing >= 18h (natural gap between 14.2h and 19.5h). 18 sellers.", "All sellers have >= 269 delivered orders (threshold 200)."},
+					{20, 5, "Analysis", "Seller-avoidable late", "Late order that would be on time if the seller processed in the overall median (13.5h).", "Used to rank sellers."},
+					{21, 5, "Analysis", "Carrier-avoidable late", "Late order that would be on time if transit did not exceed normal-operations P90 (Jan–Mar, normal days: 65h).", "Used to rank routes."},
+					{22, 5, "Analysis", "Wilson 95% CI", "Confidence interval for a late rate; a seller is flagged only if the lower bound exceeds the overall rate.", "Seller scorecard."},
+					{23, 6, "Data", "Synthetic data", "All data is simulated for training. Not real Shopee operations.", "Period 2026-01-01 to 2026-06-30; snapshot 2026-07-01 00:00 (Asia/Ho_Chi_Minh); VND."}
 					}
 				)

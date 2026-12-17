@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "p03_fulfillment_heatmap",
   "position": {
-    "x": 840,
-    "y": 68,
-    "z": 5000,
+    "x": 648,
+    "y": 88,
+    "z": 6000,
     "height": 300,
-    "width": 420,
-    "tabOrder": 5000
+    "width": 608,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -86,25 +86,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Route heatmap · late rate origin × destination'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1F2937'"
-                    }
-                  }
+                  "Value": "'Hot spots: the intra-city diagonal and deliveries to Binh Duong / Can Tho'"
                 }
               }
             }
@@ -144,7 +126,7 @@
                           "max": {
                             "color": {
                               "Literal": {
-                                "Value": "'#D64550'"
+                                "Value": "'#B45309'"
                               }
                             }
                           },
@@ -172,6 +154,86 @@
               }
             ],
             "metadata": "_Measures.Route Late Rate"
+          }
+        },
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "76D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Route Late Rate"
+          }
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "columnSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]

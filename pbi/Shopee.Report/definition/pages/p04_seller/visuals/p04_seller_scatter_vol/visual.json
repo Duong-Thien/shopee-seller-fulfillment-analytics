@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "p04_seller_scatter_vol",
   "position": {
-    "x": 20,
-    "y": 68,
-    "z": 4000,
-    "height": 370,
-    "width": 620,
-    "tabOrder": 4000
+    "x": 24,
+    "y": 88,
+    "z": 5000,
+    "height": 266,
+    "width": 608,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "scatterChart",
@@ -115,25 +115,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Q3 · Delivered orders vs late rate per seller — 18 slow sellers sit at 24–30%'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1F2937'"
-                    }
-                  }
+                  "Value": "'18 slow sellers run 24–30% late at the same volume as everyone else (8.7%)'"
                 }
               }
             }
@@ -141,6 +123,92 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#B45309'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "ana_seller_scorecard"
+                          }
+                        },
+                        "Property": "Seller Group"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Slow processing (18)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#B8C0C8'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "ana_seller_scorecard"
+                          }
+                        },
+                        "Property": "Seller Group"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'Normal (132)'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
   }
 }

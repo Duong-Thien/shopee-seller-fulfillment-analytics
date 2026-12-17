@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "p01_contents_desc4",
   "position": {
-    "x": 400,
-    "y": 456,
-    "z": 9000,
-    "height": 60,
-    "width": 820,
-    "tabOrder": 9000
+    "x": 304,
+    "y": 513,
+    "z": 14000,
+    "height": 26,
+    "width": 952,
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Q2, Q7: campaign vs normal days in the same month and carrier; GMV → cash reconciliation.",
+                    "value": "Campaign vs normal days within the same month; GMV to cash reconciliation.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "color": "#1F2937",
-                      "fontSize": "12pt"
+                      "fontSize": "11pt",
+                      "color": "#6B7280"
                     }
                   }
                 ]

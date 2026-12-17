@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "p03_fulfillment_routes",
   "position": {
-    "x": 840,
-    "y": 494,
-    "z": 15000,
-    "height": 190,
-    "width": 420,
-    "tabOrder": 15000
+    "x": 648,
+    "y": 570,
+    "z": 9000,
+    "height": 110,
+    "width": 608,
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "tableEx",
@@ -32,21 +32,16 @@
             },
             {
               "field": {
-                "Aggregation": {
+                "Column": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "ana_route_scorecard"
-                        }
-                      },
-                      "Property": "late_rate"
+                    "SourceRef": {
+                      "Entity": "ana_route_scorecard"
                     }
                   },
-                  "Function": 1
+                  "Property": "late_rate"
                 }
               },
-              "queryRef": "Avg(ana_route_scorecard.late_rate)",
+              "queryRef": "ana_route_scorecard.late_rate",
               "nativeQueryRef": "Late rate",
               "displayName": "Late rate"
             },
@@ -67,8 +62,8 @@
                 }
               },
               "queryRef": "Sum(ana_route_scorecard.n_carrier_avoidable)",
-              "nativeQueryRef": "Carrier-avoidable",
-              "displayName": "Carrier-avoidable"
+              "nativeQueryRef": "Carrier-avoidable late",
+              "displayName": "Carrier-avoidable late"
             },
             {
               "field": {
@@ -126,25 +121,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Q9 · Routes ranked by carrier-avoidable late orders'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1F2937'"
-                    }
-                  }
+                  "Value": "'Top 3 routes by carrier-avoidable late orders: all Carrier_B into BD/CT'"
                 }
               }
             }
@@ -152,6 +129,91 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "sel",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ana_route_scorecard"
+              }
+            },
+            "Property": "is_selected"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "ana_route_scorecard",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "is_selected"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

@@ -194,16 +194,23 @@ def main() -> None:
     sel_sellers = set(tables["ana_seller_scorecard"].query("is_selected")["seller_id"])
     sel_routes = set(tables["ana_route_scorecard"].query("is_selected")["route"])
     cnt = lambda m: int(m.sum())
+    A = "A. 10 sellers + 3 routes"
+    B = "B. Carrier_B off BD/CT + intra-city SLA 4 days"
     q9 = pd.DataFrame([
-        {"scenario": "Brief answer: 10 sellers + 3 routes", "component": "10 sellers (group c)",
+        {"scenario": A, "component": "10 sellers (group c)",
          "n_late_avoidable": cnt(classified["seller_id"].isin(sel_sellers) & (classified["root_cause_code"] == "c"))},
-        {"scenario": "Brief answer: 10 sellers + 3 routes", "component": "3 routes (group a)",
+        {"scenario": A, "component": "3 routes (group a)",
          "n_late_avoidable": cnt(classified["route"].isin(sel_routes) & (classified["root_cause_code"] == "a"))},
-        {"scenario": "Practical: Carrier_B BD/CT + intra-city SLA 4d", "component": "Carrier_B BD/CT (group a)",
+        {"scenario": B, "component": "Carrier_B BD/CT (group a)",
          "n_late_avoidable": cnt(classified["root_cause_code"] == "a")},
-        {"scenario": "Practical: Carrier_B BD/CT + intra-city SLA 4d", "component": "Intra-city SLA 4d (group b)",
+        {"scenario": B, "component": "Intra-city SLA 4d (group b)",
          "n_late_avoidable": cnt(classified["root_cause_code"] == "b")},
     ])
+    # dòng tổng riêng cho từng kịch bản (không cộng chéo 2 kịch bản)
+    tot = q9.groupby("scenario", as_index=False)["n_late_avoidable"].sum()
+    tot["component"] = "= Total"
+    q9 = pd.concat([q9, tot], ignore_index=True)
+    q9["row_order"] = q9.groupby("scenario").cumcount() + 1
     q9["n_late_total"] = len(classified)
     q9["pct_of_late"] = q9["n_late_avoidable"] / len(classified)
     tables["ana_q9_scenarios"] = q9

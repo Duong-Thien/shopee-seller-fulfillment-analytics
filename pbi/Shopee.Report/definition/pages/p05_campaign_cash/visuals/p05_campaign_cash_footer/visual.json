@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "p05_campaign_cash_footer",
   "position": {
-    "x": 20,
-    "y": 692,
-    "z": 3000,
-    "height": 24,
-    "width": 1240,
-    "tabOrder": 3000
+    "x": 24,
+    "y": 694,
+    "z": 4000,
+    "height": 18,
+    "width": 1232,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "textbox",
@@ -22,8 +22,8 @@
                     "value": "Synthetic simulated data — not real Shopee operations · Period 01/01–30/06/2026 · Snapshot 01/07/2026 00:00 · VND",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "color": "#6B7280",
-                      "fontSize": "9pt",
+                      "fontSize": "8pt",
+                      "color": "#9CA3AF",
                       "fontStyle": "italic"
                     }
                   }

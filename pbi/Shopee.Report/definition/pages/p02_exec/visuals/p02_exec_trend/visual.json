@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "p02_exec_trend",
   "position": {
-    "x": 20,
-    "y": 478,
-    "z": 14000,
-    "height": 206,
-    "width": 560,
-    "tabOrder": 14000
+    "x": 24,
+    "y": 466,
+    "z": 15000,
+    "height": 214,
+    "width": 608,
+    "tabOrder": 15000
   },
   "visual": {
-    "visualType": "lineClusteredColumnComboChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -50,25 +50,6 @@
               "displayName": "Orders placed"
             }
           ]
-        },
-        "Y2": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Delivered AOV"
-                }
-              },
-              "queryRef": "_Measures.Delivered AOV",
-              "nativeQueryRef": "Delivered AOV",
-              "displayName": "Delivered AOV"
-            }
-          ]
         }
       },
       "sortDefinition": {
@@ -104,25 +85,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Q1 · Orders grow +18% Jan→Jun while AOV stays flat (growth from volume)'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1F2937'"
-                    }
-                  }
+                  "Value": "'Orders +18% Jan→Jun while delivered AOV stays flat at ~3.55–3.59M VND: growth comes from volume'"
                 }
               }
             }
@@ -130,7 +93,72 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#3B6E8F'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   },
   "filterConfig": {
     "filters": [

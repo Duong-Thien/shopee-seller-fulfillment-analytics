@@ -57,9 +57,9 @@ table ana_campaign_late
 
 	column late_rate
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: 5655fb69-8ced-44a5-8459-c60eef0c1358
-		summarizeBy: sum
 		sourceColumn: late_rate
 
 		annotation SummarizationSetBy = Automatic
@@ -68,9 +68,9 @@ table ana_campaign_late
 
 	column processing_p50_h
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0
 		lineageTag: f35207eb-060b-4142-87ee-4d787b3d2d2f
-		summarizeBy: sum
 		sourceColumn: processing_p50_h
 
 		annotation SummarizationSetBy = Automatic
@@ -79,9 +79,9 @@ table ana_campaign_late
 
 	column transit_p50_h
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0
 		lineageTag: 3d321004-10c8-446b-875b-03daf8673249
-		summarizeBy: sum
 		sourceColumn: transit_p50_h
 
 		annotation SummarizationSetBy = Automatic

@@ -12,7 +12,8 @@ select
   sum(refund_cancelled_vnd)                                  as refund_cancelled_vnd,
   sum(refund_partial_return_vnd)                             as refund_partial_return_vnd,
   sum(net_captured_vnd)                                      as net_captured_vnd,
-  sum(customer_due_vnd) - sum(charge_success_vnd)            as due_not_charged_vnd,
+  -- tiền khách còn phải trả nhưng chưa thu (COD chưa giao). Đơn cancelled không còn nợ → null.
+  if(order_status = 'cancelled', null, sum(customer_due_vnd) - sum(charge_success_vnd)) as not_collected_vnd,
   countif(payment_method is null)                            as n_orders_not_charged,
   sum(n_charge_failed)                                       as n_charge_failed
 from `jda-k1.Dan_Shopee_mart.fct_orders`

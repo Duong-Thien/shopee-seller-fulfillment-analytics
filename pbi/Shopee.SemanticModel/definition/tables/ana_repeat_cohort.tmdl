@@ -41,9 +41,9 @@ table ana_repeat_cohort
 
 	column repeat_rate_30d
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: 9d04ad86-5c11-4d5c-937b-5a4a7ec12ad2
-		summarizeBy: sum
 		sourceColumn: repeat_rate_30d
 
 		annotation SummarizationSetBy = Automatic

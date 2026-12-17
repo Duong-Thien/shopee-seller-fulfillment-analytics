@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "p01_contents_desc3",
   "position": {
-    "x": 400,
-    "y": 360,
-    "z": 7000,
-    "height": 60,
-    "width": 820,
-    "tabOrder": 7000
+    "x": 304,
+    "y": 461,
+    "z": 12000,
+    "height": 26,
+    "width": 952,
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Q3, Q9: sellers by volume vs late rate (min sample, Wilson CI), the 10 sellers to act on.",
+                    "value": "Volume vs late rate for every seller, and the 10 sellers to act on.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "color": "#1F2937",
-                      "fontSize": "12pt"
+                      "fontSize": "11pt",
+                      "color": "#6B7280"
                     }
                   }
                 ]

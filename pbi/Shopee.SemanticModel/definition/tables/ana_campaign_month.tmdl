@@ -41,9 +41,9 @@ table ana_campaign_month
 
 	column orders_per_day
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0
 		lineageTag: e458eb6b-8d00-4c66-abc9-7f5f4c2ae5a0
-		summarizeBy: sum
 		sourceColumn: orders_per_day
 
 		annotation SummarizationSetBy = Automatic
@@ -61,9 +61,9 @@ table ana_campaign_month
 
 	column cancellation_rate
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: e68fe50d-43c8-4fcf-aad2-00f159861114
-		summarizeBy: sum
 		sourceColumn: cancellation_rate
 
 		annotation SummarizationSetBy = Automatic
@@ -108,9 +108,9 @@ table ana_campaign_month
 
 	column share_electronics
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: 79a60066-ff4e-41cb-b745-c30a8d8d76e5
-		summarizeBy: sum
 		sourceColumn: share_electronics
 
 		annotation SummarizationSetBy = Automatic
@@ -119,9 +119,9 @@ table ana_campaign_month
 
 	column share_fashion
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: 4e8bd53a-0992-4c87-a542-0a304377a34c
-		summarizeBy: sum
 		sourceColumn: share_fashion
 
 		annotation SummarizationSetBy = Automatic
@@ -130,9 +130,9 @@ table ana_campaign_month
 
 	column share_beauty
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: 7ad218b8-e4c9-49c4-aa7a-5d432feb626d
-		summarizeBy: sum
 		sourceColumn: share_beauty
 
 		annotation SummarizationSetBy = Automatic
@@ -141,9 +141,9 @@ table ana_campaign_month
 
 	column share_home
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: 869e4237-6d71-4864-919c-17191ab8c1d0
-		summarizeBy: sum
 		sourceColumn: share_home
 
 		annotation SummarizationSetBy = Automatic
@@ -152,9 +152,9 @@ table ana_campaign_month
 
 	column share_sports
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: 7023f45a-903f-425e-87bb-1ebc177e38d1
-		summarizeBy: sum
 		sourceColumn: share_sports
 
 		annotation SummarizationSetBy = Automatic
