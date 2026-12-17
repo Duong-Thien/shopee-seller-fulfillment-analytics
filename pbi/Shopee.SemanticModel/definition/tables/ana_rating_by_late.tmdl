@@ -1,0 +1,101 @@
+table ana_rating_by_late
+	lineageTag: 343f4db6-9cb3-4f1f-a104-da9db6e5106a
+
+	column main_category
+		dataType: string
+		lineageTag: 55d491a8-5b3e-43f5-9f0f-528757c3e6c0
+		summarizeBy: none
+		sourceColumn: main_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrier
+		dataType: string
+		lineageTag: ac8596df-1e64-4c6a-a46d-b6f716b9bbff
+		summarizeBy: none
+		sourceColumn: carrier
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_late
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 093a3654-0eb4-4cdc-b0b6-66e8c3284b0e
+		summarizeBy: none
+		sourceColumn: is_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_delivered
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6b9d33ab-abbc-4153-8ee5-a117795f69bd
+		summarizeBy: sum
+		sourceColumn: n_delivered
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_reviews
+		dataType: int64
+		formatString: #,0
+		lineageTag: d1b063a4-5148-4815-b32a-f60eea04f267
+		summarizeBy: sum
+		sourceColumn: n_reviews
+
+		annotation SummarizationSetBy = Automatic
+
+	column response_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 2a52c4b3-5047-4285-a7b6-d17c45daa4bd
+		summarizeBy: sum
+		sourceColumn: response_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_rating
+		dataType: double
+		formatString: 0.0
+		lineageTag: 6470e8a7-3d87-46f9-87fe-576048d74024
+		summarizeBy: sum
+		sourceColumn: avg_rating
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column low_rating_share
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 950934cf-457d-4f83-aa88-acd27cd68d2c
+		summarizeBy: sum
+		sourceColumn: low_rating_share
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column five_star_share
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 2d878044-9115-4c07-bb53-917601572563
+		summarizeBy: sum
+		sourceColumn: five_star_share
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition ana_rating_by_late = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([BillingProject="jda-k1"]),
+				    #"jda-k1" = Source{[Name="jda-k1"]}[Data],
+				    Dan_Shopee_mart_Schema = #"jda-k1"{[Name="Dan_Shopee_mart",Kind="Schema"]}[Data],
+				    ana_rating_by_late_Table = Dan_Shopee_mart_Schema{[Name="ana_rating_by_late",Kind="Table"]}[Data]
+				in
+				    ana_rating_by_late_Table
+

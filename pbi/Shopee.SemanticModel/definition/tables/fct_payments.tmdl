@@ -1,0 +1,141 @@
+table fct_payments
+	lineageTag: 96446a30-b5c7-4894-8f98-5f73e3ba5189
+
+	column payment_id
+		dataType: string
+		lineageTag: 8e0641ff-4d9a-427f-8a6e-d465a0a43167
+		summarizeBy: none
+		sourceColumn: payment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: 20604b92-b258-4778-a7bd-f5ca9fe7abb6
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 84694837-1a78-46e8-bbfb-c157b8d85601
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		lineageTag: 1d79ed22-a1bd-4f0f-80a6-c5fd69fcf190
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 714d36b6-f2ee-4d75-b73b-1a9e0f5b4596
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 12997de2-029d-45a7-a15c-c9b256597807
+		summarizeBy: none
+		sourceColumn: payment_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2c902221-b2e5-4ab9-9185-25d96bfa028c
+		summarizeBy: none
+		sourceColumn: payment_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column payment_type
+		dataType: string
+		lineageTag: 588d05de-4afd-4400-84c2-6684960a15f9
+		summarizeBy: none
+		sourceColumn: payment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_status
+		dataType: string
+		lineageTag: b8d5a22d-308b-4f2c-b4b8-e692e17b6dc8
+		summarizeBy: none
+		sourceColumn: payment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: 835c7534-ac37-4943-a5c6-a9b6a38d1bb8
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: 83556d45-945f-445b-a3e4-5132b7453d39
+		summarizeBy: sum
+		sourceColumn: amount_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column currency
+		dataType: string
+		lineageTag: 5ffda927-3ae6-4ee7-9c1d-5febd5679901
+		summarizeBy: none
+		sourceColumn: currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column refund_reason
+		dataType: string
+		lineageTag: fc31e86a-9d9e-4546-b561-da39be937928
+		summarizeBy: none
+		sourceColumn: refund_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_success
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1f2c8f4f-9c26-4171-9467-080b57dd9f73
+		summarizeBy: none
+		sourceColumn: is_success
+
+		annotation SummarizationSetBy = Automatic
+
+	column signed_amount_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: f5774c3b-552b-43ff-8816-308fbf2b59e4
+		summarizeBy: sum
+		sourceColumn: signed_amount_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_payments = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([BillingProject="jda-k1"]),
+				    #"jda-k1" = Source{[Name="jda-k1"]}[Data],
+				    Dan_Shopee_mart_Schema = #"jda-k1"{[Name="Dan_Shopee_mart",Kind="Schema"]}[Data],
+				    fct_payments_Table = Dan_Shopee_mart_Schema{[Name="fct_payments",Kind="Table"]}[Data]
+				in
+				    fct_payments_Table
+

@@ -1,0 +1,82 @@
+table dim_seller
+	lineageTag: 7ebc6b2d-b45f-45d7-8374-e09dd5d0bb5f
+
+	column seller_id
+		dataType: string
+		lineageTag: e67cba20-bc63-48cb-924c-f0fbcc5c838b
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_label
+		dataType: string
+		lineageTag: 4965b19d-49b4-41e5-9b90-a0d77a73e8ff
+		summarizeBy: none
+		sourceColumn: seller_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column origin_city
+		dataType: string
+		lineageTag: 91483d1d-b651-4e1c-9dc4-780f0ce71a74
+		summarizeBy: none
+		sourceColumn: origin_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_tier
+		dataType: string
+		lineageTag: 2c63a1b2-d60a-40cb-97a9-2e303b38e300
+		summarizeBy: none
+		sourceColumn: seller_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column onboarded_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ce429e64-30d2-4b92-8dae-5ce34e1ff27b
+		summarizeBy: none
+		sourceColumn: onboarded_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fulfillment_model
+		dataType: string
+		lineageTag: e88daf4b-7188-43ab-8f87-4a5cfafd4901
+		summarizeBy: none
+		sourceColumn: fulfillment_model
+
+		annotation SummarizationSetBy = Automatic
+
+	column main_category
+		dataType: string
+		lineageTag: c738a2b2-d3ac-4b7c-8126-a9b799b717ff
+		summarizeBy: none
+		sourceColumn: main_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_products
+		dataType: int64
+		formatString: 0
+		lineageTag: 8150c818-2f8d-4f48-ae61-9d9fe505303d
+		summarizeBy: sum
+		sourceColumn: n_products
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_seller = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([BillingProject="jda-k1"]),
+				    #"jda-k1" = Source{[Name="jda-k1"]}[Data],
+				    Dan_Shopee_mart_Schema = #"jda-k1"{[Name="Dan_Shopee_mart",Kind="Schema"]}[Data],
+				    dim_seller_Table = Dan_Shopee_mart_Schema{[Name="dim_seller",Kind="Table"]}[Data]
+				in
+				    dim_seller_Table
+

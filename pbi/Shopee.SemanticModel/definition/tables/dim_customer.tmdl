@@ -1,0 +1,65 @@
+table dim_customer
+	lineageTag: d0963096-9f40-4387-8f28-cb47b9abcf43
+
+	column customer_id
+		dataType: string
+		lineageTag: 4b86a76b-bf90-4a59-8dcf-792c57fba617
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_label
+		dataType: string
+		lineageTag: b59f1227-8fd4-44b7-b726-71b250b24071
+		summarizeBy: none
+		sourceColumn: customer_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_city
+		dataType: string
+		lineageTag: f732e018-90a9-4bd0-bacf-2adb9ef53f1b
+		summarizeBy: none
+		sourceColumn: customer_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column registered_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fa2bd7fa-63bb-46d0-9e0e-61620091a0e3
+		summarizeBy: none
+		sourceColumn: registered_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column acquisition_channel
+		dataType: string
+		lineageTag: 287bec01-4d8b-44cd-a66f-fdc20a0d385a
+		summarizeBy: none
+		sourceColumn: acquisition_channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_band
+		dataType: string
+		lineageTag: 56ac608f-f8f9-4348-9230-c7ec32e290d1
+		summarizeBy: none
+		sourceColumn: age_band
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customer = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([BillingProject="jda-k1"]),
+				    #"jda-k1" = Source{[Name="jda-k1"]}[Data],
+				    Dan_Shopee_mart_Schema = #"jda-k1"{[Name="Dan_Shopee_mart",Kind="Schema"]}[Data],
+				    dim_customer_Table = Dan_Shopee_mart_Schema{[Name="dim_customer",Kind="Table"]}[Data]
+				in
+				    dim_customer_Table
+

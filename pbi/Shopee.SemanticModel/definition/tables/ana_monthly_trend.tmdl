@@ -1,0 +1,119 @@
+table ana_monthly_trend
+	lineageTag: 16c14d69-88a5-4453-b01d-3fcc18195027
+
+	column ordered_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c787fdc0-ff9e-431b-b259-6365d0635257
+		summarizeBy: none
+		sourceColumn: ordered_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column orders_placed
+		dataType: int64
+		formatString: #,0
+		lineageTag: e8a34918-d4c1-4015-b480-e49a6735ee55
+		summarizeBy: sum
+		sourceColumn: orders_placed
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: 07ff1780-5a7a-4146-bfad-41690926a361
+		summarizeBy: sum
+		sourceColumn: delivered_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column cancelled_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ead1300-0c91-40dd-9919-7fbd118a3b3b
+		summarizeBy: sum
+		sourceColumn: cancelled_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column open_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 94a05487-02c4-4c66-b2f5-95670364f2d6
+		summarizeBy: sum
+		sourceColumn: open_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column gmv_all_vnd
+		dataType: int64
+		formatString: #,0
+		lineageTag: 80ea5a82-efc0-41dd-ac87-145febacafa5
+		summarizeBy: sum
+		sourceColumn: gmv_all_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_gmv_vnd
+		dataType: int64
+		formatString: #,0
+		lineageTag: 605b7cfa-f489-47f7-850a-c2826530dc07
+		summarizeBy: sum
+		sourceColumn: delivered_gmv_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_merchandise_vnd
+		dataType: int64
+		formatString: #,0
+		lineageTag: a13bf5d0-62e6-4c54-9a1a-4169a445096e
+		summarizeBy: sum
+		sourceColumn: net_merchandise_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_aov_vnd
+		dataType: double
+		formatString: #,0
+		lineageTag: 3ded204d-08f6-44f3-9f0d-bb3d6aca9bfa
+		summarizeBy: sum
+		sourceColumn: delivered_aov_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cancellation_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: c8554f84-8b9c-40a2-a8ce-8eaca2f31549
+		summarizeBy: sum
+		sourceColumn: cancellation_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column campaign_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: e50f979d-938f-4d7b-bab5-d7b44d77c6c4
+		summarizeBy: sum
+		sourceColumn: campaign_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ana_monthly_trend = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([BillingProject="jda-k1"]),
+				    #"jda-k1" = Source{[Name="jda-k1"]}[Data],
+				    Dan_Shopee_mart_Schema = #"jda-k1"{[Name="Dan_Shopee_mart",Kind="Schema"]}[Data],
+				    ana_monthly_trend_Table = Dan_Shopee_mart_Schema{[Name="ana_monthly_trend",Kind="Table"]}[Data]
+				in
+				    ana_monthly_trend_Table
+

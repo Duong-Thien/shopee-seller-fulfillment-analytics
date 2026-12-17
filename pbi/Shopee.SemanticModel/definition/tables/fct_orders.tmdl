@@ -1,0 +1,650 @@
+table fct_orders
+	lineageTag: 3beb6684-b7a7-4779-8182-baf5b955482d
+
+	column order_id
+		dataType: string
+		lineageTag: a3fb8496-3953-4649-8c7a-95d04804d87a
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: d9e7521f-6fe4-4f72-9f54-154c2cc5f971
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		lineageTag: a81f0277-342a-4403-82bb-b33bc0081a09
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaign_id
+		dataType: string
+		lineageTag: 8cb45ee0-87e7-47ed-949e-8489ec7c309e
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_id
+		dataType: string
+		lineageTag: 28dc8be1-34e8-4931-93f6-9ad1cfa2f7e6
+		summarizeBy: none
+		sourceColumn: shipment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrier
+		dataType: string
+		lineageTag: 36ee7c98-c493-4297-8da7-efc8ff3f74cf
+		summarizeBy: none
+		sourceColumn: carrier
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 58e8818b-ec41-47ca-bafe-1a8ca7cae44c
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipment_status
+		dataType: string
+		lineageTag: be76fd58-6774-4930-ae7f-6caec3559cdc
+		summarizeBy: none
+		sourceColumn: shipment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordered_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2e7bcbcb-12b7-4f67-bb3e-437462817d40
+		summarizeBy: none
+		sourceColumn: ordered_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordered_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b6b1a6f9-e01a-415f-a23a-bd50f0044d1b
+		summarizeBy: none
+		sourceColumn: ordered_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ordered_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a5b62809-937e-44d9-ac1a-737ecf13ea3c
+		summarizeBy: none
+		sourceColumn: ordered_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column confirmed_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 64c4f3d2-d315-428f-8516-c8bc3e90103f
+		summarizeBy: none
+		sourceColumn: confirmed_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column handed_over_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fc6a27dc-c5e2-4c7e-9d1e-9d6223b7a518
+		summarizeBy: none
+		sourceColumn: handed_over_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column promised_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 80ca6547-54f5-4e22-8cd1-0ff2f39b7fcf
+		summarizeBy: none
+		sourceColumn: promised_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 087a9547-39e9-48a1-80a9-023e51d0e2f3
+		summarizeBy: none
+		sourceColumn: delivered_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 86100f2a-52f6-4a4c-9301-e5135fb0b9f5
+		summarizeBy: none
+		sourceColumn: delivered_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cancelled_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: bb998168-0c80-4f8e-8d23-20069cfcff72
+		summarizeBy: none
+		sourceColumn: cancelled_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column origin_city
+		dataType: string
+		lineageTag: 3a069945-e6ec-4601-90c5-35feced4e9e7
+		summarizeBy: none
+		sourceColumn: origin_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_city
+		dataType: string
+		lineageTag: 56269d87-68cd-40e1-b0e3-345eacb1834c
+		summarizeBy: none
+		sourceColumn: delivery_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column route
+		dataType: string
+		lineageTag: 3f588da5-2ab2-4ab8-b183-adefba25664e
+		summarizeBy: none
+		sourceColumn: route
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_intra_city
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c3f62044-0ce2-474c-b9ea-9fd3bd96f62d
+		summarizeBy: none
+		sourceColumn: is_intra_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column route_type
+		dataType: string
+		lineageTag: 7f6e9363-0316-4669-8506-526f6f286435
+		summarizeBy: none
+		sourceColumn: route_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column sla_days
+		dataType: double
+		lineageTag: a75320bb-2c51-4336-b87e-c3b6c1cd3c46
+		summarizeBy: sum
+		sourceColumn: sla_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column confirm_hours
+		dataType: double
+		lineageTag: b045fad4-e814-4ab5-9d38-bff57738b598
+		summarizeBy: sum
+		sourceColumn: confirm_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column processing_hours
+		dataType: double
+		lineageTag: 4f9f212d-5bee-4f6a-995f-dd42154799ab
+		summarizeBy: sum
+		sourceColumn: processing_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column transit_hours
+		dataType: double
+		lineageTag: 698e4c09-f943-4010-a1ca-8e54a0841f79
+		summarizeBy: sum
+		sourceColumn: transit_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lead_time_hours
+		dataType: double
+		lineageTag: 4443ce93-d301-4e53-b0fd-25d693999cc9
+		summarizeBy: sum
+		sourceColumn: lead_time_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column delay_vs_promise_hours
+		dataType: double
+		lineageTag: 346dc10f-2a25-4496-9e01-decb91fe4167
+		summarizeBy: sum
+		sourceColumn: delay_vs_promise_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gross_merchandise_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: 0826a436-d7dc-4d5c-b634-d382bbe8bb2c
+		summarizeBy: sum
+		sourceColumn: gross_merchandise_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_discount_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: 22184be9-867c-4a07-827d-3f9df1820718
+		summarizeBy: sum
+		sourceColumn: item_discount_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_merchandise_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: faf64546-8ff3-4a22-ad33-f266951d0559
+		summarizeBy: sum
+		sourceColumn: net_merchandise_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_fee_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: 85a3c45d-f55a-4745-90a4-47e3dd3deb2b
+		summarizeBy: sum
+		sourceColumn: shipping_fee_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_subsidy_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b934bee-f821-4f57-a6fe-af79df1bcf92
+		summarizeBy: sum
+		sourceColumn: shipping_subsidy_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_due_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: 49846104-173d-412b-9372-2ae3cad98fce
+		summarizeBy: sum
+		sourceColumn: customer_due_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_cost_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: 7647d001-67a0-4fc9-ab19-371416c56b71
+		summarizeBy: sum
+		sourceColumn: shipping_cost_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_funding_gap_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: 63a12332-0b24-4925-9dfb-f1999c3f1bb3
+		summarizeBy: sum
+		sourceColumn: shipping_funding_gap_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_payment_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d049bde-dbd8-43f7-8428-1bb07b8cb2d3
+		summarizeBy: sum
+		sourceColumn: n_payment_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_charge_failed
+		dataType: int64
+		formatString: 0
+		lineageTag: 20aead11-b419-419b-85b1-3ba42fed7aa9
+		summarizeBy: sum
+		sourceColumn: n_charge_failed
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_charge_pending
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ab2a32e-c071-42ff-828d-4795c79a435f
+		summarizeBy: sum
+		sourceColumn: n_charge_pending
+
+		annotation SummarizationSetBy = Automatic
+
+	column charge_success_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: ac07a74e-9180-4cb9-b294-b27d7546dfca
+		summarizeBy: sum
+		sourceColumn: charge_success_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column refund_success_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: 7306ca4d-1d76-4584-bfb0-43e9435a333f
+		summarizeBy: sum
+		sourceColumn: refund_success_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column refund_cancelled_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: 572c3ff0-0bfd-4781-b733-8845519832d0
+		summarizeBy: sum
+		sourceColumn: refund_cancelled_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column refund_partial_return_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: a47a6caa-55d5-414a-8225-9f606112ebe9
+		summarizeBy: sum
+		sourceColumn: refund_partial_return_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_captured_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: f3432f5f-e25d-400b-8035-6da65717b93e
+		summarizeBy: sum
+		sourceColumn: net_captured_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: 2e016367-ae02-462d-a919-7eea3a9140b4
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column charge_success_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ba6260a2-37ce-40b3-8f80-48e99169fb4d
+		summarizeBy: none
+		sourceColumn: charge_success_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_item_lines
+		dataType: int64
+		formatString: 0
+		lineageTag: bcd152ba-e557-4f49-82fe-42fcfa3e8d36
+		summarizeBy: sum
+		sourceColumn: n_item_lines
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: abf0664c-4efc-42bd-b4ba-77f3795d3269
+		summarizeBy: sum
+		sourceColumn: total_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_categories
+		dataType: int64
+		formatString: 0
+		lineageTag: ef077595-2862-461f-81ef-84ad486c042d
+		summarizeBy: sum
+		sourceColumn: n_categories
+
+		annotation SummarizationSetBy = Automatic
+
+	column main_category
+		dataType: string
+		lineageTag: 5b3f5569-7b9b-40bc-9f0e-d6fca78450b9
+		summarizeBy: none
+		sourceColumn: main_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_weight_kg
+		dataType: double
+		lineageTag: 5b7fbbe6-62fe-4a40-9431-37ed67fef217
+		summarizeBy: sum
+		sourceColumn: total_weight_kg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column items_cost_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: 886f4735-67ee-4acb-9d7f-b2ad4004c5a7
+		summarizeBy: sum
+		sourceColumn: items_cost_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_id
+		dataType: string
+		lineageTag: 9c7c24db-b72f-4648-a082-e4dd63974ac7
+		summarizeBy: none
+		sourceColumn: review_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column rating
+		dataType: int64
+		formatString: 0
+		lineageTag: a5d1b67b-100e-439c-8c1e-badbbe835a56
+		summarizeBy: sum
+		sourceColumn: rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_comment
+		dataType: string
+		lineageTag: 1ef22606-d761-4716-adbe-19fe771ff6b5
+		summarizeBy: none
+		sourceColumn: review_comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column reviewed_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9dc27559-ba4d-42d7-acee-67a67b90e90c
+		summarizeBy: none
+		sourceColumn: reviewed_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_campaign
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3680bbd9-9426-4f60-95fb-1d5c1b3f05cf
+		summarizeBy: none
+		sourceColumn: is_campaign
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_delivered
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 23237ec6-cf1a-4573-bc1e-a01351ed1371
+		summarizeBy: none
+		sourceColumn: is_delivered
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_cancelled
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: af1748dc-b9a7-46e5-906e-b17235032bce
+		summarizeBy: none
+		sourceColumn: is_cancelled
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_handed_over
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c3b35976-a9c2-4c3a-a959-97f465f2a0e0
+		summarizeBy: none
+		sourceColumn: is_handed_over
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_late
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6d3c939c-1a47-4345-a5ca-38b4b284e9dc
+		summarizeBy: none
+		sourceColumn: is_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_on_time
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 50332063-8615-4a3d-88f6-5cdd5b55e5b0
+		summarizeBy: none
+		sourceColumn: is_on_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_overdue_backlog
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 23d7fbd9-5ff1-45ac-a909-7ed54f4c53d2
+		summarizeBy: none
+		sourceColumn: is_overdue_backlog
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_review
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 69807506-abb7-4684-bdcb-71051a4526ea
+		summarizeBy: none
+		sourceColumn: has_review
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_low_rating
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4fde331c-316c-4b4f-945f-91c20d2561e3
+		summarizeBy: none
+		sourceColumn: is_low_rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_late_incl_backlog
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f3ff672d-0411-49ed-b613-a336a3c81bf9
+		summarizeBy: none
+		sourceColumn: is_late_incl_backlog
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_delivered_seq
+		dataType: int64
+		formatString: 0
+		lineageTag: 04dc1026-7682-4954-9f95-79e37dc8471b
+		summarizeBy: sum
+		sourceColumn: customer_delivered_seq
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_first_delivered_order
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 310a13b0-5e24-4809-97dd-12d126e42bef
+		summarizeBy: none
+		sourceColumn: is_first_delivered_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_delivered_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8c5f1397-3051-4eee-83c3-6d76fd0e4b71
+		summarizeBy: none
+		sourceColumn: first_delivered_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_repeat_eligible_30d
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a64a29ee-c556-4536-9557-e51ab633c054
+		summarizeBy: none
+		sourceColumn: is_repeat_eligible_30d
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_repeat_30d
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 108a31d7-b80f-412a-8f2e-5ff760eb1b85
+		summarizeBy: none
+		sourceColumn: is_repeat_30d
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_orders = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([BillingProject="jda-k1"]),
+				    #"jda-k1" = Source{[Name="jda-k1"]}[Data],
+				    Dan_Shopee_mart_Schema = #"jda-k1"{[Name="Dan_Shopee_mart",Kind="Schema"]}[Data],
+				    fct_orders_Table = Dan_Shopee_mart_Schema{[Name="fct_orders",Kind="Table"]}[Data]
+				in
+				    fct_orders_Table
+

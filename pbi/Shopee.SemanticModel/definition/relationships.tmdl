@@ -1,0 +1,49 @@
+relationship f621ebc0-c608-5db1-9b48-f11df69ea933
+	fromColumn: fct_orders.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship 5c1aa1c7-f180-5967-8927-b981aeda99de
+	fromColumn: fct_orders.seller_id
+	toColumn: dim_seller.seller_id
+
+relationship a5eb670e-532a-55b6-9390-bdc55550591a
+	fromColumn: fct_orders.campaign_id
+	toColumn: dim_campaign.campaign_id
+
+relationship 43d83829-67fc-5239-9b5a-6df6a0b44540
+	fromColumn: fct_orders.carrier
+	toColumn: dim_carrier.carrier
+
+relationship 89b4b88b-1b24-5278-a0c3-44ec5f26ea00
+	fromColumn: fct_orders.ordered_date
+	toColumn: dim_date.date_day
+
+relationship 1f47b32b-a91a-5831-9eeb-033625325f5b
+	isActive: false
+	fromColumn: fct_orders.delivered_date
+	toColumn: dim_date.date_day
+
+relationship e3d4faf6-2cab-5ce5-b5ce-5aa862c218ba
+	fromColumn: fct_order_items.product_id
+	toColumn: dim_product.product_id
+
+relationship 239774d1-ad92-56cf-a2a1-51dc88f377ba
+	fromColumn: fct_order_items.seller_id
+	toColumn: dim_seller.seller_id
+
+relationship ecae4d48-f76f-579b-a44c-556f5e8142cf
+	fromColumn: fct_order_items.ordered_date
+	toColumn: dim_date.date_day
+
+relationship 45d6e263-dd3f-574e-b153-be3c8e6dbc02
+	fromColumn: fct_payments.seller_id
+	toColumn: dim_seller.seller_id
+
+relationship dc003ad1-26c3-522e-8165-e2073e8396d1
+	fromColumn: fct_payments.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship ab8270bf-29a7-5eb5-b114-386721a779c6
+	isActive: false
+	fromColumn: fct_payments.payment_date
+	toColumn: dim_date.date_day

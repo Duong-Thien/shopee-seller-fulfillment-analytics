@@ -1,0 +1,105 @@
+table ana_carrier_route_month
+	lineageTag: cb3a4d31-527b-4289-a6e9-6d5048234b5d
+
+	column ordered_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b220574f-4b2b-4c10-9516-7b6fc4988efb
+		summarizeBy: none
+		sourceColumn: ordered_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column carrier
+		dataType: string
+		lineageTag: 8f3493c5-78f7-49f4-a59c-399f804cb824
+		summarizeBy: none
+		sourceColumn: carrier
+
+		annotation SummarizationSetBy = Automatic
+
+	column route
+		dataType: string
+		lineageTag: b48741cc-d9c0-4678-9fa8-543ed9a173e0
+		summarizeBy: none
+		sourceColumn: route
+
+		annotation SummarizationSetBy = Automatic
+
+	column origin_city
+		dataType: string
+		lineageTag: 2b4a4623-7be8-4422-a6fa-ec26d565df77
+		summarizeBy: none
+		sourceColumn: origin_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_city
+		dataType: string
+		lineageTag: 1d6c0770-ca32-45cf-a2e7-bd1a476ea48d
+		summarizeBy: none
+		sourceColumn: delivery_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column route_type
+		dataType: string
+		lineageTag: c3cd36b6-c970-4147-9dd0-deae44652395
+		summarizeBy: none
+		sourceColumn: route_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_resolved
+		dataType: int64
+		formatString: #,0
+		lineageTag: b375d15f-c83c-4b24-a164-628fda7eeb40
+		summarizeBy: sum
+		sourceColumn: n_resolved
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_late
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5a666499-54e1-4ba7-be1d-24e414c0f376
+		summarizeBy: sum
+		sourceColumn: n_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column late_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: c197ff69-77fe-4951-86a5-c84059d4e67b
+		summarizeBy: sum
+		sourceColumn: late_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column transit_p50_h
+		dataType: double
+		formatString: 0.0
+		lineageTag: 35983600-780a-4e0d-8f06-f9eebc08f4c6
+		summarizeBy: sum
+		sourceColumn: transit_p50_h
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition ana_carrier_route_month = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([BillingProject="jda-k1"]),
+				    #"jda-k1" = Source{[Name="jda-k1"]}[Data],
+				    Dan_Shopee_mart_Schema = #"jda-k1"{[Name="Dan_Shopee_mart",Kind="Schema"]}[Data],
+				    ana_carrier_route_month_Table = Dan_Shopee_mart_Schema{[Name="ana_carrier_route_month",Kind="Table"]}[Data]
+				in
+				    ana_carrier_route_month_Table
+

@@ -1,0 +1,82 @@
+table dim_product
+	lineageTag: 26fbef68-c4a0-4b41-baad-4ad079a5839c
+
+	column product_id
+		dataType: string
+		lineageTag: f514d7c6-93c3-46ad-b775-8c069f5240e0
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_label
+		dataType: string
+		lineageTag: 03956fa2-95aa-4c8b-8f54-04cd12964331
+		summarizeBy: none
+		sourceColumn: product_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: f142287b-0aff-4cf6-8cb6-c95e4dc37178
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		lineageTag: 0908d3ae-e2a1-411b-828a-6d26d33d707c
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_label
+		dataType: string
+		lineageTag: 86895b5f-63c0-4deb-ac33-9dc7f144c5ea
+		summarizeBy: none
+		sourceColumn: seller_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column list_price_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: 0237804c-ea6b-429a-bec8-4b276ba59910
+		summarizeBy: sum
+		sourceColumn: list_price_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_cost_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b5a1fcb-8a01-4123-80a7-29c08505d943
+		summarizeBy: sum
+		sourceColumn: unit_cost_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column weight_kg
+		dataType: double
+		lineageTag: b7f151bb-517f-464f-8afb-f6341817772e
+		summarizeBy: sum
+		sourceColumn: weight_kg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([BillingProject="jda-k1"]),
+				    #"jda-k1" = Source{[Name="jda-k1"]}[Data],
+				    Dan_Shopee_mart_Schema = #"jda-k1"{[Name="Dan_Shopee_mart",Kind="Schema"]}[Data],
+				    dim_product_Table = Dan_Shopee_mart_Schema{[Name="dim_product",Kind="Table"]}[Data]
+				in
+				    dim_product_Table
+

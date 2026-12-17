@@ -1,0 +1,239 @@
+table ana_seller_scorecard
+	lineageTag: 1d8e3571-f871-429c-b6b8-92b755deae74
+
+	column seller_id
+		dataType: string
+		lineageTag: f5a1df37-31f1-4f7a-b49f-023252b7f9fa
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: f7129c49-e772-4c00-b235-a65daf6b536f
+		summarizeBy: sum
+		sourceColumn: n_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_cancelled
+		dataType: int64
+		formatString: #,0
+		lineageTag: de605c1e-b577-4cdd-b3ec-a297f74218b5
+		summarizeBy: sum
+		sourceColumn: n_cancelled
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_delivered
+		dataType: int64
+		formatString: #,0
+		lineageTag: 37e0d019-e59d-4236-ab6c-edc06fa08cae
+		summarizeBy: sum
+		sourceColumn: n_delivered
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_late
+		dataType: int64
+		formatString: #,0
+		lineageTag: 388de85f-0961-42b9-a3c3-4b52ce127564
+		summarizeBy: sum
+		sourceColumn: n_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_seller_avoidable
+		dataType: int64
+		formatString: #,0
+		lineageTag: 51f57ab9-12bf-4f39-8245-5063b7278a76
+		summarizeBy: sum
+		sourceColumn: n_seller_avoidable
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_carrier_avoidable
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9f8850bf-a37c-46ae-8525-7fd6e7ad7b50
+		summarizeBy: sum
+		sourceColumn: n_carrier_avoidable
+
+		annotation SummarizationSetBy = Automatic
+
+	column processing_p50_h
+		dataType: double
+		formatString: 0.0
+		lineageTag: d499b2f4-9e1c-4d77-bd6f-165e82d5974e
+		summarizeBy: sum
+		sourceColumn: processing_p50_h
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column processing_p90_h
+		dataType: double
+		formatString: 0.0
+		lineageTag: e1ec90c8-7721-4373-b3e0-9e1e0d4ddf58
+		summarizeBy: sum
+		sourceColumn: processing_p90_h
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column transit_p50_h
+		dataType: double
+		formatString: 0.0
+		lineageTag: 44b94bdf-4922-47b4-b00e-b4147c06472d
+		summarizeBy: sum
+		sourceColumn: transit_p50_h
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_rating
+		dataType: double
+		formatString: 0.0
+		lineageTag: ac36704a-b7ab-46cf-88eb-1101937fcfdb
+		summarizeBy: sum
+		sourceColumn: avg_rating
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column n_reviews
+		dataType: int64
+		formatString: #,0
+		lineageTag: 046d4968-8174-4ef9-aca1-f146b13c5c8a
+		summarizeBy: sum
+		sourceColumn: n_reviews
+
+		annotation SummarizationSetBy = Automatic
+
+	column cancellation_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: ef5facde-578e-4573-a79b-5affaf00a9f3
+		summarizeBy: sum
+		sourceColumn: cancellation_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column late_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: df88ab95-2fb3-4936-be46-ef875010e030
+		summarizeBy: sum
+		sourceColumn: late_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column late_rate_ci_low
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 17a890a0-4fc2-40e0-b7cf-d08557b6a0cb
+		summarizeBy: sum
+		sourceColumn: late_rate_ci_low
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column late_rate_ci_high
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 7c5c6998-9f21-4294-8c3e-306a556d30f8
+		summarizeBy: sum
+		sourceColumn: late_rate_ci_high
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column late_rate_overall
+		dataType: double
+		formatString: 0.0%
+		lineageTag: bf5704c8-1bbd-4f58-a701-358e2a53f8c1
+		summarizeBy: sum
+		sourceColumn: late_rate_overall
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_late_significantly_high
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 93d14318-cb47-436c-8368-86db8a9b4450
+		summarizeBy: none
+		sourceColumn: is_late_significantly_high
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_slow_processing
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 096e4f80-d897-49c6-9357-1f34d4839b8f
+		summarizeBy: none
+		sourceColumn: is_slow_processing
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_eligible
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2b270f50-4322-4746-aef0-6be28fb751d9
+		summarizeBy: none
+		sourceColumn: is_eligible
+
+		annotation SummarizationSetBy = Automatic
+
+	column priority_rank
+		dataType: double
+		lineageTag: d6f34fbc-b970-4f45-bab9-37f572ee7ee1
+		summarizeBy: sum
+		sourceColumn: priority_rank
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_selected
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5c60900f-4e77-49b9-8a6e-b9c2286aaee0
+		summarizeBy: none
+		sourceColumn: is_selected
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Seller Group' = IF ( ana_seller_scorecard[is_slow_processing], "Slow processing (18)", "Normal (132)" )
+		dataType: string
+		lineageTag: 2f446ba4-de3c-590a-ade6-73b10791c7af
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ana_seller_scorecard = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([BillingProject="jda-k1"]),
+				    #"jda-k1" = Source{[Name="jda-k1"]}[Data],
+				    Dan_Shopee_mart_Schema = #"jda-k1"{[Name="Dan_Shopee_mart",Kind="Schema"]}[Data],
+				    ana_seller_scorecard_Table = Dan_Shopee_mart_Schema{[Name="ana_seller_scorecard",Kind="Table"]}[Data]
+				in
+				    ana_seller_scorecard_Table
+
+	annotation PBI_ResultType = Table
+

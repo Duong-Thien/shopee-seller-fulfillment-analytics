@@ -1,0 +1,63 @@
+table ana_repeat_cohort
+	lineageTag: 3148e597-01fb-4150-b016-7552dfbc17ee
+
+	column first_delivered_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6e433ae1-b220-487c-a36f-563c31a87bc6
+		summarizeBy: none
+		sourceColumn: first_delivered_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column n_customers
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5fbc7b2e-5604-47b0-9db9-1087451aa85c
+		summarizeBy: sum
+		sourceColumn: n_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_eligible
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9256b2c7-7ebf-48d5-91b8-82a6a1f5ad01
+		summarizeBy: sum
+		sourceColumn: n_eligible
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_repeat
+		dataType: int64
+		formatString: #,0
+		lineageTag: 13651a95-2d79-4739-81c0-5e7976ecc2e3
+		summarizeBy: sum
+		sourceColumn: n_repeat
+
+		annotation SummarizationSetBy = Automatic
+
+	column repeat_rate_30d
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 9d04ad86-5c11-4d5c-937b-5a4a7ec12ad2
+		summarizeBy: sum
+		sourceColumn: repeat_rate_30d
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition ana_repeat_cohort = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([BillingProject="jda-k1"]),
+				    #"jda-k1" = Source{[Name="jda-k1"]}[Data],
+				    Dan_Shopee_mart_Schema = #"jda-k1"{[Name="Dan_Shopee_mart",Kind="Schema"]}[Data],
+				    ana_repeat_cohort_Table = Dan_Shopee_mart_Schema{[Name="ana_repeat_cohort",Kind="Table"]}[Data]
+				in
+				    ana_repeat_cohort_Table
+

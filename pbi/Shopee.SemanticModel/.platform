@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Shopee"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "13b083dc-e379-4b07-88d6-d38e79da1fa3"
+  }
+}

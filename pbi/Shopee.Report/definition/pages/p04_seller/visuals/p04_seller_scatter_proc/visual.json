@@ -1,0 +1,146 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "p04_seller_scatter_proc",
+  "position": {
+    "x": 660,
+    "y": 68,
+    "z": 5000,
+    "height": 370,
+    "width": 600,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ana_seller_scorecard"
+                    }
+                  },
+                  "Property": "seller_id"
+                }
+              },
+              "queryRef": "ana_seller_scorecard.seller_id",
+              "nativeQueryRef": "Seller",
+              "displayName": "Seller"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ana_seller_scorecard"
+                    }
+                  },
+                  "Property": "Seller Group"
+                }
+              },
+              "queryRef": "ana_seller_scorecard.Seller Group",
+              "nativeQueryRef": "Seller group",
+              "displayName": "Seller group"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ana_seller_scorecard"
+                        }
+                      },
+                      "Property": "processing_p50_h"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(ana_seller_scorecard.processing_p50_h)",
+              "nativeQueryRef": "Processing P50 (h)",
+              "displayName": "Processing P50 (h)"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ana_seller_scorecard"
+                        }
+                      },
+                      "Property": "late_rate"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(ana_seller_scorecard.late_rate)",
+              "nativeQueryRef": "Late rate",
+              "displayName": "Late rate"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Q4 · Processing median vs late rate — gap between 14.2h and 19.5h, no seller in between'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F2937'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

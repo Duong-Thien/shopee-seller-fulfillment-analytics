@@ -1,0 +1,229 @@
+table _Measures
+	lineageTag: f6d078fb-1689-5bac-af98-775be2c75667
+
+	/// KPI. COUNT order_id, all statuses, by order date.
+	measure 'Orders Placed' = COUNTROWS ( fct_orders )
+		formatString: #,0
+		displayFolder: 1. Volume & Value
+		lineageTag: 38b668c2-abc6-52dc-9b98-2c18281eee3d
+
+	/// KPI. Orders with status delivered, by order date (order cohort).
+	measure 'Delivered Orders' = CALCULATE ( COUNTROWS ( fct_orders ), fct_orders[is_delivered] = TRUE () )
+		formatString: #,0
+		displayFolder: 1. Volume & Value
+		lineageTag: 1eee637c-f2ad-5bc0-a2e2-0f3bcd4773d7
+
+	/// KPI. Gross merchandise before discount on delivered orders. Not platform revenue.
+	measure 'Delivered GMV' = CALCULATE ( SUM ( fct_orders[gross_merchandise_vnd] ), fct_orders[is_delivered] = TRUE () )
+		formatString: #,0
+		displayFolder: 1. Volume & Value
+		lineageTag: 47a3d56d-cfbf-5f02-b2d9-5417a9547352
+
+	/// KPI. Gross - item discount on delivered orders. Refunds not deducted.
+	measure 'Net Merchandise' = CALCULATE ( SUM ( fct_orders[net_merchandise_vnd] ), fct_orders[is_delivered] = TRUE () )
+		formatString: #,0
+		displayFolder: 1. Volume & Value
+		lineageTag: d1e14f6b-2858-565b-90f7-02939409dbab
+
+	/// KPI. Net merchandise / delivered orders. BLANK when no delivered order.
+	measure 'Delivered AOV' = DIVIDE ( [Net Merchandise], [Delivered Orders] )
+		formatString: #,0
+		displayFolder: 1. Volume & Value
+		lineageTag: 0f57f6d0-c3c5-5944-a105-d48d90cf00b1
+
+	/// Orders with status cancelled, by order date.
+	measure 'Cancelled Orders' = CALCULATE ( COUNTROWS ( fct_orders ), fct_orders[is_cancelled] = TRUE () )
+		formatString: #,0
+		displayFolder: 1. Volume & Value
+		lineageTag: e9fc63df-9443-5e4a-bebf-8f7e479bae0f
+
+	/// KPI. Cancelled / orders placed, order cohort. Latest month not yet stable.
+	measure 'Cancellation Rate' = DIVIDE ( [Cancelled Orders], [Orders Placed] )
+		formatString: 0.0%
+		displayFolder: 1. Volume & Value
+		lineageTag: 30749a68-8561-504b-a11d-71f59746358c
+
+	/// Delivered orders counted on delivery date (denominator of on-time rate).
+	measure 'Delivered Orders (by delivery date)' = CALCULATE ( [Delivered Orders], USERELATIONSHIP ( fct_orders[delivered_date], dim_date[date_day] ) )
+		formatString: #,0
+		displayFolder: 2. Fulfillment
+		lineageTag: 71917a1a-3d99-5630-a317-34f1bc93d957
+
+	/// Delivered with delivered_at <= promised_at, by delivery date.
+	measure 'On-time Deliveries' = CALCULATE ( COUNTROWS ( fct_orders ), fct_orders[is_on_time] = TRUE (), USERELATIONSHIP ( fct_orders[delivered_date], dim_date[date_day] ) )
+		formatString: #,0
+		displayFolder: 2. Fulfillment
+		lineageTag: 4869c9f7-2e9c-5ae7-b7a1-2b4bef8c86cd
+
+	/// KPI. On-time / delivered, by delivery date. In-transit orders excluded.
+	measure 'On-time Delivery Rate' = DIVIDE ( [On-time Deliveries], [Delivered Orders (by delivery date)] )
+		formatString: 0.0%
+		displayFolder: 2. Fulfillment
+		lineageTag: b92c9d82-df08-56a0-9dd0-b1d7ce4fe726
+
+	/// 1 - on-time delivery rate, by delivery date.
+	measure 'Late Delivery Rate' = IF ( [Delivered Orders (by delivery date)] > 0, 1 - [On-time Delivery Rate] )
+		formatString: 0.0%
+		displayFolder: 2. Fulfillment
+		lineageTag: f17109a3-68b3-5124-9ba7-e959fe56ae59
+
+	/// KPI. In-transit shipments with promised_at before snapshot 2026-07-01 00:00.
+	measure 'Overdue Backlog' = CALCULATE ( COUNTROWS ( fct_orders ), fct_orders[is_overdue_backlog] = TRUE () )
+		formatString: #,0
+		displayFolder: 2. Fulfillment
+		lineageTag: 7b54727f-e769-55f5-b6d9-14886397e768
+
+	/// Delivered late + overdue backlog, by order date.
+	measure 'Late Orders (order cohort)' = CALCULATE ( COUNTROWS ( fct_orders ), fct_orders[is_late_incl_backlog] = TRUE () )
+		formatString: #,0
+		displayFolder: 2. Fulfillment
+		lineageTag: 3cc7686a-8827-5853-921f-c01b85b94996
+
+	/// Late incl. overdue backlog / (delivered + overdue backlog), by order date. For trends by order week/month.
+	measure 'Late Rate (order cohort)' = DIVIDE ( [Late Orders (order cohort)], [Delivered Orders] + [Overdue Backlog] )
+		formatString: 0.0%
+		displayFolder: 2. Fulfillment
+		lineageTag: d9b770a4-1ec2-5a82-b8b8-6492b644202e
+
+	/// KPI. Median of handed_over_at - confirmed_at, handed-over shipments.
+	measure 'Processing P50 (h)' = MEDIAN ( fct_orders[processing_hours] )
+		formatString: 0.0
+		displayFolder: 2. Fulfillment
+		lineageTag: 62fb2c7b-503c-5181-9a71-b6b66ff1b6b5
+
+	/// KPI. P90 of seller processing hours.
+	measure 'Processing P90 (h)' = PERCENTILEX.INC ( FILTER ( fct_orders, NOT ISBLANK ( fct_orders[processing_hours] ) ), fct_orders[processing_hours], 0.9 )
+		formatString: 0.0
+		displayFolder: 2. Fulfillment
+		lineageTag: a378b588-49f4-5fd9-af2d-640da858cbf9
+
+	/// KPI. Median of delivered_at - handed_over_at, delivered shipments.
+	measure 'Transit P50 (h)' = MEDIAN ( fct_orders[transit_hours] )
+		formatString: 0.0
+		displayFolder: 2. Fulfillment
+		lineageTag: c4f2d60a-9f29-5011-b21c-ae2a69f349f1
+
+	/// KPI. P90 of transit hours.
+	measure 'Transit P90 (h)' = PERCENTILEX.INC ( FILTER ( fct_orders, NOT ISBLANK ( fct_orders[transit_hours] ) ), fct_orders[transit_hours], 0.9 )
+		formatString: 0.0
+		displayFolder: 2. Fulfillment
+		lineageTag: c8cf0779-0389-5022-99c7-5c2c99983135
+
+	/// KPI. Average rating of orders with a review. Missing review is not 0.
+	measure 'Average Review' = AVERAGE ( fct_orders[rating] )
+		formatString: 0.00
+		displayFolder: 3. Customer
+		lineageTag: dfedf991-e41d-50f8-bc99-f7c59d3ad0df
+
+	/// Number of reviews (respondents).
+	measure 'Review Count' = COUNT ( fct_orders[rating] )
+		formatString: #,0
+		displayFolder: 3. Customer
+		lineageTag: cbd734da-be0c-5bb0-9e73-4ad5dd942cd5
+
+	/// Share of 1-2 star reviews among orders with a review.
+	measure 'Low Rating Share' = DIVIDE ( CALCULATE ( COUNTROWS ( fct_orders ), fct_orders[has_review] = TRUE (), fct_orders[rating] <= 2 ), [Review Count] )
+		formatString: 0.0%
+		displayFolder: 3. Customer
+		lineageTag: a6225706-b66a-5db2-861b-d4d6910cbf2b
+
+	/// Customers whose first delivery + 30 days <= snapshot, by first delivery date.
+	measure 'Repeat Eligible Customers' = CALCULATE ( COUNTROWS ( fct_orders ), fct_orders[is_repeat_eligible_30d] = TRUE (), USERELATIONSHIP ( fct_orders[delivered_date], dim_date[date_day] ) )
+		formatString: #,0
+		displayFolder: 3. Customer
+		lineageTag: a020ab11-37b7-5175-ba76-ae954b7d5714
+
+	/// Eligible customers with another non-cancelled order placed within 30 days after first delivery.
+	measure 'Repeat Customers 30d' = CALCULATE ( COUNTROWS ( fct_orders ), fct_orders[is_repeat_30d] = TRUE (), USERELATIONSHIP ( fct_orders[delivered_date], dim_date[date_day] ) )
+		formatString: #,0
+		displayFolder: 3. Customer
+		lineageTag: 7e830be4-5a00-5003-97ca-e3d81fcbfd85
+
+	/// KPI. Repeat customers 30d / eligible customers (first-delivery cohort, censored at snapshot).
+	measure '30-day Repeat Rate' = DIVIDE ( [Repeat Customers 30d], [Repeat Eligible Customers] )
+		formatString: 0.0%
+		displayFolder: 3. Customer
+		lineageTag: 3b62e0b3-a530-554d-8c7c-660014b53b92
+
+	/// Successful charges, by payment date.
+	measure 'Charge Success' = CALCULATE ( SUM ( fct_payments[amount_vnd] ), fct_payments[payment_type] = "charge", fct_payments[payment_status] = "success", USERELATIONSHIP ( fct_payments[payment_date], dim_date[date_day] ) )
+		formatString: #,0
+		displayFolder: 4. Cash
+		lineageTag: 95af78f7-22ff-5ff9-8d99-4761bf8cb9c0
+
+	/// Successful refunds, by payment date.
+	measure 'Refund Success' = CALCULATE ( SUM ( fct_payments[amount_vnd] ), fct_payments[payment_type] = "refund", fct_payments[payment_status] = "success", USERELATIONSHIP ( fct_payments[payment_date], dim_date[date_day] ) )
+		formatString: #,0
+		displayFolder: 4. Cash
+		lineageTag: 3babf9bc-b666-5725-a7c9-de038bfad867
+
+	/// KPI. Charge success - refund success, by payment date. Failed/pending excluded. Not profit.
+	measure 'Net Captured Cash' = CALCULATE ( SUM ( fct_payments[signed_amount_vnd] ), USERELATIONSHIP ( fct_payments[payment_date], dim_date[date_day] ) )
+		formatString: #,0
+		displayFolder: 4. Cash
+		lineageTag: 144b20fc-28e3-52d7-a2dd-cdf0459418ab
+
+	/// KPI. Shipping cost - (shipping fee - subsidy) on handed-over shipments. Not company profit.
+	measure 'Shipping Funding Gap' = SUM ( fct_orders[shipping_funding_gap_vnd] )
+		formatString: #,0
+		displayFolder: 4. Cash
+		lineageTag: 87ec8c7e-1ccd-536d-9481-db1e9b294f6a
+
+	/// Late orders incl. overdue backlog, each assigned to exactly one root cause.
+	measure 'Late Orders (root cause)' = SUM ( ana_late_root_cause[n_late_orders] )
+		formatString: #,0
+		displayFolder: 5. Analysis
+		lineageTag: acc21b8d-5a7e-5e6e-8a89-c4a9c742a5a0
+
+	/// Root-cause share of all late orders.
+	measure 'Share of Late Orders' = DIVIDE ( [Late Orders (root cause)], CALCULATE ( [Late Orders (root cause)], ALL ( ana_late_root_cause ) ) )
+		formatString: 0.0%
+		displayFolder: 5. Analysis
+		lineageTag: 5d74d82e-543b-5015-987d-2a1d1cfa5b13
+
+	/// Late incl. backlog / resolved, by order week (ana_carrier_weekly).
+	measure 'Weekly Late Rate' = DIVIDE ( SUM ( ana_carrier_weekly[n_late] ), SUM ( ana_carrier_weekly[n_resolved] ) )
+		formatString: 0.0%
+		displayFolder: 5. Analysis
+		lineageTag: f7b21b47-834a-570e-a67d-a4ce9851c651
+
+	/// Late incl. backlog / resolved per origin x destination (ana_carrier_route_month).
+	measure 'Route Late Rate' = DIVIDE ( SUM ( ana_carrier_route_month[n_late] ), SUM ( ana_carrier_route_month[n_resolved] ) )
+		formatString: 0.0%
+		displayFolder: 5. Analysis
+		lineageTag: 6967629c-50cb-54ef-b076-8e5a3b66b82d
+
+	/// Orders per day, campaign vs normal days.
+	measure 'Campaign Orders per Day' = DIVIDE ( SUM ( ana_campaign_month[n_orders] ), SUM ( ana_campaign_month[n_days] ) )
+		formatString: #,0
+		displayFolder: 5. Analysis
+		lineageTag: cb874631-119e-55de-aa9b-ecdd74843bd6
+
+	/// Cancelled / orders, campaign vs normal days.
+	measure 'Campaign Cancellation Rate' = DIVIDE ( SUM ( ana_campaign_month[n_cancelled] ), SUM ( ana_campaign_month[n_orders] ) )
+		formatString: 0.0%
+		displayFolder: 5. Analysis
+		lineageTag: e370f144-be6f-5d98-b34b-4493f705ccec
+
+	/// Late / delivered, campaign vs normal days, excl. Carrier_B to BD/CT from 01/04.
+	measure 'Campaign Late Rate' = DIVIDE ( SUM ( ana_campaign_late[n_late] ), SUM ( ana_campaign_late[n_delivered] ) )
+		formatString: 0.0%
+		displayFolder: 5. Analysis
+		lineageTag: 63b67d52-2874-546d-8ea9-95c5ccf27721
+
+	column _
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f4bbeaee-67f7-51b2-94bf-f36efb2a4a26
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [_]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "_", 0 )
+
+	annotation PBI_Id = 0

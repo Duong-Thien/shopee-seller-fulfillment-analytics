@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "p01_contents",
+    "p02_exec",
+    "p03_fulfillment",
+    "p04_seller",
+    "p05_campaign_cash",
+    "p06_glossary"
+  ],
+  "activePageName": "p01_contents"
+}

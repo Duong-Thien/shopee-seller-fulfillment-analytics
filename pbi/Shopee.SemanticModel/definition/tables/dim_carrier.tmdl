@@ -1,0 +1,39 @@
+table dim_carrier
+	lineageTag: eb817cdf-554e-4ec1-9802-e31ea7fc0dd2
+
+	column carrier
+		dataType: string
+		lineageTag: 5c3dd671-2f1d-4f67-a407-ca226e9d7e59
+		summarizeBy: none
+		sourceColumn: carrier
+
+		annotation SummarizationSetBy = Automatic
+
+	column carrier_name
+		dataType: string
+		lineageTag: 2a8be146-1c4e-44e0-bfca-0d07344614f4
+		summarizeBy: none
+		sourceColumn: carrier_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_platform_carrier
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9894fad5-752b-42bf-91b1-2785e883dd1b
+		summarizeBy: none
+		sourceColumn: is_platform_carrier
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_carrier = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([BillingProject="jda-k1"]),
+				    #"jda-k1" = Source{[Name="jda-k1"]}[Data],
+				    Dan_Shopee_mart_Schema = #"jda-k1"{[Name="Dan_Shopee_mart",Kind="Schema"]}[Data],
+				    dim_carrier_Table = Dan_Shopee_mart_Schema{[Name="dim_carrier",Kind="Table"]}[Data]
+				in
+				    dim_carrier_Table
+

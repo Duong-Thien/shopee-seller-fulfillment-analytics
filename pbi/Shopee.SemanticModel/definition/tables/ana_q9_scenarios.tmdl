@@ -1,0 +1,59 @@
+table ana_q9_scenarios
+	lineageTag: e4c5c93d-c3dd-4af3-b63f-5b2bba7c386e
+
+	column scenario
+		dataType: string
+		lineageTag: 481c28be-ed36-4754-8428-ddc857473072
+		summarizeBy: none
+		sourceColumn: scenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column component
+		dataType: string
+		lineageTag: 3c6ceaec-a5dd-4fee-b04e-491258bd79ea
+		summarizeBy: none
+		sourceColumn: component
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_late_avoidable
+		dataType: int64
+		formatString: #,0
+		lineageTag: 324d1677-0fda-4771-ab71-d5e6f5fa2403
+		summarizeBy: sum
+		sourceColumn: n_late_avoidable
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_late_total
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8da2cd41-737f-4ce3-a9dc-c61a5580cc53
+		summarizeBy: sum
+		sourceColumn: n_late_total
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct_of_late
+		dataType: double
+		formatString: 0.0%
+		lineageTag: ec1c49ef-0e3c-43ec-9ee6-beec0ee0ad84
+		summarizeBy: sum
+		sourceColumn: pct_of_late
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition ana_q9_scenarios = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([BillingProject="jda-k1"]),
+				    #"jda-k1" = Source{[Name="jda-k1"]}[Data],
+				    Dan_Shopee_mart_Schema = #"jda-k1"{[Name="Dan_Shopee_mart",Kind="Schema"]}[Data],
+				    ana_q9_scenarios_Table = Dan_Shopee_mart_Schema{[Name="ana_q9_scenarios",Kind="Table"]}[Data]
+				in
+				    ana_q9_scenarios_Table
+

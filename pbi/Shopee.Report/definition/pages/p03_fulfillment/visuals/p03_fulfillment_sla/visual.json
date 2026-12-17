@@ -1,0 +1,158 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "p03_fulfillment_sla",
+  "position": {
+    "x": 20,
+    "y": 378,
+    "z": 8000,
+    "height": 306,
+    "width": 400,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ana_sla_simulation"
+                    }
+                  },
+                  "Property": "route_type"
+                }
+              },
+              "queryRef": "ana_sla_simulation.route_type",
+              "nativeQueryRef": "Route type",
+              "displayName": "Route type"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ana_sla_simulation"
+                        }
+                      },
+                      "Property": "late_rate_current"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(ana_sla_simulation.late_rate_current)",
+              "nativeQueryRef": "Current SLA (3d / 5d)",
+              "displayName": "Current SLA (3d / 5d)"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ana_sla_simulation"
+                        }
+                      },
+                      "Property": "late_rate_if_sla_4d"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(ana_sla_simulation.late_rate_if_sla_4d)",
+              "nativeQueryRef": "If SLA = 4 days",
+              "displayName": "If SLA = 4 days"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ana_sla_simulation"
+                        }
+                      },
+                      "Property": "late_rate_if_sla_5d"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(ana_sla_simulation.late_rate_if_sla_5d)",
+              "nativeQueryRef": "If SLA = 5 days",
+              "displayName": "If SLA = 5 days"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Q4 · Same transit, different promise: late rate under SLA scenarios (excl. Carrier_B BD/CT)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F2937'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

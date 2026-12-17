@@ -1,0 +1,108 @@
+table ana_campaign_late
+	lineageTag: e0faa267-296f-48ab-b1d0-ff17fff6b6ef
+
+	column ordered_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3ebad45e-0973-435f-abcd-2edb6bc1c371
+		summarizeBy: none
+		sourceColumn: ordered_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column carrier
+		dataType: string
+		lineageTag: 609841a5-5acc-4114-a3d0-4ba3db7dbfc6
+		summarizeBy: none
+		sourceColumn: carrier
+
+		annotation SummarizationSetBy = Automatic
+
+	column route_type
+		dataType: string
+		lineageTag: 24af4b19-a358-4731-b233-66a4cca56f2f
+		summarizeBy: none
+		sourceColumn: route_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_campaign
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1d146827-9c3c-4c11-ad2a-73c22abf3ec4
+		summarizeBy: none
+		sourceColumn: is_campaign
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_delivered
+		dataType: int64
+		formatString: #,0
+		lineageTag: 43917dec-524e-4cce-9ce2-bcfbc1ef75d6
+		summarizeBy: sum
+		sourceColumn: n_delivered
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_late
+		dataType: int64
+		formatString: #,0
+		lineageTag: fd9f9c6d-11c9-4919-9acf-242dda317f24
+		summarizeBy: sum
+		sourceColumn: n_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column late_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 5655fb69-8ced-44a5-8459-c60eef0c1358
+		summarizeBy: sum
+		sourceColumn: late_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column processing_p50_h
+		dataType: double
+		formatString: 0.0
+		lineageTag: f35207eb-060b-4142-87ee-4d787b3d2d2f
+		summarizeBy: sum
+		sourceColumn: processing_p50_h
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column transit_p50_h
+		dataType: double
+		formatString: 0.0
+		lineageTag: 3d321004-10c8-446b-875b-03daf8673249
+		summarizeBy: sum
+		sourceColumn: transit_p50_h
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Day Type' = IF ( ana_campaign_late[is_campaign], "Campaign day", "Normal day" )
+		dataType: string
+		lineageTag: 0857d50d-c7e3-5225-a9cc-aa215893ba1a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ana_campaign_late = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([BillingProject="jda-k1"]),
+				    #"jda-k1" = Source{[Name="jda-k1"]}[Data],
+				    Dan_Shopee_mart_Schema = #"jda-k1"{[Name="Dan_Shopee_mart",Kind="Schema"]}[Data],
+				    ana_campaign_late_Table = Dan_Shopee_mart_Schema{[Name="ana_campaign_late",Kind="Table"]}[Data]
+				in
+				    ana_campaign_late_Table
+

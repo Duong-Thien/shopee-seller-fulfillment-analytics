@@ -6,6 +6,8 @@
 
 ## Headlines (H1 2026, synthetic data)
 
+> **Two changes would avoid 73% of late orders** (3,658 of 5,041): move Carrier_B off routes to Binh Duong/Can Tho, and set the intra-city delivery promise to 4 days. The intra-city SLA change alone takes the late rate from **10.6% to 6.1%**.
+
 Late = delivered after `promised_at`; overall late rate **10.6%** (4,985 / 46,918 delivered orders). Details: [`docs/findings.md`](docs/findings.md).
 
 1. **Intra-city SLA:** 62% of late orders are intra-city, while intra- and inter-city transit are the same (median ~50h). The intra-city promise is 3 days vs 5 for inter-city. In simulation, moving the intra-city SLA to 4 days would remove 2,123 late orders (late rate 10.6% → 6.1%). Trade-off: a longer promise may lower conversion, which this data cannot measure.
@@ -14,8 +16,7 @@ Late = delivered after `promised_at`; overall late rate **10.6%** (4,985 / 46,91
 4. **Campaign days** bring 2.9× more orders per day and 2.6× more late deliveries within the same month, carrier and route type, because transit adds about 24h. Seller processing does not slow down.
 5. **Late deliveries rate 2.9★ vs 4.4★** (1–2★ share 27.5% vs 0.15%). This is an observed association, not causal.
 
-**Root cause of all 5,041 late orders (incl. overdue backlog), each order assigned to exactly one cause:** intra-city SLA 42% · Carrier_B to BD/CT 30% · slow sellers 19% · campaign day 8%.
-**What to fix:** the brief's "10 sellers + 3 routes" avoids 1,065 late orders (21%). Switching Carrier_B off all BD/CT routes and setting the intra-city SLA to 4 days avoids 3,658 (73%).
+**Brief question 9 ("10 sellers + 3 routes"):** the selected 10 sellers and 3 routes avoid 1,065 late orders (21%). The two changes above avoid 3,658 (73%); doing the 10 sellers as well brings the total to 4,236 (84%), with no double counting.
 
 ## Pipeline
 
@@ -48,3 +49,11 @@ Sandbox blocks `CREATE TABLE/VIEW` unless the dataset has a default expiration �
 ## Data quality
 
 See [`docs/data_quality_report.md`](docs/data_quality_report.md).
+
+## Limitations
+
+- **Synthetic data.** Every late order is assigned to one root-cause group by priority (Carrier_B → BD/CT, intra-city SLA, slow seller with processing > P90, campaign day, other). In this dataset the residual group "other" is **0**, because the simulator generated late deliveries from exactly these mechanisms. Real data would always leave a residual, and the priority order would change the split.
+- **Correlation ≠ causation**: rating vs late delivery is an observed association; other drivers overlap (intra-city, campaign days, Carrier_B, slow sellers).
+- **SLA trade-off not measurable**: there is no funnel or conversion data, so the cost of a longer delivery promise is unknown.
+- **No commission, inventory, acquisition cost or seller settlement data**: GMV and net captured cash are not platform revenue or profit.
+- **End-of-period cohorts are immature**: 713 orders still open at snapshot; 30-day repeat excludes customers with less than 30 days of observation.

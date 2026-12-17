@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "p01_contents_desc2",
+  "position": {
+    "x": 400,
+    "y": 264,
+    "z": 5000,
+    "height": 60,
+    "width": 820,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Q4–Q5: late rate by week × carrier (Carrier_B break on 01/04), route heatmap, SLA simulation.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "color": "#1F2937",
+                      "fontSize": "12pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

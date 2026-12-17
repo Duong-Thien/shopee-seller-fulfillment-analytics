@@ -4,6 +4,8 @@
 > Kỳ 01/01–30/06/2026, snapshot 01/07/2026 00:00. Các liên hệ là **quan sát**, không khẳng định nhân quả.
 > Cập nhật 18/12/2026.
 
+> **Headline: hai thay đổi tránh được 73% số đơn trễ** (3.658 / 5.041): chuyển Carrier_B khỏi các tuyến tới Binh Duong/Can Tho, và đặt SLA nội tỉnh 4 ngày. Riêng SLA nội tỉnh 3 → 4 ngày đưa late rate chung từ **10,6% xuống 6,1%**.
+
 **Định nghĩa dùng xuyên suốt**
 - *Late rate (KPI chính)* = đơn delivered có `delivered_at > promised_at` / đơn delivered. Toàn kỳ: **10,62%** (4.985 / 46.918).
 - *Đơn trễ theo cohort đặt* (dùng cho xu hướng tuần/tháng đặt và phân rã nguyên nhân): đơn đã giao trễ + overdue backlog (in_transit quá hạn tại snapshot, tính là trễ) = **5.041** đơn.
@@ -25,7 +27,6 @@ Mỗi đơn trễ (5.041, gồm backlog) được gán vào **đúng 1 nhóm**, 
 | d | Ngày campaign | đặt trong ngày shopping event | **418** | 8,3% |
 | e | Còn lại | — | **0** | 0% |
 
-Nhóm (e) = 0: kiểm chéo cho thấy mọi đơn trễ ngoài (a), (b) đều là đơn ngày campaign, hoặc của seller chậm có processing > P90. Data synthetic được sinh ra từ đúng 4 cơ chế này. Với data thật sẽ luôn có phần "còn lại", và thứ tự ưu tiên khi gán nhóm sẽ ảnh hưởng tới kết quả.
 
 ---
 
@@ -159,3 +160,12 @@ Mỗi seller/tuyến cần đủ ~200 đơn trong cửa sổ đo; nếu chưa đ
 | H4 | Hủy 6,3% vs 4,2% | 6,28% vs 4,25% | Khớp (làm tròn) |
 | H5 | 1–2 sao 19% vs 0,1% | **27,5% vs 0,15%** | Sơ bộ chia cho mọi đơn delivered (gồm đơn không review); đúng phải chia cho đơn có review. 27,5% × 70,7% ≈ 19,4% |
 | H2, H3 | — | Khớp | — |
+
+---
+
+## Giới hạn
+
+- **Data synthetic.** Trong phân rã nguyên nhân, nhóm (e) "Còn lại" = 0. Kiểm chéo cho thấy mọi đơn trễ ngoài (a), (b) đều là đơn ngày campaign, hoặc của seller chậm có processing > P90; tức simulator sinh đơn trễ từ đúng 4 cơ chế này. Với data thật sẽ luôn có phần dư, và thứ tự ưu tiên khi gán nhóm sẽ ảnh hưởng kết quả. Vì vậy **không** dùng "4 nguyên nhân giải thích toàn bộ" làm kết luận.
+- Tương quan ≠ nhân quả (rating vs giao trễ). Tác động của SLA dài hơn lên conversion không đo được, vì không có data funnel.
+- Không có data hoa hồng, tồn kho, chi phí UA, settlement: GMV và net captured cash không phải doanh thu hay lợi nhuận của nền tảng.
+- Cohort cuối kỳ chưa đủ thời gian: còn 713 đơn mở tại snapshot; repeat 30 ngày đã loại khách chưa đủ 30 ngày quan sát.

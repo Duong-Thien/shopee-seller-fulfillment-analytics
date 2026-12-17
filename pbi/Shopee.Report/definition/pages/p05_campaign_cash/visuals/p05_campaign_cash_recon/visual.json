@@ -1,0 +1,279 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "p05_campaign_cash_recon",
+  "position": {
+    "x": 20,
+    "y": 370,
+    "z": 7000,
+    "height": 200,
+    "width": 1240,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ana_cash_reconciliation"
+                    }
+                  },
+                  "Property": "order_status"
+                }
+              },
+              "queryRef": "ana_cash_reconciliation.order_status",
+              "nativeQueryRef": "Order status",
+              "displayName": "Order status"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ana_cash_reconciliation"
+                        }
+                      },
+                      "Property": "n_orders"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ana_cash_reconciliation.n_orders)",
+              "nativeQueryRef": "Orders",
+              "displayName": "Orders"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ana_cash_reconciliation"
+                        }
+                      },
+                      "Property": "gross_merchandise_vnd"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ana_cash_reconciliation.gross_merchandise_vnd)",
+              "nativeQueryRef": "Gross merchandise",
+              "displayName": "Gross merchandise"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ana_cash_reconciliation"
+                        }
+                      },
+                      "Property": "item_discount_vnd"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ana_cash_reconciliation.item_discount_vnd)",
+              "nativeQueryRef": "Item discount",
+              "displayName": "Item discount"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ana_cash_reconciliation"
+                        }
+                      },
+                      "Property": "net_merchandise_vnd"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ana_cash_reconciliation.net_merchandise_vnd)",
+              "nativeQueryRef": "Net merchandise",
+              "displayName": "Net merchandise"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ana_cash_reconciliation"
+                        }
+                      },
+                      "Property": "customer_due_vnd"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ana_cash_reconciliation.customer_due_vnd)",
+              "nativeQueryRef": "Customer due",
+              "displayName": "Customer due"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ana_cash_reconciliation"
+                        }
+                      },
+                      "Property": "charge_success_vnd"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ana_cash_reconciliation.charge_success_vnd)",
+              "nativeQueryRef": "Charged (success)",
+              "displayName": "Charged (success)"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ana_cash_reconciliation"
+                        }
+                      },
+                      "Property": "refund_cancelled_vnd"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ana_cash_reconciliation.refund_cancelled_vnd)",
+              "nativeQueryRef": "Refund: cancelled",
+              "displayName": "Refund: cancelled"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ana_cash_reconciliation"
+                        }
+                      },
+                      "Property": "refund_partial_return_vnd"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ana_cash_reconciliation.refund_partial_return_vnd)",
+              "nativeQueryRef": "Refund: return",
+              "displayName": "Refund: return"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ana_cash_reconciliation"
+                        }
+                      },
+                      "Property": "net_captured_vnd"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ana_cash_reconciliation.net_captured_vnd)",
+              "nativeQueryRef": "Net captured",
+              "displayName": "Net captured"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ana_cash_reconciliation"
+                        }
+                      },
+                      "Property": "due_not_charged_vnd"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ana_cash_reconciliation.due_not_charged_vnd)",
+              "nativeQueryRef": "Due not charged",
+              "displayName": "Due not charged"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Q7 · Reconciliation (VND): gross → net merchandise → customer due → charged → refunds → net captured cash'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F2937'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

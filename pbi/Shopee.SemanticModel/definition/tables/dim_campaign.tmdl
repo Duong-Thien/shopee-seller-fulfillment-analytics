@@ -1,0 +1,82 @@
+table dim_campaign
+	lineageTag: 27e98d58-a9d0-4fa1-9e46-5bd78263bb65
+
+	column campaign_id
+		dataType: string
+		lineageTag: 2f7c7fbf-e378-4040-84bf-274ad7de4827
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaign_name
+		dataType: string
+		lineageTag: b912090f-3523-47ee-8e50-e85c305179e4
+		summarizeBy: none
+		sourceColumn: campaign_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cb82cfc6-6e0e-4c2e-b15f-c48864fcb5fb
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 35db4adc-4a1f-4456-9a5a-69a329fe7afe
+		summarizeBy: none
+		sourceColumn: end_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column n_days
+		dataType: int64
+		formatString: 0
+		lineageTag: f90442bd-6175-4cd1-9d84-e4aa9f8a7691
+		summarizeBy: sum
+		sourceColumn: n_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_discount_rate
+		dataType: double
+		lineageTag: 1b6e9ce3-bfed-48e0-b86d-dd9ffaf4bcad
+		summarizeBy: sum
+		sourceColumn: item_discount_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column shipping_subsidy_cap_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c679fba-7e55-4736-a5ce-a4442c627339
+		summarizeBy: sum
+		sourceColumn: shipping_subsidy_cap_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_campaign = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([BillingProject="jda-k1"]),
+				    #"jda-k1" = Source{[Name="jda-k1"]}[Data],
+				    Dan_Shopee_mart_Schema = #"jda-k1"{[Name="Dan_Shopee_mart",Kind="Schema"]}[Data],
+				    dim_campaign_Table = Dan_Shopee_mart_Schema{[Name="dim_campaign",Kind="Table"]}[Data]
+				in
+				    dim_campaign_Table
+
+	annotation PBI_ResultType = Table
+

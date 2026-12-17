@@ -1,0 +1,49 @@
+table ana_repeat_contribution
+	lineageTag: b3aa3dd8-5df8-4bb3-bea3-2bf7e3ac63f8
+
+	column customer_group
+		dataType: string
+		lineageTag: c11d8a5e-6b86-485a-b461-e84839bf898f
+		summarizeBy: none
+		sourceColumn: customer_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_customers
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1e52fd52-b2d7-46f9-82b1-26ca6193c4aa
+		summarizeBy: sum
+		sourceColumn: n_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: bb7b8c21-dd68-46b5-859d-a777135193b0
+		summarizeBy: sum
+		sourceColumn: delivered_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_gmv_vnd
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3b60efc8-fde9-4e5c-a501-5dc40ec8a953
+		summarizeBy: sum
+		sourceColumn: delivered_gmv_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ana_repeat_contribution = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([BillingProject="jda-k1"]),
+				    #"jda-k1" = Source{[Name="jda-k1"]}[Data],
+				    Dan_Shopee_mart_Schema = #"jda-k1"{[Name="Dan_Shopee_mart",Kind="Schema"]}[Data],
+				    ana_repeat_contribution_Table = Dan_Shopee_mart_Schema{[Name="ana_repeat_contribution",Kind="Table"]}[Data]
+				in
+				    ana_repeat_contribution_Table
+

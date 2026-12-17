@@ -1,0 +1,339 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "p04_seller_top10",
+  "position": {
+    "x": 20,
+    "y": 450,
+    "z": 6000,
+    "height": 234,
+    "width": 1240,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ana_seller_scorecard"
+                        }
+                      },
+                      "Property": "priority_rank"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(ana_seller_scorecard.priority_rank)",
+              "nativeQueryRef": "Rank",
+              "displayName": "Rank"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ana_seller_scorecard"
+                    }
+                  },
+                  "Property": "seller_id"
+                }
+              },
+              "queryRef": "ana_seller_scorecard.seller_id",
+              "nativeQueryRef": "Seller",
+              "displayName": "Seller"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ana_seller_scorecard"
+                        }
+                      },
+                      "Property": "n_delivered"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ana_seller_scorecard.n_delivered)",
+              "nativeQueryRef": "Delivered",
+              "displayName": "Delivered"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ana_seller_scorecard"
+                        }
+                      },
+                      "Property": "late_rate"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(ana_seller_scorecard.late_rate)",
+              "nativeQueryRef": "Late rate",
+              "displayName": "Late rate"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ana_seller_scorecard"
+                        }
+                      },
+                      "Property": "late_rate_ci_low"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(ana_seller_scorecard.late_rate_ci_low)",
+              "nativeQueryRef": "CI low",
+              "displayName": "CI low"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ana_seller_scorecard"
+                        }
+                      },
+                      "Property": "late_rate_ci_high"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(ana_seller_scorecard.late_rate_ci_high)",
+              "nativeQueryRef": "CI high",
+              "displayName": "CI high"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ana_seller_scorecard"
+                        }
+                      },
+                      "Property": "processing_p50_h"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(ana_seller_scorecard.processing_p50_h)",
+              "nativeQueryRef": "Processing P50 (h)",
+              "displayName": "Processing P50 (h)"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ana_seller_scorecard"
+                        }
+                      },
+                      "Property": "processing_p90_h"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(ana_seller_scorecard.processing_p90_h)",
+              "nativeQueryRef": "Processing P90 (h)",
+              "displayName": "Processing P90 (h)"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ana_seller_scorecard"
+                        }
+                      },
+                      "Property": "n_seller_avoidable"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ana_seller_scorecard.n_seller_avoidable)",
+              "nativeQueryRef": "Seller-avoidable late",
+              "displayName": "Seller-avoidable late"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ana_seller_scorecard"
+                        }
+                      },
+                      "Property": "avg_rating"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(ana_seller_scorecard.avg_rating)",
+              "nativeQueryRef": "Avg rating",
+              "displayName": "Avg rating"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "ana_seller_scorecard"
+                      }
+                    },
+                    "Property": "priority_rank"
+                  }
+                },
+                "Function": 3
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Q9 · The 10 sellers to act on — ranked by seller-avoidable late orders (Wilson 95% CI on late rate)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F2937'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "selected",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ana_seller_scorecard"
+              }
+            },
+            "Property": "is_selected"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "ana_seller_scorecard",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "is_selected"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

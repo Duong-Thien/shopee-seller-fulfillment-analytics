@@ -1,0 +1,181 @@
+table ana_campaign_month
+	lineageTag: 84a61657-0f6b-4aac-b91c-a8b9f3e4f604
+
+	column ordered_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 41ef052c-8641-4b55-b4a5-1339b68acc95
+		summarizeBy: none
+		sourceColumn: ordered_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_campaign
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f1a2e508-a8c1-4327-9ed7-122b445cd809
+		summarizeBy: none
+		sourceColumn: is_campaign
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_days
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2d99a90d-8e42-435f-9eda-370bdf42c27a
+		summarizeBy: sum
+		sourceColumn: n_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: ba14392b-9026-4d84-ac7e-263fa9157dbf
+		summarizeBy: sum
+		sourceColumn: n_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column orders_per_day
+		dataType: double
+		formatString: 0.0
+		lineageTag: e458eb6b-8d00-4c66-abc9-7f5f4c2ae5a0
+		summarizeBy: sum
+		sourceColumn: orders_per_day
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column n_cancelled
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0c97faad-26db-48f5-bf9a-859c933519e2
+		summarizeBy: sum
+		sourceColumn: n_cancelled
+
+		annotation SummarizationSetBy = Automatic
+
+	column cancellation_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: e68fe50d-43c8-4fcf-aad2-00f159861114
+		summarizeBy: sum
+		sourceColumn: cancellation_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column gmv_vnd
+		dataType: int64
+		formatString: #,0
+		lineageTag: aa0881ea-3813-40f1-871c-2f38e68648b1
+		summarizeBy: sum
+		sourceColumn: gmv_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_discount_vnd
+		dataType: int64
+		formatString: #,0
+		lineageTag: c71149a6-2d97-441c-ae37-933acb69f169
+		summarizeBy: sum
+		sourceColumn: item_discount_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_subsidy_vnd
+		dataType: int64
+		formatString: #,0
+		lineageTag: 52aa4a20-9cec-4af1-9524-437afef9bb34
+		summarizeBy: sum
+		sourceColumn: shipping_subsidy_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_funding_gap_vnd
+		dataType: int64
+		formatString: #,0
+		lineageTag: e38fbd9d-9efd-458c-884f-3ac3f6bfe20e
+		summarizeBy: sum
+		sourceColumn: shipping_funding_gap_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_electronics
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 79a60066-ff4e-41cb-b745-c30a8d8d76e5
+		summarizeBy: sum
+		sourceColumn: share_electronics
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column share_fashion
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 4e8bd53a-0992-4c87-a542-0a304377a34c
+		summarizeBy: sum
+		sourceColumn: share_fashion
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column share_beauty
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 7ad218b8-e4c9-49c4-aa7a-5d432feb626d
+		summarizeBy: sum
+		sourceColumn: share_beauty
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column share_home
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 869e4237-6d71-4864-919c-17191ab8c1d0
+		summarizeBy: sum
+		sourceColumn: share_home
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column share_sports
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 7023f45a-903f-425e-87bb-1ebc177e38d1
+		summarizeBy: sum
+		sourceColumn: share_sports
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Day Type' = IF ( ana_campaign_month[is_campaign], "Campaign day", "Normal day" )
+		dataType: string
+		lineageTag: b1b5a338-fdd3-596f-a534-dd91d1a1d882
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ana_campaign_month = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([BillingProject="jda-k1"]),
+				    #"jda-k1" = Source{[Name="jda-k1"]}[Data],
+				    Dan_Shopee_mart_Schema = #"jda-k1"{[Name="Dan_Shopee_mart",Kind="Schema"]}[Data],
+				    ana_campaign_month_Table = Dan_Shopee_mart_Schema{[Name="ana_campaign_month",Kind="Table"]}[Data]
+				in
+				    ana_campaign_month_Table
+

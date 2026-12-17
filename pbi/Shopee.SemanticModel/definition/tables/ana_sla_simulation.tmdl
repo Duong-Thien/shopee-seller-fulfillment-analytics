@@ -1,0 +1,142 @@
+table ana_sla_simulation
+	lineageTag: a138459c-c168-461c-a52e-aa387b563531
+
+	column route_type
+		dataType: string
+		lineageTag: 3178179e-b8a8-4903-837e-20528d7565ef
+		summarizeBy: none
+		sourceColumn: route_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_delivered
+		dataType: int64
+		formatString: #,0
+		lineageTag: e2ba3cd7-b8cb-4257-9603-a36ef172be41
+		summarizeBy: sum
+		sourceColumn: n_delivered
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_sla_days
+		dataType: double
+		lineageTag: 2d51be76-b401-4a15-afe6-4ed5765c8b5d
+		summarizeBy: sum
+		sourceColumn: current_sla_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column late_rate_current
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 8abc1875-2fbc-475e-9d0c-c8d4643608e5
+		summarizeBy: sum
+		sourceColumn: late_rate_current
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column transit_p50_h
+		dataType: double
+		formatString: 0.0
+		lineageTag: 1666626f-9245-44f0-96f0-0614c58130f4
+		summarizeBy: sum
+		sourceColumn: transit_p50_h
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column transit_p90_h
+		dataType: double
+		formatString: 0.0
+		lineageTag: 2d566bd1-49e8-41e3-9045-9dd8838aecf2
+		summarizeBy: sum
+		sourceColumn: transit_p90_h
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column processing_p50_h
+		dataType: double
+		formatString: 0.0
+		lineageTag: 3f997fd1-a1c3-4d77-a145-83d2cd1ae7ba
+		summarizeBy: sum
+		sourceColumn: processing_p50_h
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lead_time_p50_h
+		dataType: double
+		formatString: 0.0
+		lineageTag: bd9589b5-6ed8-46d7-b0c1-1e989ea20d4e
+		summarizeBy: sum
+		sourceColumn: lead_time_p50_h
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lead_time_p90_h
+		dataType: double
+		formatString: 0.0
+		lineageTag: 85ef8087-8aa5-467e-9a29-1cae88a30c14
+		summarizeBy: sum
+		sourceColumn: lead_time_p90_h
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column late_rate_if_sla_3d
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 1a375631-c784-4ba1-9848-3f3747fbcf81
+		summarizeBy: sum
+		sourceColumn: late_rate_if_sla_3d
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column late_rate_if_sla_4d
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 202b2f84-89b2-413d-b20c-67f6f419f6e7
+		summarizeBy: sum
+		sourceColumn: late_rate_if_sla_4d
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column late_rate_if_sla_5d
+		dataType: double
+		formatString: 0.0%
+		lineageTag: ff47507a-8105-4c03-91d9-d23c6bedcc84
+		summarizeBy: sum
+		sourceColumn: late_rate_if_sla_5d
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition ana_sla_simulation = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([BillingProject="jda-k1"]),
+				    #"jda-k1" = Source{[Name="jda-k1"]}[Data],
+				    Dan_Shopee_mart_Schema = #"jda-k1"{[Name="Dan_Shopee_mart",Kind="Schema"]}[Data],
+				    ana_sla_simulation_Table = Dan_Shopee_mart_Schema{[Name="ana_sla_simulation",Kind="Table"]}[Data]
+				in
+				    ana_sla_simulation_Table
+
+	annotation PBI_ResultType = Table
+

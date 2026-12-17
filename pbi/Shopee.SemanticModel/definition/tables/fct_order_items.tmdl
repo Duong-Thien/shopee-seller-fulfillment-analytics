@@ -1,0 +1,180 @@
+table fct_order_items
+	lineageTag: 52745c4c-bc05-4411-a127-afd0b33dff7a
+
+	column order_item_id
+		dataType: string
+		lineageTag: adfcccff-19de-4b5a-896f-f96745ba10bc
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: 47027656-747e-437a-8345-3f63274bd9e1
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 743b097e-b999-496d-8fbf-2fe90f57b018
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		lineageTag: 0db09725-5e1c-4f71-9cf8-993587e7f040
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 69cab6f7-7c60-490a-b78e-8ae69cf43323
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaign_id
+		dataType: string
+		lineageTag: 74d61440-3b63-4bc5-bca6-424f89535aae
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 9810efb6-3bd5-4656-839e-8ee57aae7837
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: e2701101-fdc3-4f26-a5e6-7c6cb7fc541f
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordered_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 517ee14a-dda9-4bbb-8e45-94f6a24f0bb2
+		summarizeBy: none
+		sourceColumn: ordered_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordered_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2f720526-a204-49d8-a50e-6c18ca38189b
+		summarizeBy: none
+		sourceColumn: ordered_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_campaign
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3c847eb7-d3d6-4036-ac23-8307c39534c3
+		summarizeBy: none
+		sourceColumn: is_campaign
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 50cb6ef8-dab2-474e-8d72-a60115f04b67
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: d45e26b2-690a-440c-bba7-531546506b88
+		summarizeBy: sum
+		sourceColumn: unit_price_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_item_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: dfdaed1e-a52a-4730-aeee-689dd8f1f2ef
+		summarizeBy: sum
+		sourceColumn: gross_item_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount_item_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: 64d100e5-b304-416b-8ae7-04979764dfb1
+		summarizeBy: sum
+		sourceColumn: discount_item_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_item_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: a54e8a9b-a422-4139-b1a3-7115e989d085
+		summarizeBy: sum
+		sourceColumn: net_item_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_item_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c2118ce-2105-4c38-9af2-d990725bd70e
+		summarizeBy: sum
+		sourceColumn: cost_item_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_margin_vnd
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b3de717-16b0-4449-b103-a6f4f3b6a362
+		summarizeBy: sum
+		sourceColumn: seller_margin_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_weight_kg
+		dataType: double
+		lineageTag: aadf5a3d-4ad3-492d-ba18-1fb8f7e02c56
+		summarizeBy: sum
+		sourceColumn: line_weight_kg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fct_order_items = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([BillingProject="jda-k1"]),
+				    #"jda-k1" = Source{[Name="jda-k1"]}[Data],
+				    Dan_Shopee_mart_Schema = #"jda-k1"{[Name="Dan_Shopee_mart",Kind="Schema"]}[Data],
+				    fct_order_items_Table = Dan_Shopee_mart_Schema{[Name="fct_order_items",Kind="Table"]}[Data]
+				in
+				    fct_order_items_Table
+

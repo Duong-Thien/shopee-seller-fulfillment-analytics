@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "p01_contents_desc1",
+  "position": {
+    "x": 400,
+    "y": 168,
+    "z": 3000,
+    "height": 60,
+    "width": 820,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "KPIs, root cause of late orders, the two changes that avoid 73% of them.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "color": "#1F2937",
+                      "fontSize": "12pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

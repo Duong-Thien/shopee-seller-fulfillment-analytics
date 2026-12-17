@@ -1,0 +1,125 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "p02_exec_headlines",
+  "position": {
+    "x": 20,
+    "y": 166,
+    "z": 12000,
+    "height": 300,
+    "width": 560,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Two changes avoid 73% of late orders",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "color": "#EE4D2D",
+                      "fontSize": "15pt",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Moving Carrier_B off routes to Binh Duong/Can Tho and setting the intra-city SLA to 4 days would avoid 3,658 of 5,041 late orders. The brief's '10 sellers + 3 routes' avoids 1,065 (21%).",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "color": "#1F2937",
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "color": "#1F2937",
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Intra-city SLA 3 → 4 days: late rate 10.6% → 6.1%",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "color": "#1F2937",
+                      "fontSize": "13pt",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "62% of late orders are intra-city, while intra- and inter-city transit are the same (median ~50h). The promise is 3 days vs 5 days. Trade-off: a longer promise may lower conversion (not measurable here).",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "color": "#1F2937",
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "color": "#1F2937",
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Carrier_B to Binh Duong/Can Tho: 93% late since 01/04",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "color": "#1F2937",
+                      "fontSize": "13pt",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Was 6–7% before; transit median 49h → 145h. Other carriers on the same routes ≈ 10%.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "color": "#1F2937",
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

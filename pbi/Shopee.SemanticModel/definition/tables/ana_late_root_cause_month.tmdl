@@ -1,0 +1,50 @@
+table ana_late_root_cause_month
+	lineageTag: 28a61ea1-b3c2-44f7-bf68-bd8bcba8710a
+
+	column ordered_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 73135727-c215-4b4f-b0f9-43068c760e50
+		summarizeBy: none
+		sourceColumn: ordered_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column root_cause_code
+		dataType: string
+		lineageTag: 70fa908b-d6ee-4775-acb6-7b3dc019fa62
+		summarizeBy: none
+		sourceColumn: root_cause_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column root_cause
+		dataType: string
+		lineageTag: 8d607860-1136-42de-877f-b93f9e644df5
+		summarizeBy: none
+		sourceColumn: root_cause
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_late_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: 973a6fcf-0dc6-4765-8575-089b22a980d1
+		summarizeBy: sum
+		sourceColumn: n_late_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ana_late_root_cause_month = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([BillingProject="jda-k1"]),
+				    #"jda-k1" = Source{[Name="jda-k1"]}[Data],
+				    Dan_Shopee_mart_Schema = #"jda-k1"{[Name="Dan_Shopee_mart",Kind="Schema"]}[Data],
+				    ana_late_root_cause_month_Table = Dan_Shopee_mart_Schema{[Name="ana_late_root_cause_month",Kind="Table"]}[Data]
+				in
+				    ana_late_root_cause_month_Table
+
