@@ -1,0 +1,14 @@
+# Copy thành dbt/profiles.yml (đã gitignore) và sửa keyfile trỏ tới file service account của bạn.
+shopee:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: service-account
+      keyfile: ../key/<your-service-account>.json
+      project: jda-k1
+      dataset: Dan_Shopee_staging
+      location: US
+      threads: 4
+      job_execution_timeout_seconds: 300
+      priority: interactive
