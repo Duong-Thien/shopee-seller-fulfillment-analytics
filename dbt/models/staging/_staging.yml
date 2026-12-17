@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "1 dòng/khách. Đổi tên city → customer_city."
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+  - name: stg_sellers
+    description: "1 dòng/seller (cấp tại đầu kỳ)."
+    columns:
+      - name: seller_id
+        data_tests: [unique, not_null]
+  - name: stg_products
+    description: "1 dòng/SKU, mỗi SKU thuộc đúng 1 seller."
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+  - name: stg_campaigns
+    description: "1 dòng/campaign. shipping_subsidy_cap_vnd = trần trợ giá/đơn."
+    columns:
+      - name: campaign_id
+        data_tests: [unique, not_null]
+  - name: stg_orders
+    description: "1 dòng/đơn con (1 seller)."
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+  - name: stg_order_items
+    description: "1 dòng/SKU trong đơn."
+    columns:
+      - name: order_item_id
+        data_tests: [unique, not_null]
+  - name: stg_payments
+    description: "1 dòng/lần charge hoặc refund (1:N với đơn)."
+    columns:
+      - name: payment_id
+        data_tests: [unique, not_null]
+  - name: stg_shipments
+    description: "Tối đa 1 vận đơn/đơn."
+    columns:
+      - name: shipment_id
+        data_tests: [unique, not_null]
+      - name: order_id
+        data_tests: [unique, not_null]
+  - name: stg_reviews
+    description: "Tối đa 1 review/đơn delivered."
+    columns:
+      - name: review_id
+        data_tests: [unique, not_null]
+      - name: order_id
+        data_tests: [unique, not_null]

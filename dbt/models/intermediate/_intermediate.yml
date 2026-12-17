@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: int_order_payments
+    description: "Payments gom về cấp đơn: charge/refund success, số lần failed/pending, net captured cash."
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+  - name: int_order_items
+    description: "Order items gom về cấp đơn: số dòng, số lượng, khối lượng, gross/net/cost, category chính."
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
