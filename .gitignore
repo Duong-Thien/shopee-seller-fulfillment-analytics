@@ -1,0 +1,34 @@
+# ---- Secrets: never commit ----
+key/
+*service*account*.json
+*service_account*.json
+*credential*.json
+*credentials*.json
+client_secret*.json
+*-key.json
+*_key.json
+jda-k1*.json
+profiles.yml
+.env
+
+# ---- Data & course materials (not redistributable) ----
+data_raw/
+docs/Checklist_va_Data_Dictionary.xlsx
+docs/Project_Brief_shopee.html
+
+# ---- Python ----
+.venv*/
+__pycache__/
+.ipynb_checkpoints/
+
+# ---- dbt ----
+dbt/target/
+dbt/logs/
+dbt_packages/
+dbt/dbt_packages/
+logs/
+
+# ---- Power BI ----
+*.pbix
+pbi/**/.pbi/cache.abf
+pbi/**/localSettings.json

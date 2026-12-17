@@ -1,0 +1,4 @@
+pandas
+pyarrow>=15,<18   # pyarrow 18+ đòi NumPy 2; máy đang dùng NumPy 1.x
+db-dtypes
+google-cloud-bigquery
