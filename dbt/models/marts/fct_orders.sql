@@ -104,13 +104,13 @@ base as (
     left join it  using (order_id)
 ),
 
--- Repeat 30 ngày (cohort first delivered):
---   mốc t0 = delivered_at của đơn delivered đầu tiên (theo ordered_at) của khách;
+-- Repeat 30 ngày (cohort first delivered) — định nghĩa Thiên duyệt 18/12/2026:
+--   t0 = delivered_at SỚM NHẤT của khách (đơn được giao đầu tiên);
 --   đủ điều kiện quan sát khi t0 + 30 ngày <= snapshot;
---   repeat = có đơn delivered khác đặt (ordered_at) trong (t0, t0 + 30 ngày].
+--   repeat = khách có đơn KHÁC, không cancelled, đặt (ordered_at) trong (t0, t0 + 30 ngày].
 delivered_orders as (
-    select order_id, customer_id, ordered_at, delivered_at,
-           row_number() over (partition by customer_id order by ordered_at, order_id) as delivered_seq
+    select order_id, customer_id, delivered_at,
+           row_number() over (partition by customer_id order by delivered_at, order_id) as delivered_seq
     from base
     where is_delivered
 ),
@@ -121,18 +121,25 @@ first_delivered as (
 ),
 repeat_flag as (
     select f.order_id,
-           datetime_add(f.t0, interval 30 day) <= {{ snap }} as is_repeat_eligible_30d,
-           logical_or(d.ordered_at > f.t0 and d.ordered_at <= datetime_add(f.t0, interval 30 day)) as has_next_30d
+           f.t0                                                     as first_delivered_at,
+           datetime_add(f.t0, interval 30 day) <= {{ snap }}        as is_repeat_eligible_30d,
+           logical_or(n.ordered_at > f.t0 and n.ordered_at <= datetime_add(f.t0, interval 30 day)) as has_next_30d
     from first_delivered f
-    left join delivered_orders d
-      on d.customer_id = f.customer_id and d.order_id != f.order_id
+    left join base n
+      on n.customer_id = f.customer_id and n.order_id != f.order_id and not n.is_cancelled
     group by f.order_id, f.t0
 )
 
 select
     b.*,
+    -- Trễ theo cohort ĐẶT (dùng khi phân tích theo tuần/tháng đặt, vd carrier trend):
+    -- đơn đã giao → is_late; in_transit quá hạn (overdue backlog) → tính là trễ; in_transit chưa tới hạn → null.
+    case when b.delivered_at is not null then b.is_late
+         when b.is_overdue_backlog then true
+    end                                                   as is_late_incl_backlog,
     ds.delivered_seq                                      as customer_delivered_seq,
     ds.delivered_seq = 1                                  as is_first_delivered_order,
+    rf.first_delivered_at,
     rf.is_repeat_eligible_30d,
     if(rf.is_repeat_eligible_30d, coalesce(rf.has_next_30d, false), null) as is_repeat_30d
 from base b
