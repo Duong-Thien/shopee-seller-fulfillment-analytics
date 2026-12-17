@@ -5,58 +5,73 @@
 > Cập nhật 18/12/2026.
 
 **Định nghĩa dùng xuyên suốt**
-- *Late rate (KPI chính)* = đơn delivered có `delivered_at > promised_at` / đơn delivered. Toàn kỳ: **10,6%** (4.985 / 46.918).
-- *Late rate theo cohort đặt* (dùng cho xu hướng tuần/tháng đặt): mẫu số = đơn đã giao + overdue backlog; overdue backlog tính là trễ.
-- *Trễ có thể tránh được* (counterfactual trên từng đơn trễ):
+- *Late rate (KPI chính)* = đơn delivered có `delivered_at > promised_at` / đơn delivered. Toàn kỳ: **10,62%** (4.985 / 46.918).
+- *Đơn trễ theo cohort đặt* (dùng cho xu hướng tuần/tháng đặt và phân rã nguyên nhân): đơn đã giao trễ + overdue backlog (in_transit quá hạn tại snapshot, tính là trễ) = **5.041** đơn.
+- *Trễ có thể tránh được — dùng để xếp hạng seller/tuyến* (counterfactual trên từng đơn trễ):
   - **seller-avoidable**: nếu seller xử lý bằng median toàn sàn (13,5h) thì kịp hạn;
-  - **carrier-avoidable**: nếu transit không vượt P90 của vận hành bình thường (Q1, ngày thường: 65h) thì kịp hạn;
-  - **SLA-only**: đơn nội tỉnh trễ nhưng lead time ≤ 5 ngày (đúng hạn nếu áp SLA liên tỉnh).
+  - **carrier-avoidable**: nếu transit không vượt P90 của vận hành bình thường (Q1, ngày thường: 65h) thì kịp hạn.
+
+---
+
+## Phân rã nguyên nhân trễ (chart chính trang Executive)
+
+Mỗi đơn trễ (5.041, gồm backlog) được gán vào **đúng 1 nhóm**, xét theo thứ tự ưu tiên (`ana_late_root_cause`):
+
+| # | Nhóm | Điều kiện | Đơn trễ | % |
+|---|---|---|---|---|
+| a | Carrier_B → Binh Duong/Can Tho | carrier = Carrier_B, tỉnh nhận BD/CT, đặt từ 01/04 | **1.530** | 30,4% |
+| b | SLA nội tỉnh 3 ngày | nội tỉnh, sẽ đúng hạn nếu SLA = 4 ngày | **2.128** | 42,2% |
+| c | Seller chậm | thuộc 18 seller chậm và processing > P90 chung (21,2h) | **965** | 19,1% |
+| d | Ngày campaign | đặt trong ngày shopping event | **418** | 8,3% |
+| e | Còn lại | — | **0** | 0% |
+
+Nhóm (e) = 0: kiểm chéo cho thấy mọi đơn trễ ngoài (a), (b) đều là đơn ngày campaign, hoặc của seller chậm có processing > P90. Data synthetic được sinh ra từ đúng 4 cơ chế này. Với data thật sẽ luôn có phần "còn lại", và thứ tự ưu tiên khi gán nhóm sẽ ảnh hưởng tới kết quả.
 
 ---
 
 ## 5 headline
 
+### H2 — 62% đơn trễ là đơn nội tỉnh; đổi SLA nội tỉnh từ 3 lên 4 ngày giảm 2.123 đơn trễ (late rate chung 10,6% → 6,1%)
+**Bằng chứng** (`ana_sla_simulation`, KPI chính trên đơn delivered)
+- 3.108 / 4.985 đơn trễ (**62,3%**) là đơn nội tỉnh, trong khi nội tỉnh chỉ chiếm 17% số vận đơn.
+- Late rate nội tỉnh 37,4% vs liên tỉnh 1,6% (loại phần gãy của Carrier_B). Transit hai nhóm như nhau: median **49,7h vs 49,8h**, P90 72,1h vs 72,5h. Thời gian xử lý cũng như nhau: 13,7h vs 13,5h.
+- SLA cam kết: nội tỉnh đúng **3 ngày**, liên tỉnh đúng **5 ngày** cho mọi đơn (QA `qa_03`). Lead time P90 nội tỉnh là 94,5h (≈ 3,9 ngày), vượt hạn 72h.
+- Mô phỏng SLA nội tỉnh **4 ngày**, giữ nguyên mọi thứ khác: số đơn trễ giảm **2.123** (4.985 → 2.862), **late rate chung 10,62% → 6,10%**. Late rate nội tỉnh còn 9,3% (loại phần gãy Carrier_B).
+- **Trade-off**: hứa giao lâu hơn có thể làm giảm conversion lúc khách đặt hàng. Data này không có lượt xem hay giỏ hàng bị bỏ nên **không đo được** tác động đó. Con số trên chỉ là phần trễ giảm được, không phải lợi ích ròng.
+
+**Đề xuất**: A/B test SLA nội tỉnh 4 ngày ở 1–2 thành phố, đo cả late rate lẫn conversion. Nếu Commercial muốn giữ cam kết 3 ngày thì phải rút ngắn transit nội tỉnh, vì hiện transit nội tỉnh không nhanh hơn liên tỉnh.
+**Cách đo**: late rate nội tỉnh (nhóm test vs nhóm đối chứng), tỷ lệ 1–2 sao của đơn nội tỉnh, conversion (cần thêm data funnel).
+
 ### H1 — Carrier_B gãy từ 01/04: đơn giao tới Binh Duong và Can Tho trễ 93%, so với 6–7% trước đó
 **Bằng chứng**
-- Late rate tuần của Carrier_B (cohort đặt): 3–5% ở tuần thường T1–T3 → **34–42%** từ tuần 30/03. Carrier_A và SPX ở tuần thường chỉ tăng từ ~4% lên ~6–10% (`ana_carrier_weekly`).
+- Late rate tuần của Carrier_B (cohort đặt): 3–5% ở tuần thường T1–T3 → **34–42%** từ tuần 30/03. Carrier_A và SPX ở tuần thường chỉ lên ~6–10% (`ana_carrier_weekly`).
 - Trên cùng tuyến, Carrier_B trước và sau 01/04: tới **Binh Duong 5,9% → 93,8%**, tới **Can Tho 6,8% → 93,3%**. Các tỉnh khác: 3,5–6,8% → 7–12%, ngang Carrier_A trên cùng tỉnh (`ana_carrier_route_month`).
 - Ngày gãy: đơn đặt ngày 31/03 trễ 0%, ngày 01/04 trễ 90%, từ 03/04 trễ 100%. Transit median trên các tuyến này tăng từ **49h lên 145h**, còn thời gian seller xử lý không đổi. Vậy vấn đề nằm ở hãng vận chuyển, không ở seller.
-- 87% số đơn carrier-avoidable toàn sàn (1.255 / 1.439) là đơn giao tới BD/CT.
+- Nhóm (a) trong phân rã: **1.530 đơn trễ (30%)**.
 
 **Đề xuất**: chuyển ngay đơn tới Binh Duong/Can Tho khỏi Carrier_B (sang SPX/Carrier_A, hai hãng đang trễ ~10% trên cùng tuyến). Mở incident với Carrier_B về hub BD/CT từ 01/04.
 **Cách đo**: late rate tuần theo carrier × tỉnh nhận. Mục tiêu: về dưới 12%, tức mức của hãng khác trên cùng tuyến, trong 2 tuần. Theo dõi transit P90 của Carrier_B tới BD/CT.
-
-### H2 — Đơn nội tỉnh trễ 37%, liên tỉnh chỉ 1,6%, dù transit như nhau: vấn đề nằm ở SLA 3 ngày, không ở vận hành
-**Bằng chứng** (loại phần gãy của Carrier_B; `ana_sla_simulation`)
-- Transit median **49,7h** (nội tỉnh) vs **49,8h** (liên tỉnh). P90 lần lượt 72,1h vs 72,5h. Xử lý median 13,7h vs 13,5h.
-- SLA cam kết: nội tỉnh đúng **3 ngày**, liên tỉnh đúng **5 ngày** cho mọi đơn (QA `qa_03`).
-- Lead time P90 nội tỉnh = 94,5h (≈ 3,9 ngày), vượt hạn 72h.
-- Nếu đặt SLA nội tỉnh là 4 ngày (≈ P90 lead time) thì late rate còn **9,3%**; nếu đặt 5 ngày thì còn **1,6%**.
-- SLA nội tỉnh là nguyên nhân lớn nhất trong 4.985 đơn trễ: **2.063 đơn (41%)**.
-
-**Đề xuất**: đặt lại SLA nội tỉnh theo năng lực thực tế (4 ngày, hoặc theo P90 từng tuyến). Nếu Commercial muốn giữ cam kết 3 ngày thì phải rút ngắn transit nội tỉnh, vì hiện transit nội tỉnh không nhanh hơn liên tỉnh.
-**Cách đo**: late rate nội tỉnh trước/sau khi đổi SLA, so với liên tỉnh làm nhóm đối chứng. Theo dõi thêm tỷ lệ 1–2 sao của đơn nội tỉnh.
 
 ### H3 — 18 seller (11% đơn delivered) xử lý chậm gấp 1,5–3 lần và trễ 26%, so với 8,7% của 132 seller còn lại
 **Bằng chứng** (`ana_seller_scorecard`)
 - Median thời gian xử lý (bàn giao − xác nhận) chia hai nhóm rõ ràng: 132 seller ở mức 11,9–14,2h; 18 seller ở mức **19,5–39,7h**. Không seller nào nằm trong khoảng 14,2–19,5h.
 - Late rate: **26,2%** vs **8,7%**. Đúng 18 seller này có cận dưới CI Wilson 95% của late rate cao hơn mức chung 10,6%; không có seller nào khác như vậy.
 - Mọi seller đều có ≥ 269 đơn delivered nên đều đạt ngưỡng 200. Đây không phải nhiễu do mẫu nhỏ.
-- 78% số đơn seller-avoidable (936 / 1.206) đến từ 18 seller này.
+- Nhóm (c) trong phân rã: **965 đơn trễ (19%)**.
 
-**Đề xuất**: xem câu 9 (chọn 10 seller).
+**Đề xuất**: xem câu 9.
 **Cách đo**: P50/P90 processing_hours theo seller, theo tuần.
 
 ### H4 — Ngày campaign có số đơn/ngày gấp 2,9 lần nhưng trễ gấp 2,6 lần trong cùng tháng, cùng carrier, cùng loại tuyến; nguyên nhân là transit +24h
 **Bằng chứng** (`ana_campaign_month`, `ana_campaign_late`)
-- Số đơn/ngày: **670** (campaign) vs **233** (ngày thường). Trong từng tháng, đơn campaign gấp 2,86–2,91 lần.
+- Số đơn/ngày: **670** (campaign) vs **233** (ngày thường); trong từng tháng gấp 2,86–2,91 lần.
 - Late rate (loại phần gãy của Carrier_B): **14,5%** vs **5,6%**. Trong mỗi ô carrier × loại tuyến, campaign trễ gấp 2,3–2,8 lần; ví dụ SPX nội tỉnh 72,7% vs 28,5%.
 - Seller xử lý không chậm hơn khi campaign (median 13,6h vs 13,5h). Transit median tăng từ **44h lên 68–69h** ở cả 3 hãng.
-- Tỷ lệ hủy cao hơn ở cả 6 tháng: tính chung **6,3%** vs **4,3%**.
-- Cơ cấu ngành hàng gần như giống nhau (Electronics 19–21% ở cả hai nhóm), nên chênh lệch không do mix ngành.
-- Trợ giá ship campaign: 237 triệu; shipping funding gap campaign 250 triệu, so với 92 triệu cho 163 ngày thường.
+- Tỷ lệ hủy cao hơn ở cả 6 tháng: tính chung **6,3%** vs **4,3%**. Cơ cấu ngành hàng gần như giống nhau (Electronics 19–21%), nên chênh lệch không do mix ngành.
+- Trợ giá ship campaign 237 triệu; shipping funding gap campaign 250 triệu, so với 92 triệu cho 163 ngày thường.
+- Nhóm (d) trong phân rã chỉ có **418 đơn (8%)**, vì phần lớn đơn trễ ngày campaign đã được xếp vào nhóm SLA nội tỉnh hoặc seller chậm, là các nhóm có ưu tiên cao hơn.
 
-**Đề xuất**: chốt năng lực với các hãng trước mỗi đợt X.X (dự báo khoảng 3 lần số đơn ngày thường). Với đơn đặt trong ngày campaign, cộng thêm 1 ngày vào promised_at. Như vậy cam kết với khách đúng hơn và không làm tăng chi phí.
+**Đề xuất**: chốt năng lực với các hãng trước mỗi đợt X.X (dự báo khoảng 3 lần số đơn ngày thường). Với đơn đặt trong ngày campaign, cộng thêm 1 ngày vào promised_at.
 **Cách đo**: late rate campaign / ngày thường cùng tháng (mục tiêu < 1,5 lần), transit P50 ngày campaign, tỷ lệ hủy campaign.
 
 ### H5 — Đơn giao trễ có rating trung bình 2,9 so với 4,4; tỷ lệ 1–2 sao 27,5% so với 0,15%
@@ -66,7 +81,7 @@
 - Mức chênh gần như giống nhau ở cả 5 ngành hàng (2,85–2,91 vs 4,42–4,43). Rating **không giảm thêm** khi trễ nhiều ngày hơn (2,89 khi trễ < 1 ngày, 3,0 khi trễ ≥ 5 ngày). Có vẻ data mô phỏng gán rating theo cờ trễ, nên không suy ra được "trễ thêm 1 ngày mất bao nhiêu điểm".
 - **Chỉ là liên hệ quan sát.** Đơn trễ tập trung ở nội tỉnh, ngày campaign, Carrier_B và seller chậm, nên các yếu tố này có thể cùng ảnh hưởng tới rating.
 
-**Đề xuất**: dùng tỷ lệ 1–2 sao làm KPI đi kèm khi đánh giá 3 hành động ở H1–H3.
+**Đề xuất**: dùng tỷ lệ 1–2 sao làm KPI đi kèm khi đánh giá các hành động ở H2, H1, H3.
 **Cách đo**: tỷ lệ 1–2 sao trên đơn có review, theo nhóm được xử lý vs nhóm đối chứng.
 
 ---
@@ -80,7 +95,7 @@
 | Trạng thái | Gross | Net merch. | Khách phải trả | Thu (charge OK) | Hoàn: hủy | Hoàn: trả hàng | Net captured | Chưa thu |
 |---|---|---|---|---|---|---|---|---|
 | delivered | 172,49 | 167,22 | 168,39 | 168,39 | 0 | 1,43 | 166,96 | 0 |
-| cancelled | 8,63 | 8,32 | 8,38 | 5,73 | 5,73 | 0 | 0 | 2,65 (COD/chưa trả) |
+| cancelled | 8,63 | 8,32 | 8,38 | 5,73 | 5,73 | 0 | 0 | 2,65 (chưa trả) |
 | shipped | 1,89 | 1,86 | 1,87 | 1,38 | 0 | 0 | 1,38 | 0,49 (COD) |
 | processing | 0,71 | 0,70 | 0,71 | 0,46 | 0 | 0 | 0,46 | 0,25 |
 | **Tổng** | **183,72** | **178,10** | **179,35** | **175,96** | **5,73** | **1,43** | **168,80** | **3,39** |
@@ -93,24 +108,42 @@
 
 ## Câu 9: Nếu chỉ xử lý được 10 seller và 3 tuyến
 
-**Tiêu chí**: xếp hạng theo **số đơn trễ có thể tránh được** (counterfactual ở đầu file), không theo tỷ lệ. Chỉ xét seller/tuyến có ≥ 200 đơn delivered. Kèm CI Wilson để chắc chắn late rate cao không phải do nhiễu.
+**Tiêu chí chọn**: xếp hạng theo **số đơn trễ có thể tránh được** (counterfactual seller-/carrier-avoidable), không theo tỷ lệ. Chỉ xét seller/tuyến có ≥ 200 đơn delivered. Kèm CI Wilson để chắc chắn late rate cao không phải do nhiễu.
+
+### Đáp án theo đề
 
 **10 seller** (`ana_seller_scorecard.is_selected`): SEL0000004, 008, 009, 001, 017, 012, 003, 018, 015, 002.
-- Cả 10 đều thuộc nhóm xử lý chậm (median 21–40h). Late rate 24–30%, cận dưới CI ≥ 19%, đều cao hơn mức chung 10,6%.
-- Tổng cộng **564 đơn trễ seller-avoidable** (47% của toàn sàn), 2.922 đơn delivered. Rating TB 3,83, so với 4,31 ở nhóm seller bình thường.
+- Cả 10 đều thuộc nhóm xử lý chậm (median 21–40h). Late rate 24–30%, cận dưới CI ≥ 19%, đều cao hơn mức chung 10,6%. Rating TB 3,83, so với 4,31 ở nhóm seller bình thường.
 - Hành động: SLA xử lý ≤ 24h kèm cảnh báo tự động; với seller dùng partner warehouse thì làm việc với kho. 8 seller còn lại trong nhóm 18 là danh sách chờ.
 
-**3 tuyến** (`ana_route_scorecard.is_selected`): **Ha Noi → Binh Duong** (157 đơn carrier-avoidable), **Ha Noi → Can Tho** (150), **Can Tho → Binh Duong** (145).
-- Tổng cộng 452 đơn carrier-avoidable. Gần như toàn bộ do Carrier_B (448 / 452).
-- Hành động: chuyển volume Carrier_B trên 3 tuyến này sang SPX/Carrier_A.
-- **Lưu ý cho người quyết định**: cả 3 tuyến có chung một nguyên nhân (H1). Chỉ xử lý 3 tuyến thì phủ 31% số đơn carrier-avoidable; xử lý theo carrier × tỉnh nhận (mọi tuyến tới BD/CT) thì phủ **87%** với cùng một hành động. Ngoài phạm vi "3 tuyến", vấn đề SLA nội tỉnh (H2, 2.063 đơn) là một quyết định chính sách riêng.
+**3 tuyến** (`ana_route_scorecard.is_selected`): **Ha Noi → Binh Duong**, **Ha Noi → Can Tho**, **Can Tho → Binh Duong**.
+- Cả 3 tuyến đều do Carrier_B gây ra (448 / 452 đơn carrier-avoidable). Hành động: chuyển volume Carrier_B trên 3 tuyến sang SPX/Carrier_A.
+
+**Tổng đơn trễ tránh được** (đếm theo nhóm nguyên nhân loại trừ nhau, nên cộng không bị trùng; `ana_q9_scenarios`):
+
+| Thành phần | Đơn trễ | % trên 5.041 |
+|---|---|---|
+| 10 seller (nhóm c của họ) | 578 | 11,5% |
+| 3 tuyến (nhóm a trên 3 tuyến) | 487 | 9,7% |
+| **Tổng đáp án theo đề** | **1.065** | **21,1%** |
+
+### Khuyến nghị thực tế (ngoài khung "10 + 3")
+
+| Thành phần | Đơn trễ | % trên 5.041 |
+|---|---|---|
+| Carrier_B → **mọi** tuyến tới BD/CT (nhóm a) | 1.530 | 30,4% |
+| SLA nội tỉnh 3 → 4 ngày (nhóm b) | 2.128 | 42,2% |
+| **Tổng khuyến nghị thực tế** | **3.658** | **72,6%** |
+
+Hai hành động này là quyết định ở cấp hãng vận chuyển và cấp chính sách: số đơn trễ tránh được gấp ~3,4 lần đáp án "10 seller + 3 tuyến", và không cần làm việc với từng seller. 10 seller vẫn nên xử lý song song (thêm 578 đơn). Khi đó tổng là 4.236 đơn (84%), không trùng nhau. Riêng SLA có trade-off conversion (xem H2).
 
 **Đo kết quả sau thay đổi** (4 tuần sau khi triển khai, so với 4 tuần trước, kèm nhóm đối chứng):
 
 | Hành động | KPI chính | Nhóm đối chứng | Ngưỡng thành công |
 |---|---|---|---|
 | 10 seller | P90 processing_hours; late rate của seller | 8 seller chậm chưa xử lý (difference-in-differences) | P90 ≤ 24h; late rate ≤ 12% |
-| 3 tuyến | Late rate tuyến; transit P90 | Các tuyến BD/CT chưa chuyển hãng | Late rate ≤ 12% |
+| 3 tuyến / Carrier_B BD/CT | Late rate theo carrier × tỉnh nhận; transit P90 | Hãng khác trên cùng tuyến | Late rate ≤ 12% |
+| SLA nội tỉnh 4 ngày | Late rate nội tỉnh; conversion | Thành phố chưa đổi SLA (A/B) | Late rate nội tỉnh ≤ 10%, conversion không giảm có ý nghĩa |
 | Kèm theo | Tỷ lệ 1–2 sao; tỷ lệ hủy | như trên | 1–2 sao giảm về mức nhóm đúng hạn |
 
 Mỗi seller/tuyến cần đủ ~200 đơn trong cửa sổ đo; nếu chưa đủ thì kéo dài thời gian đo.
