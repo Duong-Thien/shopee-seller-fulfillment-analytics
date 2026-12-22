@@ -1,6 +1,6 @@
 # Findings — Shopee Seller Performance & Fulfillment (H1 2026)
 
-> **Synthetic simulated data.** Mọi số tính từ `Dan_Shopee_mart` (dbt, 130 test pass) bằng các model dbt `dbt/models/marts/analysis/` (bảng `ana_*`; median/P90 = `percentile_cont`, chính xác).
+> **Synthetic simulated data.** Mọi số tính từ `Dan_Shopee_mart` (dbt, 167 test pass) bằng các model dbt `dbt/models/marts/analysis/` (bảng `ana_*`; median/P90 = `percentile_cont`, chính xác).
 > Kỳ 01/01–30/06/2026, snapshot 01/07/2026 00:00. Các liên hệ là **quan sát**, không khẳng định nhân quả.
 > Cập nhật 18/12/2026.
 
