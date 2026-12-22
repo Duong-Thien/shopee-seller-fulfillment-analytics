@@ -117,19 +117,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Net Captured Cash"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Net cash (VND)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.average_review": {
 			      "Definition": {
@@ -138,19 +126,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Average Review"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Average review": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.column30day_repeat_rate": {
 			      "Definition": {
@@ -273,19 +249,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Processing P50 (h)"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Processing P50 (h)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.processing_p90_h": {
 			      "Definition": {
@@ -483,19 +447,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "scenario"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Scenario": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "ana_q9_scenarios.component": {
 			      "Definition": {
@@ -504,19 +456,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "component"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Change": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "ana_q9_scenarios.n_late_avoidable": {
 			      "Definition": {
@@ -525,19 +465,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "n_late_avoidable"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Late orders avoided": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "ana_q9_scenarios.pct_of_late": {
 			      "Definition": {
@@ -546,19 +474,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "pct_of_late"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "% of 5,041": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "dim_date.year_month": {
 			      "Definition": {
@@ -567,19 +483,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "year_month"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Order month": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "dim_carrier.carrier_name": {
 			      "Definition": {
@@ -588,19 +492,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "carrier_name"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Carrier": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "ana_carrier_route_month.origin_city": {
 			      "Definition": {
@@ -693,19 +585,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "top_avoidable_carrier"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Main carrier": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "ana_sla_simulation.route_type": {
 			      "Definition": {
@@ -756,19 +636,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "carrier"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Carrier": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "ana_seller_scorecard.seller_id": {
 			      "Definition": {
@@ -777,19 +645,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "seller_id"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Seller": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "ana_seller_scorecard.seller_group": {
 			      "Definition": {
@@ -942,19 +798,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "ordered_month"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Order month": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "ana_campaign_month.day_type": {
 			      "Definition": {
@@ -984,19 +828,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "carrier"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Carrier": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "ana_campaign_late.day_type": {
 			      "Definition": {
@@ -1320,19 +1152,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "month_label"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Order month": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "ana_seller_scorecard.late_rate_jan_mar": {
 			      "Definition": {
@@ -1680,7 +1500,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Shipping subsidy per order (VND)": {
+			          "Subsidy per order (VND)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1807,6 +1627,279 @@ cultureInfo en-US
 			      "Terms": [
 			        {
 			          "Gap": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.ontime_delivery_rate_vs_janmar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "On-time Delivery Rate vs Jan-Mar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Change": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.orders_placed_vs_janmar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Orders Placed vs Jan-Mar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Change": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.delivered_gmv_vs_janmar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Delivered GMV vs Jan-Mar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Change": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.delivered_aov_vs_janmar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Delivered AOV vs Jan-Mar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Change": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.cancellation_rate_vs_janmar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Cancellation Rate vs Jan-Mar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Change": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.column30day_repeat_rate_vs_janmar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "30-day Repeat Rate vs Jan-Mar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Change": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_q9_scenarios.scenario_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_q9_scenarios",
+			          "ConceptualProperty": "Scenario label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Scenario": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_date.month": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_date",
+			          "ConceptualProperty": "Month"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Order month": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_carrier.carrier_display": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_carrier",
+			          "ConceptualProperty": "Carrier display"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Carrier": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_route_scorecard.main_carrier_display": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_route_scorecard",
+			          "ConceptualProperty": "Main carrier display"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Main carrier": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_seller_scorecard.seller_display": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_seller_scorecard",
+			          "ConceptualProperty": "Seller display"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Seller": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_campaign_month.month": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_campaign_month",
+			          "ConceptualProperty": "Month"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Order month": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_campaign_late.carrier_display": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_campaign_late",
+			          "ConceptualProperty": "Carrier display"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Carrier": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

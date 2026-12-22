@@ -3,18 +3,18 @@ table ana_commercial_checks
 
 	column sort_order
 		dataType: int64
-		summarizeBy: none
 		lineageTag: d13a467f-269f-528a-a24e-c24dc8fd81c3
+		summarizeBy: none
 		sourceColumn: sort_order
 
 		annotation SummarizationSetBy = Automatic
 
 	column check_name
 		dataType: string
-		sortByColumn: sort_order
 		lineageTag: 303ec00c-8581-5aae-8c93-a5eec5bd6c83
 		summarizeBy: none
 		sourceColumn: check_name
+		sortByColumn: sort_order
 
 		annotation SummarizationSetBy = Automatic
 

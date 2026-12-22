@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "p03_fulfillment_sl_month",
   "position": {
     "x": 24,
@@ -28,6 +28,7 @@
               },
               "queryRef": "dim_date.Month",
               "nativeQueryRef": "Order month",
+              "active": true,
               "displayName": "Order month"
             }
           ]

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "p055_commercial_customers",
   "position": {
     "x": 24,
@@ -28,31 +28,8 @@
               },
               "queryRef": "ana_customer_orders.orders_per_customer",
               "nativeQueryRef": "Orders per customer",
+              "active": true,
               "displayName": "Orders per customer"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "ana_customer_orders"
-                        }
-                      },
-                      "Property": "n_customers"
-                    }
-                  },
-                  "Function": 0
-                }
-              },
-              "queryRef": "Sum(ana_customer_orders.n_customers)",
-              "nativeQueryRef": "Customers",
-              "displayName": "Customers"
             }
           ]
         },
@@ -79,6 +56,30 @@
               "displayName": "Share of orders"
             }
           ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ana_customer_orders"
+                        }
+                      },
+                      "Property": "n_customers"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(ana_customer_orders.n_customers)",
+              "nativeQueryRef": "Customers",
+              "displayName": "Customers"
+            }
+          ]
         }
       },
       "sortDefinition": {
@@ -96,40 +97,9 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'24% of customers place 6+ orders and make 61% of all orders'"
-                }
-              }
-            },
-            "titleWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "valueAxis": [
         {
@@ -194,6 +164,36 @@
           }
         }
       ]
-    }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'24% of customers place 6+ orders and make 61% of all orders'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
   }
 }
