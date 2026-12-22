@@ -2,7 +2,11 @@
 
 > ⚠️ **Synthetic simulated data.** All sellers, customers, carriers and numbers are generated for training purposes. Nothing here describes real Shopee operations.
 
-*(Architecture diagram and dashboard screenshots are added on day 3.)*
+**Stack:** Python · BigQuery · dbt (130 tests) · Power BI (PBIP, generated from code) · Git
+
+**Business question:** which sellers, carriers and routes degrade delivery service, and what do shopping events do to orders, delivery and cash? Users: Head of Operations, Seller Management, Commercial.
+
+![Executive overview](docs/img/02_executive.jpg)
 
 ## Headlines (H1 2026, synthetic data)
 
@@ -18,10 +22,44 @@ Late = delivered after `promised_at`; overall late rate **10.6%** (4,985 / 46,91
 
 **Prioritisation (10 sellers + 3 routes):** the 10 sellers and 3 routes ranked by avoidable late orders avoid 1,065 late orders (21%). The two changes above avoid 3,658 (73%); doing the 10 sellers as well brings the total to 4,236 (84%), with no double counting.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    A[9 CSV files<br/>~300k rows] -->|python/01_load_raw.py<br/>translate, type, validate| B[(BigQuery<br/>Dan_Shopee_raw)]
+    B -->|dbt staging<br/>views| C[(Dan_Shopee_staging)]
+    C -->|dbt intermediate + marts<br/>dims, facts, 130 tests| D[(Dan_Shopee_mart)]
+    D -->|python/10_analysis.py<br/>root cause, scenarios, Wilson CI| E[ana_* tables]
+    D --> F[Power BI<br/>Import, 6 pages]
+    E --> F
+    G[python/20_build_pbi.py] -->|writes TMDL + PBIR| F
+```
+
+Model: star schema, one-directional filters. `fct_orders` is one row per seller sub-order (order_360: payments, shipment and review aggregated to the order before joining, so no fan-out). `dim_date` is active on order date, inactive on delivery and payment dates.
+
+## Dashboard
+
+| | |
+|---|---|
+| ![Contents](docs/img/01_contents.jpg) | ![Fulfillment](docs/img/03_fulfillment.jpg) |
+| ![Seller](docs/img/04_seller.jpg) | ![Campaign & cash](docs/img/05_campaign_cash.jpg) |
+
+Every visual title is a conclusion with its number. A Glossary page defines numerator, denominator and scope for each metric.
+
 ## Pipeline
 
 CSV → `python/01_load_raw.py` (translate values to English, enforce types, load) → BigQuery `Dan_Shopee_raw`
 → **dbt** (`staging` views → `intermediate` → `marts` tables, 130 tests) → `python/10_analysis.py` (`Dan_Shopee_mart.ana_*`) → Power BI (PBIP, Import mode).
+
+## Repository
+
+```
+python/   01_load_raw.py · 10_analysis.py · 20_build_pbi.py (Power BI model + report as code)
+dbt/      staging · intermediate · marts, sources and tests
+sql/      analysis queries behind the ana_* tables
+pbi/      Shopee.pbip (open in Power BI Desktop) · theme/
+docs/     findings · data quality report · images
+```
 
 ## How to rerun
 
@@ -32,6 +70,7 @@ cp profiles.example.yml profiles.yml          # point keyfile to your service ac
 PYTHONUTF8=1 dbt build                        # models + tests (run from inside dbt/)
 PYTHONUTF8=1 dbt build --vars '{dry: true}'   # tests only, every model ephemeral, writes nothing
 cd .. && python python/10_analysis.py         # analysis tables ana_*
+python python/20_build_pbi.py                 # model + report files; then open pbi/Shopee.pbip and Refresh
 ```
 
 ## BigQuery storage & expiration (sandbox)
