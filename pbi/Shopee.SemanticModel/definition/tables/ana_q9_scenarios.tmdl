@@ -55,6 +55,13 @@ table ana_q9_scenarios
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Scenario label' = IF ( LEFT ( ana_q9_scenarios[scenario], 1 ) = "A", "A · 10 sellers + 3 routes", "B · Carrier_B off BD/CT + intra-city 4 days" ) & " · " & FORMAT ( ana_q9_scenarios[n_late_avoidable], "#,0" ) & " orders"
+		dataType: string
+		lineageTag: e7a000d4-0146-5d9e-8a39-cccf091f9766
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition ana_q9_scenarios = m
 		mode: import
 		source =

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "p02_exec_card3",
   "position": {
-    "x": 336,
+    "x": 504,
     "y": 88,
-    "z": 7000,
-    "height": 84,
-    "width": 140,
-    "tabOrder": 7000
+    "z": 9000,
+    "height": 60,
+    "width": 176,
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "card",
@@ -23,12 +23,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Delivered AOV"
+                  "Property": "Delivered GMV"
                 }
               },
-              "queryRef": "_Measures.Delivered AOV",
-              "nativeQueryRef": "Delivered AOV (VND)",
-              "displayName": "Delivered AOV (VND)"
+              "queryRef": "_Measures.Delivered GMV",
+              "nativeQueryRef": "Delivered GMV (VND)",
+              "displayName": "Delivered GMV (VND)"
             }
           ]
         }
@@ -60,13 +60,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI Semibold'"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
                 }
               }
             },

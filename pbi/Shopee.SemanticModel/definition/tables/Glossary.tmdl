@@ -81,6 +81,7 @@ table Glossary
 					{20, 5, "Analysis", "Seller-avoidable late", "Late order that would be on time if the seller processed in the overall median (13.5h).", "Used to rank sellers."},
 					{21, 5, "Analysis", "Carrier-avoidable late", "Late order that would be on time if transit did not exceed normal-operations P90 (Jan–Mar, normal days: 65h).", "Used to rank routes."},
 					{22, 5, "Analysis", "Wilson 95% CI", "Confidence interval for a late rate; a seller is flagged only if the lower bound exceeds the overall rate.", "Seller scorecard."},
-					{23, 6, "Data", "Synthetic data", "All data is simulated for training. Not real Shopee operations.", "Period 2026-01-01 to 2026-06-30; snapshot 2026-07-01 00:00 (Asia/Ho_Chi_Minh); VND."}
+					{23, 5, "Analysis", "Change vs Jan–Mar", "Apr–Jun value vs Jan–Mar value: points (pp) for rates, % for counts and VND. Shown with ▲/▼ and 'better'/'worse'; green = better, red = worse, grey ≈ flat (within ±0.5 pp or ±1%).", "No targets in the data, so Jan–Mar is the baseline. Same date role as the KPI."},
+					{24, 6, "Data", "Synthetic data", "All data is simulated for training. Not real Shopee operations.", "Period 2026-01-01 to 2026-06-30; snapshot 2026-07-01 00:00 (Asia/Ho_Chi_Minh); VND."}
 					}
 				)

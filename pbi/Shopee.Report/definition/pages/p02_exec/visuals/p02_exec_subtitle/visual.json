@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Whole period. On-time delivery by delivery date; other KPIs by order date. Late orders include overdue backlog where stated.",
+                    "value": "Whole period. On-time by delivery date, other KPIs by order date. Change line: Apr–Jun vs Jan–Mar (no targets in the data).",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",

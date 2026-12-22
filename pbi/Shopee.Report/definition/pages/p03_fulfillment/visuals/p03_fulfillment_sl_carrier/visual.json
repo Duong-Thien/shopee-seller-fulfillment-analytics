@@ -23,10 +23,10 @@
                       "Entity": "dim_carrier"
                     }
                   },
-                  "Property": "carrier_name"
+                  "Property": "Carrier display"
                 }
               },
-              "queryRef": "dim_carrier.carrier_name",
+              "queryRef": "dim_carrier.Carrier display",
               "nativeQueryRef": "Carrier",
               "displayName": "Carrier"
             }

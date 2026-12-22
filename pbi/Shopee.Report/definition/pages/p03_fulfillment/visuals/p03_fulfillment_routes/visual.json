@@ -73,10 +73,10 @@
                       "Entity": "ana_route_scorecard"
                     }
                   },
-                  "Property": "top_avoidable_carrier"
+                  "Property": "Main carrier display"
                 }
               },
-              "queryRef": "ana_route_scorecard.top_avoidable_carrier",
+              "queryRef": "ana_route_scorecard.Main carrier display",
               "nativeQueryRef": "Main carrier",
               "displayName": "Main carrier"
             }
@@ -238,7 +238,7 @@
             }
           },
           "selector": {
-            "metadata": "ana_route_scorecard.top_avoidable_carrier"
+            "metadata": "ana_route_scorecard.Main carrier display"
           }
         }
       ]

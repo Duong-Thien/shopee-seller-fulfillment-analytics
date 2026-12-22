@@ -95,6 +95,13 @@ table ana_campaign_late
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Carrier display' = SWITCH ( ana_campaign_late[carrier], "Carrier_A_SIM", "Carrier A", "Carrier_B_SIM", "Carrier B", "SPX_SIM", "SPX", ana_campaign_late[carrier] )
+		dataType: string
+		lineageTag: 0452a1ee-9e0e-5925-ba38-0bd5d9992d11
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition ana_campaign_late = m
 		mode: import
 		source =

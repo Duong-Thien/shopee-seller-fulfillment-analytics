@@ -168,6 +168,14 @@ table ana_campaign_month
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Month' = FORMAT ( ana_campaign_month[ordered_month], "MMM" )
+		dataType: string
+		sortByColumn: ordered_month
+		lineageTag: 680eafce-5fbf-5c8e-a34c-a47af55cc02b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition ana_campaign_month = m
 		mode: import
 		source =

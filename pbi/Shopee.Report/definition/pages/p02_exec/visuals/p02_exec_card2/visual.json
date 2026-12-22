@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "p02_exec_card2",
   "position": {
-    "x": 180,
+    "x": 312,
     "y": 88,
-    "z": 6000,
-    "height": 84,
-    "width": 140,
-    "tabOrder": 6000
+    "z": 7000,
+    "height": 60,
+    "width": 176,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "card",
@@ -23,12 +23,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Delivered GMV"
+                  "Property": "Orders Placed"
                 }
               },
-              "queryRef": "_Measures.Delivered GMV",
-              "nativeQueryRef": "Delivered GMV (VND)",
-              "displayName": "Delivered GMV (VND)"
+              "queryRef": "_Measures.Orders Placed",
+              "nativeQueryRef": "Orders placed",
+              "displayName": "Orders placed"
             }
           ]
         }
@@ -66,7 +66,7 @@
             "labelPrecision": {
               "expr": {
                 "Literal": {
-                  "Value": "2L"
+                  "Value": "0L"
                 }
               }
             }

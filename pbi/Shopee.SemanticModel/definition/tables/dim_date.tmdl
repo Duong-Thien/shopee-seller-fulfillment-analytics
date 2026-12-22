@@ -149,6 +149,14 @@ table dim_date
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Month' = FORMAT ( dim_date[date_day], "MMM" )
+		dataType: string
+		sortByColumn: month_num
+		lineageTag: 97688e9b-fe3d-5286-aaa9-df7c32d0fe3d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition dim_date = m
 		mode: import
 		source =

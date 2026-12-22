@@ -5,8 +5,8 @@
     "x": 24,
     "y": 88,
     "z": 5000,
-    "height": 84,
-    "width": 140,
+    "height": 60,
+    "width": 272,
     "tabOrder": 5000
   },
   "visual": {
@@ -23,12 +23,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Orders Placed"
+                  "Property": "On-time Delivery Rate"
                 }
               },
-              "queryRef": "_Measures.Orders Placed",
-              "nativeQueryRef": "Orders placed",
-              "displayName": "Orders placed"
+              "queryRef": "_Measures.On-time Delivery Rate",
+              "nativeQueryRef": "On-time delivery",
+              "displayName": "On-time delivery"
             }
           ]
         }
@@ -41,7 +41,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "28D"
                 }
               }
             },
@@ -60,13 +60,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI Semibold'"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "0L"
                 }
               }
             }

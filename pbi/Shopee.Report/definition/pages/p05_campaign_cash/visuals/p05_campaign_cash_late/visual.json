@@ -23,10 +23,10 @@
                       "Entity": "ana_campaign_late"
                     }
                   },
-                  "Property": "carrier"
+                  "Property": "Carrier display"
                 }
               },
-              "queryRef": "ana_campaign_late.carrier",
+              "queryRef": "ana_campaign_late.Carrier display",
               "nativeQueryRef": "Carrier",
               "displayName": "Carrier"
             }

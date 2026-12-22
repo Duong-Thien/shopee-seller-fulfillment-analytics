@@ -26,6 +26,13 @@ table dim_carrier
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Carrier display' = SWITCH ( dim_carrier[carrier], "Carrier_A_SIM", "Carrier A", "Carrier_B_SIM", "Carrier B", "SPX_SIM", "SPX", dim_carrier[carrier] )
+		dataType: string
+		lineageTag: b6162731-2ee3-5dfe-8c12-088f71e1a214
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition dim_carrier = m
 		mode: import
 		source =

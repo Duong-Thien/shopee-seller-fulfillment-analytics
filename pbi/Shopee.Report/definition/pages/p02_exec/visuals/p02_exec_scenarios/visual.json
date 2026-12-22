@@ -4,16 +4,16 @@
   "position": {
     "x": 648,
     "y": 466,
-    "z": 16000,
+    "z": 20000,
     "height": 214,
     "width": 608,
-    "tabOrder": 16000
+    "tabOrder": 20000
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
@@ -23,57 +23,36 @@
                       "Entity": "ana_q9_scenarios"
                     }
                   },
-                  "Property": "scenario"
+                  "Property": "Scenario label"
                 }
               },
-              "queryRef": "ana_q9_scenarios.scenario",
+              "queryRef": "ana_q9_scenarios.Scenario label",
               "nativeQueryRef": "Scenario",
               "displayName": "Scenario"
-            },
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
             {
               "field": {
-                "Column": {
+                "Aggregation": {
                   "Expression": {
-                    "SourceRef": {
-                      "Entity": "ana_q9_scenarios"
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ana_q9_scenarios"
+                        }
+                      },
+                      "Property": "pct_of_late"
                     }
                   },
-                  "Property": "component"
+                  "Function": 4
                 }
               },
-              "queryRef": "ana_q9_scenarios.component",
-              "nativeQueryRef": "Change",
-              "displayName": "Change"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ana_q9_scenarios"
-                    }
-                  },
-                  "Property": "n_late_avoidable"
-                }
-              },
-              "queryRef": "ana_q9_scenarios.n_late_avoidable",
-              "nativeQueryRef": "Late orders avoided",
-              "displayName": "Late orders avoided"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ana_q9_scenarios"
-                    }
-                  },
-                  "Property": "pct_of_late"
-                }
-              },
-              "queryRef": "ana_q9_scenarios.pct_of_late",
-              "nativeQueryRef": "% of 5,041",
-              "displayName": "% of 5,041"
+              "queryRef": "Max(ana_q9_scenarios.pct_of_late)",
+              "nativeQueryRef": "% of 5,041 late orders",
+              "displayName": "% of 5,041 late orders"
             }
           ]
         }
@@ -88,20 +67,7 @@
                     "Entity": "ana_q9_scenarios"
                   }
                 },
-                "Property": "scenario"
-              }
-            },
-            "direction": "Ascending"
-          },
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "ana_q9_scenarios"
-                  }
-                },
-                "Property": "n_late_avoidable"
+                "Property": "Scenario label"
               }
             },
             "direction": "Ascending"
@@ -124,7 +90,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Scenario B avoids 3.4× more late orders than acting on 10 sellers + 3 routes'"
+                  "Value": "'Scenario B avoids 3.4× more late orders than 10 sellers + 3 routes: 73% vs 21%'"
                 }
               }
             },
@@ -141,10 +107,99 @@
     },
     "drillFilterOtherVisuals": true,
     "objects": {
-      "total": [
+      "dataPoint": [
         {
           "properties": {
-            "totals": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Scenario Color"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F2933'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showAxisTitle": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -153,98 +208,64 @@
             }
           }
         }
-      ],
-      "values": [
-        {
-          "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "columnHeaders": [
-        {
-          "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "wordWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "columnWidth": [
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "250D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "ana_q9_scenarios.scenario"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "172D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "ana_q9_scenarios.component"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "70D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "ana_q9_scenarios.n_late_avoidable"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "54D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "ana_q9_scenarios.pct_of_late"
-          }
-        }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "total",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ana_q9_scenarios"
+              }
+            },
+            "Property": "component"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "t",
+              "Entity": "ana_q9_scenarios",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "component"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'= Total'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

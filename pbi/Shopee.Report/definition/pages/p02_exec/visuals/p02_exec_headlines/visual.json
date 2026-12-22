@@ -4,10 +4,10 @@
   "position": {
     "x": 24,
     "y": 188,
-    "z": 13000,
+    "z": 17000,
     "height": 262,
     "width": 608,
-    "tabOrder": 13000
+    "tabOrder": 17000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Two changes would avoid 73% of late orders",
+                    "value": "73%",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "13pt",
-                      "color": "#B45309"
+                      "fontSize": "24pt",
+                      "color": "#1F2933"
                     }
                   }
                 ]
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Moving Carrier_B off routes to Binh Duong/Can Tho and setting the intra-city SLA to 4 days avoids 3,658 of 5,041 late orders. Acting on the top 10 sellers + 3 routes avoids 1,065 (21%).",
+                    "value": "of 5,041 late orders avoided by two changes: Carrier_B off Binh Duong/Can Tho, intra-city promise 4 days.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -43,22 +43,10 @@
               {
                 "textRuns": [
                   {
-                    "value": " ",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "6pt",
-                      "color": "#1F2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Intra-city SLA 3 → 4 days: late rate 10.6% → 6.1%",
+                    "value": "10.6% → 6.1%",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "12pt",
+                      "fontSize": "24pt",
                       "color": "#1F2933"
                     }
                   }
@@ -67,7 +55,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "62% of late orders are intra-city, while intra- and inter-city transit are the same (median ~50h). Trade-off: a longer promise may lower conversion, which this data cannot measure.",
+                    "value": "overall late rate with a 4-day intra-city promise; intra- and inter-city transit are the same (~50h).",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
@@ -79,23 +67,11 @@
               {
                 "textRuns": [
                   {
-                    "value": " ",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "6pt",
-                      "color": "#1F2933"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Carrier_B to Binh Duong/Can Tho: 93% late since 01/04",
+                    "value": "1 Apr",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "12pt",
-                      "color": "#1F2933"
+                      "fontSize": "24pt",
+                      "color": "#B4443A"
                     }
                   }
                 ]
@@ -103,7 +79,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "6–7% before; median transit 49h → 145h. Other carriers on the same routes stay around 10%.",
+                    "value": "Carrier_B to BD/CT (93% late, was 6–7%) and 18 sellers (hand-over ~13h → ~58h) broke on the same day.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",

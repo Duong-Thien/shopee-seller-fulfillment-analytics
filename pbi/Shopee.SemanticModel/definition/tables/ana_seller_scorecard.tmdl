@@ -243,6 +243,13 @@ table ana_seller_scorecard
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Seller display' = "Seller " & RIGHT ( ana_seller_scorecard[seller_id], 3 )
+		dataType: string
+		lineageTag: e3e53f36-9104-517e-bbaa-386ad8edc91d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition ana_seller_scorecard = m
 		mode: import
 		source =

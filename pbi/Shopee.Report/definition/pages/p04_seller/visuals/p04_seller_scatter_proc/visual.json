@@ -23,10 +23,10 @@
                       "Entity": "ana_seller_scorecard"
                     }
                   },
-                  "Property": "seller_id"
+                  "Property": "Seller display"
                 }
               },
-              "queryRef": "ana_seller_scorecard.seller_id",
+              "queryRef": "ana_seller_scorecard.Seller display",
               "nativeQueryRef": "Seller",
               "displayName": "Seller"
             }
@@ -140,7 +140,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#B45309'"
+                      "Value": "'#B4443A'"
                     }
                   }
                 }

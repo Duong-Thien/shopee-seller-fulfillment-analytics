@@ -217,6 +217,131 @@ table _Measures
 		displayFolder: 5. Analysis
 		lineageTag: 63b67d52-2874-546d-8ea9-95c5ccf27721
 
+	/// On-time Delivery Rate, orders/deliveries in Jan–Mar (comparison baseline; no targets in the data).
+	measure 'On-time Delivery Rate (Jan-Mar)' = CALCULATE ( [On-time Delivery Rate], dim_date[month_num] IN { 1, 2, 3 } )
+		displayFolder: 6. Change vs Jan-Mar
+		lineageTag: 78ef6884-306c-5b45-a460-7897e1636e45
+
+	/// On-time Delivery Rate, Apr–Jun.
+	measure 'On-time Delivery Rate (Apr-Jun)' = CALCULATE ( [On-time Delivery Rate], dim_date[month_num] IN { 4, 5, 6 } )
+		displayFolder: 6. Change vs Jan-Mar
+		lineageTag: 65994929-bd94-5c86-be45-e6b2aabb5483
+
+	/// Change Apr–Jun vs Jan–Mar for On-time Delivery Rate, with arrow and better/worse.
+	measure 'On-time Delivery Rate vs Jan-Mar' = VAR _a = [On-time Delivery Rate (Jan-Mar)] VAR _b = [On-time Delivery Rate (Apr-Jun)] VAR _d = ( [On-time Delivery Rate (Apr-Jun)] - [On-time Delivery Rate (Jan-Mar)] ) * 100 VAR _flat = ABS ( _d ) < 0.5 RETURN IF ( ISBLANK ( _a ) || ISBLANK ( _b ), BLANK (), IF ( _flat, "≈ flat", IF ( _d > 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _d ), "0.0" ) & " pp" ) & " vs Jan–Mar" & IF ( _flat, "", IF ( _d > 0, ", better", ", worse" ) ) )
+		displayFolder: 6. Change vs Jan-Mar
+		lineageTag: e49b7454-d937-5ad4-b709-95a1f789da45
+
+	/// Font color for the change line: green = better, red = worse, grey = flat.
+	measure 'On-time Delivery Rate vs Jan-Mar color' = VAR _a = [On-time Delivery Rate (Jan-Mar)] VAR _b = [On-time Delivery Rate (Apr-Jun)] VAR _d = ( [On-time Delivery Rate (Apr-Jun)] - [On-time Delivery Rate (Jan-Mar)] ) * 100 VAR _flat = ABS ( _d ) < 0.5 RETURN IF ( ISBLANK ( _a ) || ISBLANK ( _b ), BLANK (), IF ( _flat, "#6B7280", IF ( _d > 0, "#2E7D5B", "#B4443A" ) ) )
+		displayFolder: 6. Change vs Jan-Mar
+		lineageTag: 0c92e0de-7ab8-5df7-8e22-dff1212cf45f
+
+	/// Orders Placed, orders/deliveries in Jan–Mar (comparison baseline; no targets in the data).
+	measure 'Orders Placed (Jan-Mar)' = CALCULATE ( [Orders Placed], dim_date[month_num] IN { 1, 2, 3 } )
+		displayFolder: 6. Change vs Jan-Mar
+		lineageTag: bfb15f1f-e7e5-583b-b440-272e61bc0018
+
+	/// Orders Placed, Apr–Jun.
+	measure 'Orders Placed (Apr-Jun)' = CALCULATE ( [Orders Placed], dim_date[month_num] IN { 4, 5, 6 } )
+		displayFolder: 6. Change vs Jan-Mar
+		lineageTag: 6b704eed-5d3c-5414-8648-d76785c8d521
+
+	/// Change Apr–Jun vs Jan–Mar for Orders Placed, with arrow and better/worse.
+	measure 'Orders Placed vs Jan-Mar' = VAR _a = [Orders Placed (Jan-Mar)] VAR _b = [Orders Placed (Apr-Jun)] VAR _d = DIVIDE ( [Orders Placed (Apr-Jun)] - [Orders Placed (Jan-Mar)], [Orders Placed (Jan-Mar)] ) VAR _flat = ABS ( _d ) < 0.01 RETURN IF ( ISBLANK ( _a ) || ISBLANK ( _b ), BLANK (), IF ( _flat, "≈ flat", IF ( _d > 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _d ), "0.0%" ) ) & " vs Jan–Mar" & IF ( _flat, "", IF ( _d > 0, ", better", ", worse" ) ) )
+		displayFolder: 6. Change vs Jan-Mar
+		lineageTag: 86e27351-e054-5b08-b081-cea45ac37275
+
+	/// Font color for the change line: green = better, red = worse, grey = flat.
+	measure 'Orders Placed vs Jan-Mar color' = VAR _a = [Orders Placed (Jan-Mar)] VAR _b = [Orders Placed (Apr-Jun)] VAR _d = DIVIDE ( [Orders Placed (Apr-Jun)] - [Orders Placed (Jan-Mar)], [Orders Placed (Jan-Mar)] ) VAR _flat = ABS ( _d ) < 0.01 RETURN IF ( ISBLANK ( _a ) || ISBLANK ( _b ), BLANK (), IF ( _flat, "#6B7280", IF ( _d > 0, "#2E7D5B", "#B4443A" ) ) )
+		displayFolder: 6. Change vs Jan-Mar
+		lineageTag: 8600cb5d-d4aa-5270-8160-24dd774d5949
+
+	/// Delivered GMV, orders/deliveries in Jan–Mar (comparison baseline; no targets in the data).
+	measure 'Delivered GMV (Jan-Mar)' = CALCULATE ( [Delivered GMV], dim_date[month_num] IN { 1, 2, 3 } )
+		displayFolder: 6. Change vs Jan-Mar
+		lineageTag: e12f0177-1dd5-571c-9552-1ecfb0a46039
+
+	/// Delivered GMV, Apr–Jun.
+	measure 'Delivered GMV (Apr-Jun)' = CALCULATE ( [Delivered GMV], dim_date[month_num] IN { 4, 5, 6 } )
+		displayFolder: 6. Change vs Jan-Mar
+		lineageTag: 3322e2b0-a569-51ae-89e7-9822443a864b
+
+	/// Change Apr–Jun vs Jan–Mar for Delivered GMV, with arrow and better/worse.
+	measure 'Delivered GMV vs Jan-Mar' = VAR _a = [Delivered GMV (Jan-Mar)] VAR _b = [Delivered GMV (Apr-Jun)] VAR _d = DIVIDE ( [Delivered GMV (Apr-Jun)] - [Delivered GMV (Jan-Mar)], [Delivered GMV (Jan-Mar)] ) VAR _flat = ABS ( _d ) < 0.01 RETURN IF ( ISBLANK ( _a ) || ISBLANK ( _b ), BLANK (), IF ( _flat, "≈ flat", IF ( _d > 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _d ), "0.0%" ) ) & " vs Jan–Mar" & IF ( _flat, "", IF ( _d > 0, ", better", ", worse" ) ) )
+		displayFolder: 6. Change vs Jan-Mar
+		lineageTag: d5cc4c82-de9d-5e4c-9eef-e949f252ad02
+
+	/// Font color for the change line: green = better, red = worse, grey = flat.
+	measure 'Delivered GMV vs Jan-Mar color' = VAR _a = [Delivered GMV (Jan-Mar)] VAR _b = [Delivered GMV (Apr-Jun)] VAR _d = DIVIDE ( [Delivered GMV (Apr-Jun)] - [Delivered GMV (Jan-Mar)], [Delivered GMV (Jan-Mar)] ) VAR _flat = ABS ( _d ) < 0.01 RETURN IF ( ISBLANK ( _a ) || ISBLANK ( _b ), BLANK (), IF ( _flat, "#6B7280", IF ( _d > 0, "#2E7D5B", "#B4443A" ) ) )
+		displayFolder: 6. Change vs Jan-Mar
+		lineageTag: d7a644bd-195e-5131-ac6f-77bfb828744f
+
+	/// Delivered AOV, orders/deliveries in Jan–Mar (comparison baseline; no targets in the data).
+	measure 'Delivered AOV (Jan-Mar)' = CALCULATE ( [Delivered AOV], dim_date[month_num] IN { 1, 2, 3 } )
+		displayFolder: 6. Change vs Jan-Mar
+		lineageTag: 6bcc11b5-4036-5496-8cf3-c4bee2359926
+
+	/// Delivered AOV, Apr–Jun.
+	measure 'Delivered AOV (Apr-Jun)' = CALCULATE ( [Delivered AOV], dim_date[month_num] IN { 4, 5, 6 } )
+		displayFolder: 6. Change vs Jan-Mar
+		lineageTag: 906ea1ed-4f53-5e79-85e1-ae45934fa967
+
+	/// Change Apr–Jun vs Jan–Mar for Delivered AOV, with arrow and better/worse.
+	measure 'Delivered AOV vs Jan-Mar' = VAR _a = [Delivered AOV (Jan-Mar)] VAR _b = [Delivered AOV (Apr-Jun)] VAR _d = DIVIDE ( [Delivered AOV (Apr-Jun)] - [Delivered AOV (Jan-Mar)], [Delivered AOV (Jan-Mar)] ) VAR _flat = ABS ( _d ) < 0.01 RETURN IF ( ISBLANK ( _a ) || ISBLANK ( _b ), BLANK (), IF ( _flat, "≈ flat", IF ( _d > 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _d ), "0.0%" ) ) & " vs Jan–Mar" & IF ( _flat, "", IF ( _d > 0, ", better", ", worse" ) ) )
+		displayFolder: 6. Change vs Jan-Mar
+		lineageTag: d7a68b33-d0e5-5990-9aa6-efcf0688466c
+
+	/// Font color for the change line: green = better, red = worse, grey = flat.
+	measure 'Delivered AOV vs Jan-Mar color' = VAR _a = [Delivered AOV (Jan-Mar)] VAR _b = [Delivered AOV (Apr-Jun)] VAR _d = DIVIDE ( [Delivered AOV (Apr-Jun)] - [Delivered AOV (Jan-Mar)], [Delivered AOV (Jan-Mar)] ) VAR _flat = ABS ( _d ) < 0.01 RETURN IF ( ISBLANK ( _a ) || ISBLANK ( _b ), BLANK (), IF ( _flat, "#6B7280", IF ( _d > 0, "#2E7D5B", "#B4443A" ) ) )
+		displayFolder: 6. Change vs Jan-Mar
+		lineageTag: 8fd3142b-c183-52e5-b44d-dfb40aa1a3da
+
+	/// Cancellation Rate, orders/deliveries in Jan–Mar (comparison baseline; no targets in the data).
+	measure 'Cancellation Rate (Jan-Mar)' = CALCULATE ( [Cancellation Rate], dim_date[month_num] IN { 1, 2, 3 } )
+		displayFolder: 6. Change vs Jan-Mar
+		lineageTag: fb4c8baf-5350-5098-a266-14a8e55ea910
+
+	/// Cancellation Rate, Apr–Jun.
+	measure 'Cancellation Rate (Apr-Jun)' = CALCULATE ( [Cancellation Rate], dim_date[month_num] IN { 4, 5, 6 } )
+		displayFolder: 6. Change vs Jan-Mar
+		lineageTag: b6adc7c9-c025-5a57-894f-44fd354ceb43
+
+	/// Change Apr–Jun vs Jan–Mar for Cancellation Rate, with arrow and better/worse.
+	measure 'Cancellation Rate vs Jan-Mar' = VAR _a = [Cancellation Rate (Jan-Mar)] VAR _b = [Cancellation Rate (Apr-Jun)] VAR _d = ( [Cancellation Rate (Apr-Jun)] - [Cancellation Rate (Jan-Mar)] ) * 100 VAR _flat = ABS ( _d ) < 0.5 RETURN IF ( ISBLANK ( _a ) || ISBLANK ( _b ), BLANK (), IF ( _flat, "≈ flat", IF ( _d > 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _d ), "0.0" ) & " pp" ) & " vs Jan–Mar" & IF ( _flat, "", IF ( _d < 0, ", better", ", worse" ) ) )
+		displayFolder: 6. Change vs Jan-Mar
+		lineageTag: 8cb2bfe7-aac2-5e14-ad61-6313b983da30
+
+	/// Font color for the change line: green = better, red = worse, grey = flat.
+	measure 'Cancellation Rate vs Jan-Mar color' = VAR _a = [Cancellation Rate (Jan-Mar)] VAR _b = [Cancellation Rate (Apr-Jun)] VAR _d = ( [Cancellation Rate (Apr-Jun)] - [Cancellation Rate (Jan-Mar)] ) * 100 VAR _flat = ABS ( _d ) < 0.5 RETURN IF ( ISBLANK ( _a ) || ISBLANK ( _b ), BLANK (), IF ( _flat, "#6B7280", IF ( _d < 0, "#2E7D5B", "#B4443A" ) ) )
+		displayFolder: 6. Change vs Jan-Mar
+		lineageTag: e4c75d42-9410-55d5-aa03-a3b956983a44
+
+	/// 30-day Repeat Rate, orders/deliveries in Jan–Mar (comparison baseline; no targets in the data).
+	measure '30-day Repeat Rate (Jan-Mar)' = CALCULATE ( [30-day Repeat Rate], dim_date[month_num] IN { 1, 2, 3 } )
+		displayFolder: 6. Change vs Jan-Mar
+		lineageTag: 416a96f4-fef5-5d76-9223-5515583daa6a
+
+	/// 30-day Repeat Rate, Apr–Jun.
+	measure '30-day Repeat Rate (Apr-Jun)' = CALCULATE ( [30-day Repeat Rate], dim_date[month_num] IN { 4, 5, 6 } )
+		displayFolder: 6. Change vs Jan-Mar
+		lineageTag: cabea52a-85a7-5e55-9d56-fc841b2aae37
+
+	/// Change Apr–Jun vs Jan–Mar for 30-day Repeat Rate, with arrow and better/worse.
+	measure '30-day Repeat Rate vs Jan-Mar' = VAR _a = [30-day Repeat Rate (Jan-Mar)] VAR _b = [30-day Repeat Rate (Apr-Jun)] VAR _d = ( [30-day Repeat Rate (Apr-Jun)] - [30-day Repeat Rate (Jan-Mar)] ) * 100 VAR _flat = ABS ( _d ) < 0.5 RETURN IF ( ISBLANK ( _a ) || ISBLANK ( _b ), BLANK (), IF ( _flat, "≈ flat", IF ( _d > 0, "▲ ", "▼ " ) & FORMAT ( ABS ( _d ), "0.0" ) & " pp" ) & " vs Jan–Mar" & IF ( _flat, "", IF ( _d > 0, ", better", ", worse" ) ) )
+		displayFolder: 6. Change vs Jan-Mar
+		lineageTag: d34ce945-0c03-59ad-925f-0f440dcab2c7
+
+	/// Font color for the change line: green = better, red = worse, grey = flat.
+	measure '30-day Repeat Rate vs Jan-Mar color' = VAR _a = [30-day Repeat Rate (Jan-Mar)] VAR _b = [30-day Repeat Rate (Apr-Jun)] VAR _d = ( [30-day Repeat Rate (Apr-Jun)] - [30-day Repeat Rate (Jan-Mar)] ) * 100 VAR _flat = ABS ( _d ) < 0.5 RETURN IF ( ISBLANK ( _a ) || ISBLANK ( _b ), BLANK (), IF ( _flat, "#6B7280", IF ( _d > 0, "#2E7D5B", "#B4443A" ) ) )
+		displayFolder: 6. Change vs Jan-Mar
+		lineageTag: f32b7efe-7b16-5154-8089-9f0ed41b40fa
+
+	/// Bar color on the Executive scenario chart: B (larger effect) green, A grey.
+	measure 'Scenario Color' = IF ( LEFT ( SELECTEDVALUE ( ana_q9_scenarios[scenario] ), 1 ) = "B", "#2E7D5B", "#B8C0C8" )
+		displayFolder: 5. Analysis
+		lineageTag: 33c71d14-5892-5d2b-b51e-1405cf31ffb4
+
 	column _
 		dataType: int64
 		isHidden

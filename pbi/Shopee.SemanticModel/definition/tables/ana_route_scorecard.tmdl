@@ -179,6 +179,13 @@ table ana_route_scorecard
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Main carrier display' = SWITCH ( ana_route_scorecard[top_avoidable_carrier], "Carrier_A_SIM", "Carrier A", "Carrier_B_SIM", "Carrier B", "SPX_SIM", "SPX", ana_route_scorecard[top_avoidable_carrier] )
+		dataType: string
+		lineageTag: 5de9162b-b368-5cf9-b14d-32cd791f2b7c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition ana_route_scorecard = m
 		mode: import
 		source =

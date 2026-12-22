@@ -23,10 +23,10 @@
                       "Entity": "ana_campaign_month"
                     }
                   },
-                  "Property": "ordered_month"
+                  "Property": "Month"
                 }
               },
-              "queryRef": "ana_campaign_month.ordered_month",
+              "queryRef": "ana_campaign_month.Month",
               "nativeQueryRef": "Order month",
               "displayName": "Order month"
             }
@@ -81,7 +81,7 @@
                     "Entity": "ana_campaign_month"
                   }
                 },
-                "Property": "ordered_month"
+                "Property": "Month"
               }
             },
             "direction": "Ascending"

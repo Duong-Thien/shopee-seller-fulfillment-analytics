@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "p02_exec_card6",
   "position": {
-    "x": 804,
+    "x": 1080,
     "y": 88,
-    "z": 10000,
-    "height": 84,
-    "width": 140,
-    "tabOrder": 10000
+    "z": 15000,
+    "height": 60,
+    "width": 176,
+    "tabOrder": 15000
   },
   "visual": {
     "visualType": "card",
@@ -23,12 +23,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Net Captured Cash"
+                  "Property": "30-day Repeat Rate"
                 }
               },
-              "queryRef": "_Measures.Net Captured Cash",
-              "nativeQueryRef": "Net cash (VND)",
-              "displayName": "Net cash (VND)"
+              "queryRef": "_Measures.30-day Repeat Rate",
+              "nativeQueryRef": "30-day repeat",
+              "displayName": "30-day repeat"
             }
           ]
         }
@@ -60,13 +60,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI Semibold'"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "2L"
                 }
               }
             }

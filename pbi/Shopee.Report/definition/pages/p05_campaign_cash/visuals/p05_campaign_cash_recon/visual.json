@@ -248,7 +248,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Net captured cash 168.8bn = 176.0bn charged − 7.2bn refunded (million VND)'"
+                  "Value": "'Net captured cash 168.8bn = 176.0bn charged − 7.2bn refunded (bn VND)'"
                 }
               }
             },

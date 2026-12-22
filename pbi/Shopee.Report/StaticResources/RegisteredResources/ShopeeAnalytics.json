@@ -13,6 +13,12 @@
   "background": "#FFFFFF",
   "foreground": "#1F2933",
   "tableAccent": "#3B6E8F",
+  "good": "#2E7D5B",
+  "bad": "#B4443A",
+  "neutral": "#6B7280",
+  "maximum": "#B4443A",
+  "center": "#F3D9D6",
+  "minimum": "#FFFFFF",
   "textClasses": {
     "title": {
       "fontFace": "Segoe UI Semibold",
