@@ -4,13 +4,12 @@ Ký hiệu: ✅ đạt · 🟡 một phần · ⬜ chưa làm. Minh chứng là 
 
 ## Còn thiếu, xếp theo mức ảnh hưởng
 
-1. **Trang Action riêng trong dashboard** (12.1, 12.5): mỗi action có vấn đề, đối tượng, người phụ trách, baseline, cửa sổ đo, guardrail.
-2. **Bảng đối soát ≥ 5 KPI giữa DAX và SQL cùng filter** (13.8). Mới có test đối soát tổng ở dbt.
-3. **Slicer và kiểm tra 5 tình huống lọc** (5.5, 13.5). Report hiện không có slicer.
-4. **Phân tích Commercial**: category mix, chiết khấu giữa campaign, trợ giá ship, khách nhiều đơn, item total vs order total (9.1–9.5, 11.2).
-5. **Seller-month, trước/sau theo seller, tier và fulfillment model** (8.1, 8.4, 8.5).
-6. **Confounding theo category và seller cho rating** (10.6).
-7. **Sơ đồ model vẽ tay + mô tả đường lọc** (2.7), **đề cương 1 trang** (1.1–1.3), **mentor review đề cương** (1.6: chủ động gộp vào lần review v1).
+1. **Bảng đối soát ≥ 5 KPI giữa DAX và SQL cùng filter** (13.8). Mới có test đối soát tổng ở dbt.
+2. **Slicer và kiểm tra 5 tình huống lọc** (5.5, 13.5). Report hiện không có slicer.
+3. **Phân tích Commercial**: category mix, chiết khấu giữa campaign, trợ giá ship, khách nhiều đơn, item total vs order total (9.1–9.5, 11.2).
+4. **Seller-month, trước/sau theo seller, tier và fulfillment model** (8.1, 8.4, 8.5).
+5. **Confounding theo category và seller cho rating** (10.6).
+6. **Sơ đồ model vẽ tay + mô tả đường lọc** (2.7), **đề cương 1 trang** (1.1–1.3), **mentor review đề cương** (1.6: chủ động gộp vào lần review v1).
 
 ## Chi tiết
 
@@ -40,7 +39,7 @@ Ký hiệu: ✅ đạt · 🟡 một phần · ⬜ chưa làm. Minh chứng là 
 | 11.1 | Đối soát cash/refund | ✅ | Bảng đối soát, trang Campaign & cash |
 | 11.2 | Item total vs order total | 🟡 | `dbt/tests/recon_order_items_vs_raw.sql`; chưa có visual |
 | 11.3–11.6 | Phạm vi ảnh hưởng, cơ cấu tuyến, giới hạn, dữ liệu cần thêm | ✅ | Root-cause split, heatmap, Glossary Limitations |
-| 12.1, 12.5 | Trang Action, KPI theo dõi có baseline/cửa sổ/guardrail | 🟡 | Có trong slide 8; chưa có trang Action trong dashboard |
+| 12.1, 12.5 | Trang Action, KPI theo dõi có baseline/cửa sổ/guardrail | ✅ | Trang Action (5 action: người phụ trách, baseline, cửa sổ đo, guardrail) |
 | 12.2–12.4, 12.6 | Số liệu → vấn đề → action, ưu tiên theo tác động, bằng chứng vs giả thuyết | ✅ | Executive, slide 4–8 |
 | 13.1–13.4, 13.7 | Overview → detail, chart đúng mục đích, màu, đơn vị | ✅ | 6 trang, theme riêng, tiêu đề là kết luận |
 | 13.5–13.6 | Slicer, trường hợp không có data | 🟡 | Measure trả BLANK khi mẫu số 0; chưa có slicer |
