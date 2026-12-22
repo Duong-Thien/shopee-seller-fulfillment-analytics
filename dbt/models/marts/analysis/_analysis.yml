@@ -72,6 +72,16 @@ models:
         data_tests: [unique, not_null]
       - name: priority_rank
         description: "Null khi seller không đủ mẫu."
+  - name: ana_seller_month
+    description: "Câu 3: 1 dòng/seller × tháng đặt, kèm tier, fulfillment model, nhóm xử lý. Late rate = delivered trễ / delivered."
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [seller_id, ordered_month]}
+    columns:
+      - {name: seller_id, data_tests: [not_null]}
+      - {name: ordered_month, data_tests: [not_null]}
+      - {name: seller_tier, data_tests: [not_null]}
+      - {name: fulfillment_model, data_tests: [not_null]}
   - name: ana_route_scorecard
     description: "Câu 4, 5, 9: 1 dòng/tuyến, xếp hạng theo đơn trễ carrier-avoidable, chỉ chọn tuyến đủ mẫu."
     columns:

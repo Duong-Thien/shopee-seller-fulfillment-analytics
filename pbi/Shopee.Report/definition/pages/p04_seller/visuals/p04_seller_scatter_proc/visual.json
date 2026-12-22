@@ -115,7 +115,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Processing time splits sellers in two: ≤ 14.2h vs ≥ 19.5h, nobody in between'"
+                  "Value": "'Processing splits sellers in two: ≤ 14.2h vs ≥ 19.5h (18 sellers went from ~13h to ~58h median in April)'"
                 }
               }
             }

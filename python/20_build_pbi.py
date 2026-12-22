@@ -262,6 +262,8 @@ MEASURES = [
     ("Campaign Cancellation Rate",
      "DIVIDE ( SUM ( ana_campaign_month[n_cancelled] ), SUM ( ana_campaign_month[n_orders] ) )", "0.0%", F_ANA,
      "Cancelled / orders, campaign vs normal days."),
+    ("Seller Late Rate", "DIVIDE ( SUM ( ana_seller_month[n_late] ), SUM ( ana_seller_month[n_delivered] ) )",
+     "0.0%", F_ANA, "Late / delivered orders by seller tier, fulfillment model or month (ana_seller_month, order cohort)."),
     ("Campaign Late Rate",
      "DIVIDE ( SUM ( ana_campaign_late[n_late] ), SUM ( ana_campaign_late[n_delivered] ) )", "0.0%", F_ANA,
      "Late / delivered, campaign vs normal days, excl. Carrier_B to BD/CT from 01/04."),
@@ -402,6 +404,51 @@ def rename_column(table: str, old: str, new: str) -> None:
         f.write_text(s2, encoding="utf-8")
 
 
+# ---- bảng mới từ dbt (marts/analysis): khai báo cột ở đây, script tự viết TMDL + partition BigQuery
+TMDL_TYPES = {"str": "string", "int": "int64", "float": "double", "bool": "boolean", "date": "dateTime"}
+NEW_TABLES: dict[str, list[tuple[str, str]]] = {
+    "ana_seller_month": [
+        ("seller_id", "str"), ("ordered_month", "date"), ("seller_tier", "str"), ("fulfillment_model", "str"),
+        ("main_category", "str"), ("is_slow_processing", "bool"), ("n_orders", "int"), ("n_cancelled", "int"),
+        ("cancellation_rate", "float"), ("n_delivered", "int"), ("n_late", "int"), ("late_rate", "float"),
+        ("delivered_gmv_vnd", "int"), ("processing_p50_h", "float"), ("n_reviews", "int"), ("avg_rating", "float")],
+}
+# cột mới thêm vào bảng ana_* đã có (bảng, cột, kiểu)
+NEW_COLUMNS = [("ana_seller_scorecard", "late_rate_jan_mar", "float"),
+               ("ana_seller_scorecard", "late_rate_apr_jun", "float")]
+
+
+def add_bq_table(name: str, cols: list[tuple[str, str]]) -> None:
+    """Viết TMDL cho bảng Dan_Shopee_mart.<name> (Import). Bảng đã có thì giữ nguyên (Desktop có thể đã thêm annotation)."""
+    assert name.startswith("ana_")
+    f = TABLES / f"{name}.tmdl"
+    if not f.exists():
+        lines = [f"table {name}", f"\tlineageTag: {tag('table', name)}", ""]
+        for c, t in cols:
+            lines += [f"\tcolumn {c}", f"\t\tdataType: {TMDL_TYPES[t]}"]
+            if t == "date":
+                lines.append("\t\tformatString: Long Date")
+            lines += [f"\t\tlineageTag: {tag(name, c)}",
+                      f"\t\tsummarizeBy: {'sum' if t == 'int' else 'none'}", f"\t\tsourceColumn: {c}", "",
+                      "\t\tannotation SummarizationSetBy = Automatic", ""]
+            if t == "date":
+                lines += ["\t\tannotation UnderlyingDateTimeDataType = Date", ""]
+        lines += [f"\tpartition {name} = m", "\t\tmode: import", "\t\tsource =",
+                  "\t\t\t\tlet",
+                  '\t\t\t\t    Source = GoogleBigQuery.Database([BillingProject="jda-k1"]),',
+                  '\t\t\t\t    #"jda-k1" = Source{[Name="jda-k1"]}[Data],',
+                  '\t\t\t\t    Dan_Shopee_mart_Schema = #"jda-k1"{[Name="Dan_Shopee_mart",Kind="Schema"]}[Data],',
+                  f'\t\t\t\t    {name}_Table = Dan_Shopee_mart_Schema{{[Name="{name}",Kind="Table"]}}[Data]',
+                  "\t\t\t\tin", f"\t\t\t\t    {name}_Table", ""]
+        f.write_text("\n".join(lines), encoding="utf-8")
+        print(f"[model] new table {name}: {len(cols)} columns")
+    mf = DEF / "model.tmdl"
+    m = mf.read_text(encoding="utf-8")
+    if f"ref table {name}\n" not in m:
+        m = m.replace("ref table _Measures", f"ref table {name}\nref table _Measures", 1)
+        mf.write_text(m, encoding="utf-8")
+
+
 NO_SUM = re.compile(r"(rate|share|pct_|_ci_|_h$|^avg_|priority_rank|row_order|sort_order|orders_per_day|"
                     r"n_late_avoidable)")
 
@@ -417,6 +464,10 @@ def no_summarize_ana() -> None:
 
 def build_model() -> None:
     clean_auto_date()
+    for name, cols in NEW_TABLES.items():
+        add_bq_table(name, cols)
+    for table, col, t in NEW_COLUMNS:
+        ensure_column(table, col, TMDL_TYPES[t], "0.0%" if t == "float" else "0")
     write_relationships()
     mark_date_table()
     rename_column("ana_cash_reconciliation", "due_not_charged_vnd", "not_collected_vnd")
@@ -868,32 +919,46 @@ def page_seller() -> Page:
              "Series": [proj(C("ana_seller_scorecard", "Seller Group"), "Seller group")],
              "X": [proj(A("ana_seller_scorecard", "n_delivered"), "Delivered orders")],
              "Y": [proj(A("ana_seller_scorecard", "late_rate", 1), "Late rate")]},
-            "18 slow sellers run 24–30% late at the same volume as everyone else (8.7%)",
+            "18 slow sellers run 24–30% late at the same volume as everyone else (8.7%); all of it from April",
             objects={"dataPoint": color_by("ana_seller_scorecard", "Seller Group", SELLER_COLORS)})
     p.chart("scatter_proc", X2, TOP, COL_W, h1, "scatterChart",
             {"Category": [proj(C("ana_seller_scorecard", "seller_id"), "Seller")],
              "Series": [proj(C("ana_seller_scorecard", "Seller Group"), "Seller group")],
              "X": [proj(A("ana_seller_scorecard", "processing_p50_h", 1), "Processing P50 (h)")],
              "Y": [proj(A("ana_seller_scorecard", "late_rate", 1), "Late rate")]},
-            "Processing time splits sellers in two: ≤ 14.2h vs ≥ 19.5h, nobody in between",
+            "Processing splits sellers in two: ≤ 14.2h vs ≥ 19.5h (18 sellers went from ~13h to ~58h median in April)",
             objects={"dataPoint": color_by("ana_seller_scorecard", "Seller Group", SELLER_COLORS)})
     r2 = TOP + h1 + GAP
-    p.chart("top10", X1, r2, FULL_W, BOTTOM - r2, "tableEx",
-            {"Values": [proj(C("ana_seller_scorecard", "priority_rank"), "Rank"),
-                        proj(C("ana_seller_scorecard", "seller_id"), "Seller"),
-                        proj(A("ana_seller_scorecard", "n_delivered"), "Delivered"),
-                        proj(C("ana_seller_scorecard", "late_rate"), "Late rate"),
-                        proj(C("ana_seller_scorecard", "late_rate_ci_low"), "CI low (95%)"),
-                        proj(C("ana_seller_scorecard", "late_rate_ci_high"), "CI high (95%)"),
-                        proj(C("ana_seller_scorecard", "processing_p50_h"), "Processing P50 (h)"),
-                        proj(C("ana_seller_scorecard", "processing_p90_h"), "Processing P90 (h)"),
-                        proj(A("ana_seller_scorecard", "n_seller_avoidable"), "Seller-avoidable late"),
-                        proj(C("ana_seller_scorecard", "avg_rating"), "Avg rating")]},
-            "10 sellers to act on: 564 seller-avoidable late orders; every CI lower bound is above the 10.6% average",
+    wt = 820
+    top_cols = [("priority_rank", "Rank", 44, False), ("seller_id", "Seller", 92, False),
+                ("n_delivered", "Delivered", 70, True), ("late_rate", "Late rate", 64, False),
+                ("late_rate_ci_low", "CI low (95%)", 70, False), ("late_rate_jan_mar", "Late Jan–Mar", 74, False),
+                ("late_rate_apr_jun", "Late Apr–Jun", 74, False), ("processing_p50_h", "Processing P50 (h)", 84, False),
+                ("n_seller_avoidable", "Seller-avoidable late", 90, True), ("avg_rating", "Avg rating", 60, False)]
+    top_proj = [proj(A("ana_seller_scorecard", c) if agg else C("ana_seller_scorecard", c), lbl)
+                for c, lbl, _, agg in top_cols]
+    p.chart("top10", X1, r2, wt, BOTTOM - r2, "tableEx", {"Values": top_proj},
+            "10 sellers to act on: 3–9% late in Jan–Mar, 44–53% in Apr–Jun, when their processing jumped",
             sort=[(C("ana_seller_scorecard", "priority_rank"), "Ascending")],
             filters=in_filter("selected", "ana_seller_scorecard", "is_selected", ["true"]),
             objects={"values": [{"properties": {"fontSize": lit(9)}}],
-                     "columnHeaders": [{"properties": {"fontSize": lit(9)}}]})
+                     "columnHeaders": [{"properties": {"fontSize": lit(9), "wordWrap": lit(True)}}],
+                     "columnWidth": [{"properties": {"value": lit(w)}, "selector": {"metadata": pr["queryRef"]}}
+                                     for (_, _, w, _), pr in zip(top_cols, top_proj)]})
+    xm, wm = X1 + wt + GAP, FULL_W - wt - GAP
+    hm = 200
+    p.chart("tier", xm, r2, wm, hm, "pivotTable",
+            {"Rows": [proj(C("ana_seller_month", "seller_tier"), "Seller tier")],
+             "Columns": [proj(C("ana_seller_month", "fulfillment_model"), "Fulfillment")],
+             "Values": [proj(M("Seller Late Rate"), "Late rate")]},
+            "Tier and fulfillment model do not explain late delivery: 10.5–10.8% by tier, 10.6% in both models",
+            objects={"values": [{"properties": {"fontSize": lit(9)}}],
+                     "columnHeaders": [{"properties": {"fontSize": lit(9), "wordWrap": lit(True)}}],
+                     "rowHeaders": [{"properties": {"fontSize": lit(9)}}]})
+    p.text("tier_note", xm, r2 + hm + GAP, wm, BOTTOM - r2 - hm - GAP, [
+        [run("Why cells differ", 10, bold=True)],
+        [run("Cell gaps (8.9–12.4%) follow the share of the 18 slow sellers in each cell. Without them every cell is "
+             "8.3–9.6%. Late rate = late / delivered orders, by order month.", 9, MUTED)]], boxed=True)
     return p
 
 

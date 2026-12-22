@@ -6,7 +6,7 @@
     "y": 370,
     "z": 7000,
     "height": 310,
-    "width": 1232,
+    "width": 820,
     "tabOrder": 7000
   },
   "visual": {
@@ -103,12 +103,27 @@
                       "Entity": "ana_seller_scorecard"
                     }
                   },
-                  "Property": "late_rate_ci_high"
+                  "Property": "late_rate_jan_mar"
                 }
               },
-              "queryRef": "ana_seller_scorecard.late_rate_ci_high",
-              "nativeQueryRef": "CI high (95%)",
-              "displayName": "CI high (95%)"
+              "queryRef": "ana_seller_scorecard.late_rate_jan_mar",
+              "nativeQueryRef": "Late Jan–Mar",
+              "displayName": "Late Jan–Mar"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ana_seller_scorecard"
+                    }
+                  },
+                  "Property": "late_rate_apr_jun"
+                }
+              },
+              "queryRef": "ana_seller_scorecard.late_rate_apr_jun",
+              "nativeQueryRef": "Late Apr–Jun",
+              "displayName": "Late Apr–Jun"
             },
             {
               "field": {
@@ -124,21 +139,6 @@
               "queryRef": "ana_seller_scorecard.processing_p50_h",
               "nativeQueryRef": "Processing P50 (h)",
               "displayName": "Processing P50 (h)"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ana_seller_scorecard"
-                    }
-                  },
-                  "Property": "processing_p90_h"
-                }
-              },
-              "queryRef": "ana_seller_scorecard.processing_p90_h",
-              "nativeQueryRef": "Processing P90 (h)",
-              "displayName": "Processing P90 (h)"
             },
             {
               "field": {
@@ -211,7 +211,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'10 sellers to act on: 564 seller-avoidable late orders; every CI lower bound is above the 10.6% average'"
+                  "Value": "'10 sellers to act on: 3–9% late in Jan–Mar, 44–53% in Apr–Jun, when their processing jumped'"
                 }
               }
             }
@@ -243,7 +243,156 @@
                   "Value": "9D"
                 }
               }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "44D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ana_seller_scorecard.priority_rank"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "92D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ana_seller_scorecard.seller_id"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "70D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(ana_seller_scorecard.n_delivered)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "64D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ana_seller_scorecard.late_rate"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "70D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ana_seller_scorecard.late_rate_ci_low"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ana_seller_scorecard.late_rate_jan_mar"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "74D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ana_seller_scorecard.late_rate_apr_jun"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "84D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ana_seller_scorecard.processing_p50_h"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(ana_seller_scorecard.n_seller_avoidable)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "60D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ana_seller_scorecard.avg_rating"
           }
         }
       ]

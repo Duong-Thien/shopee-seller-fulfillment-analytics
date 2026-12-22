@@ -37,6 +37,9 @@ checks as (
   union all select 'late_root_cause.late', (select sum(n_late_orders) from {{ ref('ana_late_root_cause') }}), n_late_incl_backlog from f
   union all select 'late_root_cause_month.late', (select sum(n_late_orders) from {{ ref('ana_late_root_cause_month') }}), n_late_incl_backlog from f
   union all select 'q9.late_total', (select max(n_late_total) from {{ ref('ana_q9_scenarios') }}), n_late_incl_backlog from f
+  union all select 'seller_month.orders', (select sum(n_orders) from {{ ref('ana_seller_month') }}), n_orders from f
+  union all select 'seller_month.late', (select sum(n_late) from {{ ref('ana_seller_month') }}), n_late_delivered from f
+  union all select 'seller_month.delivered_gmv', (select sum(delivered_gmv_vnd) from {{ ref('ana_seller_month') }}), delivered_gmv from f
   -- cấu trúc kết quả
   union all select 'seller_scorecard.n_sellers', (select count(*) from {{ ref('ana_seller_scorecard') }}), (select count(*) from {{ ref('dim_seller') }}) from f
   union all select 'seller_scorecard.n_slow', (select countif(is_slow_processing) from {{ ref('ana_seller_scorecard') }}), 18 from f

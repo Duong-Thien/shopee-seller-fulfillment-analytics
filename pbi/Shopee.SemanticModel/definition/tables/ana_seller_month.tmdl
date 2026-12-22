@@ -1,0 +1,154 @@
+table ana_seller_month
+	lineageTag: 5e5c9f8b-032d-5573-8a42-ada95242a165
+
+	column seller_id
+		dataType: string
+		lineageTag: f6fdf558-cdf4-5495-9858-45df01c5c970
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ordered_month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: eca391c5-398c-55f5-bb74-3cf8d7b22910
+		summarizeBy: none
+		sourceColumn: ordered_month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column seller_tier
+		dataType: string
+		lineageTag: 1bd8342d-d95f-5bd2-8ecb-aae9a6e6495f
+		summarizeBy: none
+		sourceColumn: seller_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column fulfillment_model
+		dataType: string
+		lineageTag: 5d260f28-03fe-5414-a916-2db845baa10c
+		summarizeBy: none
+		sourceColumn: fulfillment_model
+
+		annotation SummarizationSetBy = Automatic
+
+	column main_category
+		dataType: string
+		lineageTag: 5695665a-debc-53b6-96c5-dafd9bd5b566
+		summarizeBy: none
+		sourceColumn: main_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_slow_processing
+		dataType: boolean
+		lineageTag: d8995e50-6ddb-5533-9e9e-a00199968fde
+		summarizeBy: none
+		sourceColumn: is_slow_processing
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8b5eacbb-3376-55f1-945c-bc3391d338a8
+		summarizeBy: sum
+		sourceColumn: n_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_cancelled
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6ce41692-15df-5d65-897b-c24242ff1057
+		summarizeBy: sum
+		sourceColumn: n_cancelled
+
+		annotation SummarizationSetBy = Automatic
+
+	column cancellation_rate
+		dataType: double
+		summarizeBy: none
+		formatString: 0.0%
+		lineageTag: 8d47c26f-ae6c-5750-88d1-81242c1d4fc7
+		sourceColumn: cancellation_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_delivered
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0f1ca827-8a38-59e7-82cb-9dceb5f16885
+		summarizeBy: sum
+		sourceColumn: n_delivered
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_late
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8ffff811-69e4-5a6d-9daa-d00bd84a395b
+		summarizeBy: sum
+		sourceColumn: n_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column late_rate
+		dataType: double
+		summarizeBy: none
+		formatString: 0.0%
+		lineageTag: 2fcea271-1a21-5137-a547-7bccdd9dc353
+		sourceColumn: late_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivered_gmv_vnd
+		dataType: int64
+		formatString: #,0
+		lineageTag: 333f0596-76a7-57c6-9c3d-df9957ce1fbc
+		summarizeBy: sum
+		sourceColumn: delivered_gmv_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column processing_p50_h
+		dataType: double
+		summarizeBy: none
+		formatString: 0.0
+		lineageTag: 62e3eaa0-8d6c-5d29-96a4-7a63ce8a71ce
+		sourceColumn: processing_p50_h
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_reviews
+		dataType: int64
+		formatString: #,0
+		lineageTag: b34cf0d6-0e45-5ce8-989c-761eb785d62d
+		summarizeBy: sum
+		sourceColumn: n_reviews
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_rating
+		dataType: double
+		summarizeBy: none
+		formatString: 0.0
+		lineageTag: cc6e8452-9a32-59ec-936c-ac0710f89cbd
+		sourceColumn: avg_rating
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ana_seller_month = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([BillingProject="jda-k1"]),
+				    #"jda-k1" = Source{[Name="jda-k1"]}[Data],
+				    Dan_Shopee_mart_Schema = #"jda-k1"{[Name="Dan_Shopee_mart",Kind="Schema"]}[Data],
+				    ana_seller_month_Table = Dan_Shopee_mart_Schema{[Name="ana_seller_month",Kind="Table"]}[Data]
+				in
+				    ana_seller_month_Table

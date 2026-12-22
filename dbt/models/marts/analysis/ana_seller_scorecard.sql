@@ -16,7 +16,10 @@ d as (
     countif(seller_avoidable)                                as n_seller_avoidable,
     countif(carrier_avoidable)                               as n_carrier_avoidable,
     avg(rating)                                              as avg_rating,
-    countif(has_review)                                      as n_reviews
+    countif(has_review)                                      as n_reviews,
+    -- trước / sau: late rate đơn delivered theo tháng đặt Jan–Mar vs Apr–Jun
+    safe_divide(countif(is_late and ordered_month < '2026-04-01'), countif(ordered_month < '2026-04-01'))   as late_rate_jan_mar,
+    safe_divide(countif(is_late and ordered_month >= '2026-04-01'), countif(ordered_month >= '2026-04-01')) as late_rate_apr_jun
   from late
   group by 1
 ),
@@ -36,7 +39,7 @@ s as (
     o.seller_id, o.n_orders, o.n_cancelled,
     d.n_delivered, d.n_late, d.n_seller_avoidable, d.n_carrier_avoidable,
     q.processing_p50_h, q.processing_p90_h, q.transit_p50_h,
-    d.avg_rating, d.n_reviews,
+    d.avg_rating, d.n_reviews, d.late_rate_jan_mar, d.late_rate_apr_jun,
     safe_divide(o.n_cancelled, o.n_orders)                   as cancellation_rate,
     safe_divide(d.n_late, d.n_delivered)                     as late_rate,
     {{ wilson('d.n_late', 'd.n_delivered', 'low') }}         as late_rate_ci_low,
@@ -62,7 +65,9 @@ ranked as (
   from flags
 )
 select
-  * except (rn),
+  * except (rn, late_rate_jan_mar, late_rate_apr_jun),
   cast(if(is_eligible, rn, null) as float64)                 as priority_rank,
-  is_eligible and rn <= {{ var('top_sellers') }}             as is_selected
+  is_eligible and rn <= {{ var('top_sellers') }}             as is_selected,
+  late_rate_jan_mar,
+  late_rate_apr_jun
 from ranked

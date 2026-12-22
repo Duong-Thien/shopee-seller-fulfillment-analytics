@@ -225,6 +225,24 @@ table ana_seller_scorecard
 
 		annotation SummarizationSetBy = Automatic
 
+	column late_rate_jan_mar
+		dataType: double
+		summarizeBy: none
+		formatString: 0.0%
+		lineageTag: 935d8579-1c87-523f-888e-e513ee5fe0dd
+		sourceColumn: late_rate_jan_mar
+
+		annotation SummarizationSetBy = Automatic
+
+	column late_rate_apr_jun
+		dataType: double
+		summarizeBy: none
+		formatString: 0.0%
+		lineageTag: 6a8d56b5-cf11-53ad-a12e-0bbb152c2d0a
+		sourceColumn: late_rate_apr_jun
+
+		annotation SummarizationSetBy = Automatic
+
 	partition ana_seller_scorecard = m
 		mode: import
 		source =
