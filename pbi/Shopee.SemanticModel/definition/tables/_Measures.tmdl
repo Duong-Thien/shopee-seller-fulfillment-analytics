@@ -227,4 +227,3 @@ table _Measures
 		source = ROW ( "_", 0 )
 
 	annotation PBI_Id = 0
-

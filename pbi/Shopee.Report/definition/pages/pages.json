@@ -6,7 +6,8 @@
     "p03_fulfillment",
     "p04_seller",
     "p05_campaign_cash",
+    "p07_action",
     "p06_glossary"
   ],
-  "activePageName": "p05_campaign_cash"
+  "activePageName": "p01_contents"
 }

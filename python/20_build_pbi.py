@@ -336,6 +336,53 @@ def write_glossary_table() -> None:
     print(f"[model] Glossary: {len(GLOSSARY)} rows")
 
 
+# ---- trang Action: mỗi hành động có vấn đề, đối tượng, người phụ trách, baseline, cửa sổ đo, guardrail
+ACTIONS = [
+    ("1", "Carrier_B to Binh Duong / Can Tho: 93% late since 01/04 (6–7% before), 1,530 late orders",
+     "Route BD/CT deliveries to Carrier_A / SPX; escalate with Carrier_B on what changed on 01/04",
+     "Head of Operations", "93% late; median transit 145h", "Weekly late rate, carrier × province, 4 weeks",
+     "Other carriers stay ≤ 10% late; shipping cost per order"),
+    ("2", "Intra-city promise of 3 days: 37.5% late vs same ~50h transit as inter-city, 2,128 late orders",
+     "A/B test a 4-day intra-city promise in 1–2 cities",
+     "Commercial + Operations", "37.5% intra-city late; 10.6% overall", "Intra-city late rate, 4–6 weeks",
+     "Conversion and orders per day in test cities"),
+    ("3", "10 slow sellers: 564 seller-avoidable late orders, processing P50 21–40h",
+     "Hand-over target ≤ 24h; coach, then apply seller penalty policy",
+     "Seller Management", "Processing P90 ~70h", "Processing P90 < 21h, 6 weeks",
+     "Cancellation rate of the same sellers"),
+    ("4", "Campaign days: 2.9× orders/day, late 2.3–2.8× within each carrier (transit +24h)",
+     "Pre-book carrier capacity for the next event, or extend the promise on event days",
+     "Operations + Commercial", "13–15% late on event days vs 5–6%", "Event-day late rate at the next event",
+     "Orders per day on the event"),
+    ("5", "Cancellations 6.3% on campaign days vs 4.3%; data has no cancel reason or actor",
+     "Start logging cancel reason and who cancels; review after one event",
+     "Commercial + Data", "6.3% campaign cancellation", "Cancellation by reason, next event",
+     "No added checkout steps"),
+]
+
+
+def write_actions_table() -> None:
+    def q(x: str) -> str:
+        return '"' + x.replace('"', '""') + '"'
+    cols = ["Priority", "Issue (evidence)", "Action", "Owner", "Baseline", "Measure and window", "Guardrail"]
+    rows = ",\n".join("\t\t\t\t\t{" + ", ".join(q(x) for x in r) + "}" for r in ACTIONS)
+    lines = ["table Actions", f"\tlineageTag: {tag('table', 'Actions')}", ""]
+    for c in cols:
+        lines += [f"\tcolumn '{c}'", "\t\tdataType: string", f"\t\tlineageTag: {tag('Actions', c)}",
+                  "\t\tsummarizeBy: none", f"\t\tsourceColumn: [{c}]", "",
+                  "\t\tannotation SummarizationSetBy = Automatic", ""]
+    lines += ["\tpartition Actions = calculated", "\t\tmode: import", "\t\tsource =", "\t\t\t\tDATATABLE (",
+              "\t\t\t\t\t" + ", ".join(f'"{c}", STRING' for c in cols) + ",",
+              "\t\t\t\t\t{", rows, "\t\t\t\t\t}", "\t\t\t\t)", ""]
+    (TABLES / "Actions.tmdl").write_text("\n".join(lines), encoding="utf-8")
+    mf = DEF / "model.tmdl"
+    m = mf.read_text(encoding="utf-8")
+    if "ref table Actions" not in m:
+        m = m.replace("ref table Glossary", "ref table Glossary\nref table Actions", 1)
+        mf.write_text(m, encoding="utf-8")
+    print(f"[model] Actions: {len(ACTIONS)} rows")
+
+
 def ensure_column(table: str, col: str, dtype: str, fmt: str) -> None:
     """Thêm vào TMDL cột mới mà 10_analysis.py đã thêm vào bảng BQ."""
     f = TABLES / f"{table}.tmdl"
@@ -398,6 +445,7 @@ def build_model() -> None:
         set_column_prop("ana_cash_reconciliation", c, 'formatString: #,0,,', "formatString")
     write_measures_table()
     write_glossary_table()
+    write_actions_table()
     leftover = [f.name for f in DEF.rglob("*.tmdl")
                 if re.search("LocalDateTable|DateTableTemplate", f.read_text(encoding="utf-8"))]
     assert not leftover, f"Còn tham chiếu auto date table: {leftover}"
@@ -675,6 +723,7 @@ def page_contents() -> Page:
            ("p03_fulfillment", "Fulfillment", "Late rate by week and carrier, origin × destination heatmap, SLA scenarios."),
            ("p04_seller", "Seller", "Volume vs late rate for every seller, and the 10 sellers to act on."),
            ("p05_campaign_cash", "Campaign & cash", "Campaign vs normal days within the same month; GMV to cash reconciliation."),
+           ("p07_action", "Action", "Five actions with owner, baseline, measurement window and guardrail."),
            ("p06_glossary", "Glossary", "Definition and scope of every metric; limitations.")]
     for i, (target, label, desc) in enumerate(nav):
         y = 350 + i * 52
@@ -906,6 +955,30 @@ def page_campaign_cash() -> Page:
     return p
 
 
+def page_action() -> Page:
+    p = Page("p07_action", "Action")
+    p.chrome("Action", "Five actions ranked by late orders avoided. Each has an owner, a baseline, a measurement window and a guardrail.")
+    widths = {"Priority": 60, "Issue (evidence)": 270, "Action": 240, "Owner": 130, "Baseline": 150,
+              "Measure and window": 170, "Guardrail": 170}
+    ha = 360
+    p.chart("actions", X1, TOP, FULL_W, ha, "tableEx",
+            {"Values": [proj(C("Actions", c), c) for c in widths]},
+            "Act on Carrier_B and the intra-city promise first: together they avoid 73% of late orders",
+            sort=[(C("Actions", "Priority"), "Ascending")],
+            objects={"values": [{"properties": {"wordWrap": lit(True), "fontSize": lit(10)}}],
+                     "columnHeaders": [{"properties": {"fontSize": lit(10), "wordWrap": lit(True)}}],
+                     "columnWidth": [{"properties": {"value": lit(w)}, "selector": {"metadata": f"Actions.{c}"}}
+                                     for c, w in widths.items()],
+                     **NO_TOTALS})
+    p.text("evidence", X1, TOP + ha + GAP, FULL_W, BOTTOM - TOP - ha - GAP, [
+        [run("Evidence vs hypothesis", 11, bold=True)],
+        [run("Evidence: the late-rate jumps, transit times and processing gaps above are measured in the data. "
+             "Hypotheses to test: why Carrier_B broke on 01/04, and whether a longer promise costs conversion "
+             "(no funnel data). Data to add: cancel reason and actor, carrier incident log, checkout funnel.", 10)],
+    ], boxed=True)
+    return p
+
+
 def page_glossary() -> Page:
     p = Page("p06_glossary", "Glossary")
     p.chrome("Glossary", "Definition, numerator / denominator and scope of every metric in this report.")
@@ -960,7 +1033,8 @@ def build_report() -> None:
     if pages_dir.exists():
         shutil.rmtree(pages_dir)
     pages_dir.mkdir(parents=True)
-    pages = [page_contents(), page_exec(), page_fulfillment(), page_seller(), page_campaign_cash(), page_glossary()]
+    pages = [page_contents(), page_exec(), page_fulfillment(), page_seller(), page_campaign_cash(), page_action(),
+             page_glossary()]
     for p in pages:
         p.write(pages_dir)
     (pages_dir / "pages.json").write_text(json.dumps({

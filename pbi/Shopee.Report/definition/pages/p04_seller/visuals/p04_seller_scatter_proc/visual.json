@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "p04_seller_scatter_proc",
   "position": {
     "x": 648,
@@ -28,7 +28,6 @@
               },
               "queryRef": "ana_seller_scorecard.seller_id",
               "nativeQueryRef": "Seller",
-              "active": true,
               "displayName": "Seller"
             }
           ]
@@ -72,7 +71,6 @@
               },
               "queryRef": "Avg(ana_seller_scorecard.processing_p50_h)",
               "nativeQueryRef": "Processing P50 (h)",
-              "active": true,
               "displayName": "Processing P50 (h)"
             }
           ]
@@ -103,6 +101,29 @@
         }
       }
     },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Processing time splits sellers in two: ≤ 14.2h vs ≥ 19.5h, nobody in between'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
     "objects": {
       "dataPoint": [
         {
@@ -188,29 +209,6 @@
           }
         }
       ]
-    },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Processing time splits sellers in two: ≤ 14.2h vs ≥ 19.5h, nobody in between'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

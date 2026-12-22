@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "p03_fulfillment_sla",
   "position": {
     "x": 24,
@@ -28,7 +28,6 @@
               },
               "queryRef": "ana_sla_simulation.route_type",
               "nativeQueryRef": "Route type",
-              "active": true,
               "displayName": "Route type"
             }
           ]
@@ -79,6 +78,29 @@
         }
       }
     },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Same transit, different promise: intra-city late rate drops from 37.5% to 9.6% at a 4-day promise (excl. Carrier_B → BD/CT)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
     "objects": {
       "valueAxis": [
         {
@@ -164,29 +186,6 @@
           }
         }
       ]
-    },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Same transit, different promise: intra-city late rate drops from 37.5% to 9.6% at a 4-day promise (excl. Carrier_B → BD/CT)'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

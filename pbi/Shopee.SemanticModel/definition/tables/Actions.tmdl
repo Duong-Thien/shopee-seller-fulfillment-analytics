@@ -1,0 +1,72 @@
+table Actions
+	lineageTag: 7bbebd04-f7de-5933-ab88-41a3a19fee94
+
+	column 'Priority'
+		dataType: string
+		lineageTag: 5641664a-779f-587d-bc83-1515d28eb136
+		summarizeBy: none
+		sourceColumn: [Priority]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Issue (evidence)'
+		dataType: string
+		lineageTag: 849988fc-c7fa-5ddd-adb8-88b0afd7debc
+		summarizeBy: none
+		sourceColumn: [Issue (evidence)]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Action'
+		dataType: string
+		lineageTag: 64d90c72-1912-5716-81bd-cf1428994a07
+		summarizeBy: none
+		sourceColumn: [Action]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Owner'
+		dataType: string
+		lineageTag: 4bacdcd8-5c80-51b7-98f7-7b9abf012bf9
+		summarizeBy: none
+		sourceColumn: [Owner]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Baseline'
+		dataType: string
+		lineageTag: c356b319-f5b1-5b1a-925b-5145ebf5ae67
+		summarizeBy: none
+		sourceColumn: [Baseline]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Measure and window'
+		dataType: string
+		lineageTag: d57aad84-971c-55bf-9fda-8395e2a90ee4
+		summarizeBy: none
+		sourceColumn: [Measure and window]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Guardrail'
+		dataType: string
+		lineageTag: 5e11ef6c-0fab-5a4b-9038-618dd90f9982
+		summarizeBy: none
+		sourceColumn: [Guardrail]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Actions = calculated
+		mode: import
+		source =
+				DATATABLE (
+					"Priority", STRING, "Issue (evidence)", STRING, "Action", STRING, "Owner", STRING, "Baseline", STRING, "Measure and window", STRING, "Guardrail", STRING,
+					{
+					{"1", "Carrier_B to Binh Duong / Can Tho: 93% late since 01/04 (6–7% before), 1,530 late orders", "Route BD/CT deliveries to Carrier_A / SPX; escalate with Carrier_B on what changed on 01/04", "Head of Operations", "93% late; median transit 145h", "Weekly late rate, carrier × province, 4 weeks", "Other carriers stay ≤ 10% late; shipping cost per order"},
+					{"2", "Intra-city promise of 3 days: 37.5% late vs same ~50h transit as inter-city, 2,128 late orders", "A/B test a 4-day intra-city promise in 1–2 cities", "Commercial + Operations", "37.5% intra-city late; 10.6% overall", "Intra-city late rate, 4–6 weeks", "Conversion and orders per day in test cities"},
+					{"3", "10 slow sellers: 564 seller-avoidable late orders, processing P50 21–40h", "Hand-over target ≤ 24h; coach, then apply seller penalty policy", "Seller Management", "Processing P90 ~70h", "Processing P90 < 21h, 6 weeks", "Cancellation rate of the same sellers"},
+					{"4", "Campaign days: 2.9× orders/day, late 2.3–2.8× within each carrier (transit +24h)", "Pre-book carrier capacity for the next event, or extend the promise on event days", "Operations + Commercial", "13–15% late on event days vs 5–6%", "Event-day late rate at the next event", "Orders per day on the event"},
+					{"5", "Cancellations 6.3% on campaign days vs 4.3%; data has no cancel reason or actor", "Start logging cancel reason and who cancels; review after one event", "Commercial + Data", "6.3% campaign cancellation", "Cancellation by reason, next event", "No added checkout steps"}
+					}
+				)

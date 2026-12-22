@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Definition and scope of every metric; limitations.",
+                    "value": "Five actions with owner, baseline, measurement window and guardrail.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",

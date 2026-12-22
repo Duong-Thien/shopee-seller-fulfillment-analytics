@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "p04_seller_scatter_vol",
   "position": {
     "x": 24,
@@ -28,7 +28,6 @@
               },
               "queryRef": "ana_seller_scorecard.seller_id",
               "nativeQueryRef": "Seller",
-              "active": true,
               "displayName": "Seller"
             }
           ]
@@ -72,7 +71,6 @@
               },
               "queryRef": "Sum(ana_seller_scorecard.n_delivered)",
               "nativeQueryRef": "Delivered orders",
-              "active": true,
               "displayName": "Delivered orders"
             }
           ]
@@ -103,6 +101,29 @@
         }
       }
     },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'18 slow sellers run 24–30% late at the same volume as everyone else (8.7%)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
     "objects": {
       "dataPoint": [
         {
@@ -188,29 +209,6 @@
           }
         }
       ]
-    },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'18 slow sellers run 24–30% late at the same volume as everyone else (8.7%)'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

@@ -38,6 +38,7 @@ ref table ana_sla_simulation
 ref table ana_seller_scorecard
 ref table _Measures
 ref table Glossary
+ref table Actions
 
 ref cultureInfo en-US
 

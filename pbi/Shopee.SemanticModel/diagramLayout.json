@@ -345,6 +345,19 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4320.3936116860259,
+            "y": 885.75984748315977
+          },
+          "nodeIndex": "Actions",
+          "nodeLineageTag": "7bbebd04-f7de-5933-ab88-41a3a19fee94",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

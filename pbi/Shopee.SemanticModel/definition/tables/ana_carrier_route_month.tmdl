@@ -72,9 +72,9 @@ table ana_carrier_route_month
 
 	column late_rate
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: c197ff69-77fe-4951-86a5-c84059d4e67b
-		summarizeBy: none
 		sourceColumn: late_rate
 
 		annotation SummarizationSetBy = Automatic
@@ -83,9 +83,9 @@ table ana_carrier_route_month
 
 	column transit_p50_h
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0
 		lineageTag: 35983600-780a-4e0d-8f06-f9eebc08f4c6
-		summarizeBy: none
 		sourceColumn: transit_p50_h
 
 		annotation SummarizationSetBy = Automatic
