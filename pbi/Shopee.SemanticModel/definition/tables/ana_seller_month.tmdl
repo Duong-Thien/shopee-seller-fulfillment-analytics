@@ -72,9 +72,9 @@ table ana_seller_month
 
 	column cancellation_rate
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: 8d47c26f-ae6c-5750-88d1-81242c1d4fc7
+		summarizeBy: none
 		sourceColumn: cancellation_rate
 
 		annotation SummarizationSetBy = Automatic
@@ -99,9 +99,9 @@ table ana_seller_month
 
 	column late_rate
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: 2fcea271-1a21-5137-a547-7bccdd9dc353
+		summarizeBy: none
 		sourceColumn: late_rate
 
 		annotation SummarizationSetBy = Automatic
@@ -117,9 +117,9 @@ table ana_seller_month
 
 	column processing_p50_h
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0
 		lineageTag: 62e3eaa0-8d6c-5d29-96a4-7a63ce8a71ce
+		summarizeBy: none
 		sourceColumn: processing_p50_h
 
 		annotation SummarizationSetBy = Automatic
@@ -135,9 +135,9 @@ table ana_seller_month
 
 	column avg_rating
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0
 		lineageTag: cc6e8452-9a32-59ec-936c-ac0710f89cbd
+		summarizeBy: none
 		sourceColumn: avg_rating
 
 		annotation SummarizationSetBy = Automatic
@@ -152,3 +152,4 @@ table ana_seller_month
 				    ana_seller_month_Table = Dan_Shopee_mart_Schema{[Name="ana_seller_month",Kind="Table"]}[Data]
 				in
 				    ana_seller_month_Table
+

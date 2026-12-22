@@ -1,7 +1,7 @@
 table Actions
 	lineageTag: 7bbebd04-f7de-5933-ab88-41a3a19fee94
 
-	column 'Priority'
+	column Priority
 		dataType: string
 		lineageTag: 5641664a-779f-587d-bc83-1515d28eb136
 		summarizeBy: none
@@ -17,7 +17,7 @@ table Actions
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Action'
+	column Action
 		dataType: string
 		lineageTag: 64d90c72-1912-5716-81bd-cf1428994a07
 		summarizeBy: none
@@ -25,7 +25,7 @@ table Actions
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Owner'
+	column Owner
 		dataType: string
 		lineageTag: 4bacdcd8-5c80-51b7-98f7-7b9abf012bf9
 		summarizeBy: none
@@ -33,7 +33,7 @@ table Actions
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Baseline'
+	column Baseline
 		dataType: string
 		lineageTag: c356b319-f5b1-5b1a-925b-5145ebf5ae67
 		summarizeBy: none
@@ -49,7 +49,7 @@ table Actions
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Guardrail'
+	column Guardrail
 		dataType: string
 		lineageTag: 5e11ef6c-0fab-5a4b-9038-618dd90f9982
 		summarizeBy: none
@@ -70,3 +70,4 @@ table Actions
 					{"5", "Cancellations 6.3% on campaign days vs 4.3%; data has no cancel reason or actor", "Start logging cancel reason and who cancels; review after one event", "Commercial + Data", "6.3% campaign cancellation", "Cancellation by reason, next event", "No added checkout steps"}
 					}
 				)
+

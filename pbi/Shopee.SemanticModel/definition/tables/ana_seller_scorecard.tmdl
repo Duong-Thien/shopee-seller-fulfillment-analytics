@@ -65,9 +65,9 @@ table ana_seller_scorecard
 
 	column processing_p50_h
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0
 		lineageTag: d499b2f4-9e1c-4d77-bd6f-165e82d5974e
+		summarizeBy: none
 		sourceColumn: processing_p50_h
 
 		annotation SummarizationSetBy = Automatic
@@ -76,9 +76,9 @@ table ana_seller_scorecard
 
 	column processing_p90_h
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0
 		lineageTag: e1ec90c8-7721-4373-b3e0-9e1e0d4ddf58
+		summarizeBy: none
 		sourceColumn: processing_p90_h
 
 		annotation SummarizationSetBy = Automatic
@@ -87,9 +87,9 @@ table ana_seller_scorecard
 
 	column transit_p50_h
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0
 		lineageTag: 44b94bdf-4922-47b4-b00e-b4147c06472d
+		summarizeBy: none
 		sourceColumn: transit_p50_h
 
 		annotation SummarizationSetBy = Automatic
@@ -98,9 +98,9 @@ table ana_seller_scorecard
 
 	column avg_rating
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0
 		lineageTag: ac36704a-b7ab-46cf-88eb-1101937fcfdb
+		summarizeBy: none
 		sourceColumn: avg_rating
 
 		annotation SummarizationSetBy = Automatic
@@ -118,9 +118,9 @@ table ana_seller_scorecard
 
 	column cancellation_rate
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: ef5facde-578e-4573-a79b-5affaf00a9f3
+		summarizeBy: none
 		sourceColumn: cancellation_rate
 
 		annotation SummarizationSetBy = Automatic
@@ -129,9 +129,9 @@ table ana_seller_scorecard
 
 	column late_rate
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: df88ab95-2fb3-4936-be46-ef875010e030
+		summarizeBy: none
 		sourceColumn: late_rate
 
 		annotation SummarizationSetBy = Automatic
@@ -140,9 +140,9 @@ table ana_seller_scorecard
 
 	column late_rate_ci_low
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: 17a890a0-4fc2-40e0-b7cf-d08557b6a0cb
+		summarizeBy: none
 		sourceColumn: late_rate_ci_low
 
 		annotation SummarizationSetBy = Automatic
@@ -151,9 +151,9 @@ table ana_seller_scorecard
 
 	column late_rate_ci_high
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: 7c5c6998-9f21-4294-8c3e-306a556d30f8
+		summarizeBy: none
 		sourceColumn: late_rate_ci_high
 
 		annotation SummarizationSetBy = Automatic
@@ -162,9 +162,9 @@ table ana_seller_scorecard
 
 	column late_rate_overall
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: bf5704c8-1bbd-4f58-a701-358e2a53f8c1
+		summarizeBy: none
 		sourceColumn: late_rate_overall
 
 		annotation SummarizationSetBy = Automatic
@@ -200,9 +200,9 @@ table ana_seller_scorecard
 
 	column priority_rank
 		dataType: double
-		summarizeBy: none
 		formatString: 0
 		lineageTag: d6f34fbc-b970-4f45-bab9-37f572ee7ee1
+		summarizeBy: none
 		sourceColumn: priority_rank
 
 		annotation SummarizationSetBy = Automatic
@@ -227,18 +227,18 @@ table ana_seller_scorecard
 
 	column late_rate_jan_mar
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: 935d8579-1c87-523f-888e-e513ee5fe0dd
+		summarizeBy: none
 		sourceColumn: late_rate_jan_mar
 
 		annotation SummarizationSetBy = Automatic
 
 	column late_rate_apr_jun
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: 6a8d56b5-cf11-53ad-a12e-0bbb152c2d0a
+		summarizeBy: none
 		sourceColumn: late_rate_apr_jun
 
 		annotation SummarizationSetBy = Automatic

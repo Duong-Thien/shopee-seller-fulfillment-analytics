@@ -20,9 +20,9 @@ table ana_category_mix
 
 	column share_orders
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: 0b2dc849-3138-5458-b2f0-ca73eb2b95a0
+		summarizeBy: none
 		sourceColumn: share_orders
 
 		annotation SummarizationSetBy = Automatic
@@ -38,9 +38,9 @@ table ana_category_mix
 
 	column share_item_gmv
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: f61f639b-527a-5eb1-8c0f-e5b424a1ff67
+		summarizeBy: none
 		sourceColumn: share_item_gmv
 
 		annotation SummarizationSetBy = Automatic
@@ -55,9 +55,9 @@ table ana_category_mix
 
 	column discount_rate
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: 9a37c48c-ce39-5355-ab54-5c5b306f798e
+		summarizeBy: none
 		sourceColumn: discount_rate
 
 		annotation SummarizationSetBy = Automatic
@@ -73,9 +73,9 @@ table ana_category_mix
 
 	column cancellation_rate
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: 4e92dbdb-4dca-5d2e-baaa-c303b676bb64
+		summarizeBy: none
 		sourceColumn: cancellation_rate
 
 		annotation SummarizationSetBy = Automatic
@@ -100,9 +100,9 @@ table ana_category_mix
 
 	column late_rate
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: 237d82ca-3a4f-5b03-bca5-04db442b01da
+		summarizeBy: none
 		sourceColumn: late_rate
 
 		annotation SummarizationSetBy = Automatic
@@ -118,9 +118,9 @@ table ana_category_mix
 
 	column avg_rating
 		dataType: double
-		summarizeBy: none
 		formatString: 0.00
 		lineageTag: fe47f984-e170-5ae6-be80-7fee02e7ab62
+		summarizeBy: none
 		sourceColumn: avg_rating
 
 		annotation SummarizationSetBy = Automatic
@@ -135,3 +135,4 @@ table ana_category_mix
 				    ana_category_mix_Table = Dan_Shopee_mart_Schema{[Name="ana_category_mix",Kind="Table"]}[Data]
 				in
 				    ana_category_mix_Table
+

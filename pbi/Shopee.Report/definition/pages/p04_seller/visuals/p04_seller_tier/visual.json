@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "p04_seller_tier",
   "position": {
     "x": 860,
@@ -13,25 +13,6 @@
     "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Rows": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ana_seller_month"
-                    }
-                  },
-                  "Property": "seller_tier"
-                }
-              },
-              "queryRef": "ana_seller_month.seller_tier",
-              "nativeQueryRef": "Seller tier",
-              "displayName": "Seller tier"
-            }
-          ]
-        },
         "Columns": {
           "projections": [
             {
@@ -47,7 +28,28 @@
               },
               "queryRef": "ana_seller_month.fulfillment_model",
               "nativeQueryRef": "Fulfillment",
+              "active": true,
               "displayName": "Fulfillment"
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ana_seller_month"
+                    }
+                  },
+                  "Property": "seller_tier"
+                }
+              },
+              "queryRef": "ana_seller_month.seller_tier",
+              "nativeQueryRef": "Seller tier",
+              "active": true,
+              "displayName": "Seller tier"
             }
           ]
         },
@@ -72,29 +74,6 @@
         }
       }
     },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Tier and fulfillment model do not explain late delivery: 10.5–10.8% by tier, 10.6% in both models'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "values": [
         {
@@ -142,6 +121,29 @@
           }
         }
       ]
-    }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tier and fulfillment model do not explain late delivery: 10.5–10.8% by tier, 10.6% in both models'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
   }
 }

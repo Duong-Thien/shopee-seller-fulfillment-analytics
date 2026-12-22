@@ -8,7 +8,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["ana_campaign_late","ana_campaign_month","ana_carrier_route_month","ana_cash_reconciliation","ana_carrier_weekly","ana_late_root_cause","ana_late_root_cause_month","ana_monthly_trend","ana_q9_scenarios","ana_repeat_cohort","ana_rating_by_late","ana_repeat_contribution","ana_route_scorecard","fct_orders","fct_payments","fct_order_items","dim_seller","dim_product","dim_date","dim_customer","dim_carrier","dim_campaign","ana_sla_simulation","ana_seller_scorecard"]
+annotation PBI_QueryOrder = ["ana_campaign_late","ana_campaign_month","ana_carrier_route_month","ana_cash_reconciliation","ana_carrier_weekly","ana_late_root_cause","ana_late_root_cause_month","ana_monthly_trend","ana_q9_scenarios","ana_repeat_cohort","ana_rating_by_late","ana_repeat_contribution","ana_route_scorecard","fct_orders","fct_payments","fct_order_items","dim_seller","dim_product","dim_date","dim_customer","dim_carrier","dim_campaign","ana_sla_simulation","ana_seller_scorecard","ana_seller_month","ana_category_mix","ana_campaign_promo","ana_customer_orders","ana_commercial_checks","ana_rating_confounding"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -36,15 +36,15 @@ ref table dim_carrier
 ref table dim_campaign
 ref table ana_sla_simulation
 ref table ana_seller_scorecard
+ref table _Measures
+ref table Glossary
+ref table Actions
 ref table ana_seller_month
 ref table ana_category_mix
 ref table ana_campaign_promo
 ref table ana_customer_orders
 ref table ana_commercial_checks
 ref table ana_rating_confounding
-ref table _Measures
-ref table Glossary
-ref table Actions
 
 ref cultureInfo en-US
 

@@ -35,10 +35,10 @@ table ana_rating_confounding
 
 	column segment_label
 		dataType: string
-		sortByColumn: sort_key
 		lineageTag: c2715d21-b6ef-5e49-9271-652793479fab
 		summarizeBy: none
 		sourceColumn: segment_label
+		sortByColumn: sort_key
 
 		annotation SummarizationSetBy = Automatic
 
@@ -62,18 +62,18 @@ table ana_rating_confounding
 
 	column avg_rating_on_time
 		dataType: double
-		summarizeBy: none
 		formatString: 0.00
 		lineageTag: 22e4f032-98bb-5803-92b7-c7dcdefbf3b5
+		summarizeBy: none
 		sourceColumn: avg_rating_on_time
 
 		annotation SummarizationSetBy = Automatic
 
 	column avg_rating_late
 		dataType: double
-		summarizeBy: none
 		formatString: 0.00
 		lineageTag: 7b3b8b35-316d-5a14-9551-5c86fd10576d
+		summarizeBy: none
 		sourceColumn: avg_rating_late
 
 		annotation SummarizationSetBy = Automatic
@@ -97,3 +97,4 @@ table ana_rating_confounding
 				    ana_rating_confounding_Table = Dan_Shopee_mart_Schema{[Name="ana_rating_confounding",Kind="Table"]}[Data]
 				in
 				    ana_rating_confounding_Table
+

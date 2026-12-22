@@ -358,6 +358,84 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4554.3936116860259,
+            "y": 859.75984748315977
+          },
+          "nodeIndex": "ana_campaign_promo",
+          "nodeLineageTag": "d41bef8a-1fa7-5b8b-988d-a9500c712a4c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4838.3936116860259,
+            "y": 859.75984748315977
+          },
+          "nodeIndex": "ana_category_mix",
+          "nodeLineageTag": "1c0eb87c-8183-5c9a-af5e-cb7fba9a07d8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5122.3936116860259,
+            "y": 909.75984748315977
+          },
+          "nodeIndex": "ana_commercial_checks",
+          "nodeLineageTag": "4aed6e34-06ad-56e1-9223-4beab0b90c7c",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5406.3936116860259,
+            "y": 885.75984748315977
+          },
+          "nodeIndex": "ana_customer_orders",
+          "nodeLineageTag": "810b5c34-c4df-5875-b7e3-08bcf137a11d",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5690.3936116860259,
+            "y": 859.75984748315977
+          },
+          "nodeIndex": "ana_rating_confounding",
+          "nodeLineageTag": "c6652c2d-a448-5415-9f35-dec4e96f2cf0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5974.3936116860259,
+            "y": 859.75984748315977
+          },
+          "nodeIndex": "ana_seller_month",
+          "nodeLineageTag": "5e5c9f8b-032d-5573-8a42-ada95242a165",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

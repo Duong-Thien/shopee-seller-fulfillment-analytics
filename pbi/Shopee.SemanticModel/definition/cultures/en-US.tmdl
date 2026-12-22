@@ -222,19 +222,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "Late Delivery Rate"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Late rate": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "table_measures.transit_p50_h": {
 			      "Definition": {
@@ -894,19 +882,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "late_rate_ci_high"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "CI high (95%)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "ana_seller_scorecard.processing_p50_h": {
 			      "Definition": {
@@ -936,19 +912,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "processing_p90_h"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Processing P90 (h)": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "ana_seller_scorecard.avg_rating": {
 			      "Definition": {
@@ -1297,6 +1261,552 @@ cultureInfo en-US
 			      "Terms": [
 			        {
 			          "Guardrail": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.late_rate_order_cohort": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Late Rate (order cohort)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Late rate": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "table_measures.seller_late_rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Seller Late Rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Late rate": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_date.month_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_date",
+			          "ConceptualProperty": "month_label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Order month": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_seller_scorecard.late_rate_jan_mar": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_seller_scorecard",
+			          "ConceptualProperty": "late_rate_jan_mar"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Late Jan–Mar": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_seller_scorecard.late_rate_apr_jun": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_seller_scorecard",
+			          "ConceptualProperty": "late_rate_apr_jun"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Late Apr–Jun": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_seller_month.seller_tier": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_seller_month",
+			          "ConceptualProperty": "seller_tier"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Seller tier": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_seller_month.fulfillment_model": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_seller_month",
+			          "ConceptualProperty": "fulfillment_model"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Fulfillment": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_category_mix.category": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_category_mix",
+			          "ConceptualProperty": "category"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Category": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_category_mix.share_item_gmv": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_category_mix",
+			          "ConceptualProperty": "share_item_gmv"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Share of GMV": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_category_mix.late_rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_category_mix",
+			          "ConceptualProperty": "late_rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Late rate": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_category_mix.cancellation_rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_category_mix",
+			          "ConceptualProperty": "cancellation_rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cancellation": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_category_mix.avg_rating": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_category_mix",
+			          "ConceptualProperty": "avg_rating"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Avg rating": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_commercial_checks.check_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_commercial_checks",
+			          "ConceptualProperty": "check_name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Check": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_commercial_checks.result": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_commercial_checks",
+			          "ConceptualProperty": "result"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Result": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_commercial_checks.note": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_commercial_checks",
+			          "ConceptualProperty": "note"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Note": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_customer_orders.orders_per_customer": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_customer_orders",
+			          "ConceptualProperty": "orders_per_customer"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Orders per customer": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_campaign_promo.campaign": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_campaign_promo",
+			          "ConceptualProperty": "campaign"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Campaign": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_campaign_promo.orders_per_day": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_campaign_promo",
+			          "ConceptualProperty": "orders_per_day"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Orders per day": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_campaign_promo.discount_rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_campaign_promo",
+			          "ConceptualProperty": "discount_rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Item discount": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_campaign_promo.subsidy_per_order_vnd": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_campaign_promo",
+			          "ConceptualProperty": "subsidy_per_order_vnd"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Shipping subsidy per order (VND)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_campaign_promo.subsidy_share_of_fee": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_campaign_promo",
+			          "ConceptualProperty": "subsidy_share_of_fee"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Subsidy / shipping fee": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_campaign_promo.cancellation_rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_campaign_promo",
+			          "ConceptualProperty": "cancellation_rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Cancellation": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_rating_confounding.segment_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_rating_confounding",
+			          "ConceptualProperty": "segment_label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Within": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_rating_confounding.avg_rating_on_time": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_rating_confounding",
+			          "ConceptualProperty": "avg_rating_on_time"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "On time": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_rating_confounding.avg_rating_late": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_rating_confounding",
+			          "ConceptualProperty": "avg_rating_late"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Late": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_rating_confounding.rating_gap": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_rating_confounding",
+			          "ConceptualProperty": "rating_gap"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Gap": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

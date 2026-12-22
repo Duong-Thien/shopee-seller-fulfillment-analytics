@@ -3,10 +3,10 @@ table ana_campaign_promo
 
 	column campaign
 		dataType: string
-		sortByColumn: sort_date
 		lineageTag: 9ce4626e-64ac-53df-b13d-09d2d66611d3
 		summarizeBy: none
 		sourceColumn: campaign
+		sortByColumn: sort_date
 
 		annotation SummarizationSetBy = Automatic
 
@@ -23,9 +23,9 @@ table ana_campaign_promo
 
 	column list_discount_rate
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: d2321fd5-d4e3-57c7-b939-fef0e5a4edda
+		summarizeBy: none
 		sourceColumn: list_discount_rate
 
 		annotation SummarizationSetBy = Automatic
@@ -59,9 +59,9 @@ table ana_campaign_promo
 
 	column orders_per_day
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0
 		lineageTag: 2021bc67-7b9f-521b-839f-4430e148132f
+		summarizeBy: none
 		sourceColumn: orders_per_day
 
 		annotation SummarizationSetBy = Automatic
@@ -86,9 +86,9 @@ table ana_campaign_promo
 
 	column discount_rate
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: a31e97b8-8e36-56ce-870c-7fbb8a083fb0
+		summarizeBy: none
 		sourceColumn: discount_rate
 
 		annotation SummarizationSetBy = Automatic
@@ -122,9 +122,9 @@ table ana_campaign_promo
 
 	column subsidy_share_of_fee
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: e32fcd7a-b799-5584-a3d7-44a9bbd5e86c
+		summarizeBy: none
 		sourceColumn: subsidy_share_of_fee
 
 		annotation SummarizationSetBy = Automatic
@@ -140,9 +140,9 @@ table ana_campaign_promo
 
 	column cancellation_rate
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: b4131db5-63b4-55a0-9ecf-45f8a6683c38
+		summarizeBy: none
 		sourceColumn: cancellation_rate
 
 		annotation SummarizationSetBy = Automatic
@@ -157,3 +157,4 @@ table ana_campaign_promo
 				    ana_campaign_promo_Table = Dan_Shopee_mart_Schema{[Name="ana_campaign_promo",Kind="Table"]}[Data]
 				in
 				    ana_campaign_promo_Table
+
