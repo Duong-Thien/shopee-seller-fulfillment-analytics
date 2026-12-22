@@ -8,5 +8,5 @@ select
     p.list_price_vnd,
     p.unit_cost_vnd,
     p.weight_kg
-from {{ ref('stg_products') }} p
-left join {{ ref('stg_sellers') }} s using (seller_id)
+from {{ ref('stg_products') }} as p
+left join {{ ref('stg_sellers') }} as s using (seller_id)

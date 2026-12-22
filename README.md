@@ -1,5 +1,7 @@
 # Shopee Seller Performance & Fulfillment — Analytics Engineering project
 
+[![CI](https://github.com/Duong-Thien/shopee-seller-fulfillment-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/Duong-Thien/shopee-seller-fulfillment-analytics/actions/workflows/ci.yml)
+
 **[dbt docs & lineage](https://duong-thien.github.io/shopee-seller-fulfillment-analytics/)** (models, columns, tests, lineage graph)
 
 > ⚠️ **Synthetic simulated data.** All sellers, customers, carriers and numbers are generated for training purposes. Nothing here describes real Shopee operations.
@@ -79,6 +81,10 @@ PYTHONUTF8=1 dbt build --vars '{dry: true}'   # tests only, every model ephemera
 cd .. && python python/10_analysis.py         # optional: print key results (read-only)
 python python/20_build_pbi.py                 # model + report files; then open pbi/Shopee.pbip and Refresh
 ```
+
+## CI
+
+`.github/workflows/ci.yml` runs on every push and pull request, without credentials: `sqlfluff lint dbt/models` (BigQuery dialect, jinja templater, config in `dbt/.sqlfluff`) and `dbt parse` with the placeholder profile. `dbt build` needs BigQuery and is run locally (last run: 210/210 pass). Rules that would change results or schema when "fixed" (column order, `USING` → `ON`, keyword column names) are disabled in `dbt/.sqlfluff` with the reason.
 
 ## dbt docs (GitHub Pages)
 

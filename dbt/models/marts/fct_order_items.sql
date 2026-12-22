@@ -9,16 +9,16 @@ select
     p.category,
     o.order_status,
     o.ordered_at,
-    date(o.ordered_at)                         as ordered_date,
-    o.campaign_id is not null                  as is_campaign,
+    date(o.ordered_at)               as ordered_date,
+    o.campaign_id is not null        as is_campaign,
     i.quantity,
     i.unit_price_vnd,
     i.gross_item_vnd,
     i.discount_item_vnd,
     i.net_item_vnd,
     i.cost_item_vnd,
-    i.net_item_vnd - i.cost_item_vnd           as seller_margin_vnd,   -- margin phía seller (giả định), không phải lợi nhuận nền tảng
-    i.quantity * p.weight_kg                   as line_weight_kg
-from {{ ref('stg_order_items') }} i
-join {{ ref('stg_orders') }} o using (order_id)
-join {{ ref('stg_products') }} p using (product_id)
+    i.net_item_vnd - i.cost_item_vnd as seller_margin_vnd,   -- margin phía seller (giả định), không phải lợi nhuận nền tảng
+    i.quantity * p.weight_kg         as line_weight_kg
+from {{ ref('stg_order_items') }} as i
+inner join {{ ref('stg_orders') }} as o using (order_id)
+inner join {{ ref('stg_products') }} as p using (product_id)

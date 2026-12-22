@@ -1,0 +1,29 @@
+# sqlfluff cho dbt/models: chạy trong CI không cần credentials (templater jinja, không phải dbt).
+[sqlfluff]
+dialect = bigquery
+templater = jinja
+max_line_length = 140
+# Rule bị tắt vì "sửa" sẽ đổi kết quả hoặc schema, không chỉ đổi cách viết:
+#   ST06 đổi thứ tự cột output · ST07 USING → ON đổi tập cột của select * · AM04 select * trong CTE là chủ ý
+#   RF04 cột year/quarter/... trong dim_date là tên cột Power BI đang dùng · ST09 thứ tự vế join (chỉ thẩm mỹ)
+#   RF02 tham chiếu cột USING không qualify được ở BigQuery
+#   AL03 nhánh sau của union all lấy tên cột từ nhánh đầu (viết dạng bảng gọn là chủ ý)
+exclude_rules = ST06, ST07, AM04, RF04, ST09, RF02, AL03
+
+[sqlfluff:indentation]
+indent_unit = space
+tab_space_size = 4
+
+[sqlfluff:templater:jinja]
+apply_dbt_builtins = True
+load_macros_from_path = macros
+
+[sqlfluff:rules:layout.long_lines]
+ignore_comment_lines = True
+ignore_comment_clauses = True
+
+# Style nhà: căn thẳng cột "as" trong select.
+[sqlfluff:layout:type:alias_expression]
+spacing_before = align
+align_within = select_clause
+align_scope = bracketed
