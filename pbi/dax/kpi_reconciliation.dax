@@ -1,0 +1,26 @@
+DEFINE
+  VAR _m = TREATAS ( { 3 }, dim_date[month_num] )
+  VAR _c = TREATAS ( { "Carrier_B_SIM" }, dim_carrier[carrier] )
+EVALUATE
+UNION (
+  ROW ( "scope", "all", "orders", [Orders Placed], "gmv", [Delivered GMV], "ontime", [On-time Delivery Rate],
+        "ontime_num", [On-time Deliveries], "ontime_den", [Delivered Orders (by delivery date)],
+        "cancel", [Cancellation Rate], "cancel_num", [Cancelled Orders], "cash", [Net Captured Cash],
+        "repeat", [30-day Repeat Rate], "rep_num", [Repeat Customers 30d], "rep_den", [Repeat Eligible Customers] ),
+  ROW ( "scope", "mar_carrierB",
+        "orders", CALCULATE ( [Orders Placed], _m, _c ), "gmv", CALCULATE ( [Delivered GMV], _m, _c ),
+        "ontime", CALCULATE ( [On-time Delivery Rate], _m, _c ),
+        "ontime_num", CALCULATE ( [On-time Deliveries], _m, _c ), "ontime_den", CALCULATE ( [Delivered Orders (by delivery date)], _m, _c ),
+        "cancel", CALCULATE ( [Cancellation Rate], _m, _c ), "cancel_num", CALCULATE ( [Cancelled Orders], _m, _c ),
+        "cash", CALCULATE ( [Net Captured Cash], _m, _c ),
+        "repeat", CALCULATE ( [30-day Repeat Rate], _m, _c ),
+        "rep_num", CALCULATE ( [Repeat Customers 30d], _m, _c ), "rep_den", CALCULATE ( [Repeat Eligible Customers], _m, _c ) ),
+  ROW ( "scope", "mar_only",
+        "orders", CALCULATE ( [Orders Placed], _m ), "gmv", CALCULATE ( [Delivered GMV], _m ),
+        "ontime", CALCULATE ( [On-time Delivery Rate], _m ),
+        "ontime_num", CALCULATE ( [On-time Deliveries], _m ), "ontime_den", CALCULATE ( [Delivered Orders (by delivery date)], _m ),
+        "cancel", CALCULATE ( [Cancellation Rate], _m ), "cancel_num", CALCULATE ( [Cancelled Orders], _m ),
+        "cash", CALCULATE ( [Net Captured Cash], _m ),
+        "repeat", CALCULATE ( [30-day Repeat Rate], _m ),
+        "rep_num", CALCULATE ( [Repeat Customers 30d], _m ), "rep_den", CALCULATE ( [Repeat Eligible Customers], _m ) )
+)
