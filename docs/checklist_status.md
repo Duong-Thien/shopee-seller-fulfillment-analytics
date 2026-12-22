@@ -2,11 +2,15 @@
 
 Ký hiệu: ✅ đạt · 🟡 một phần · ⬜ chưa làm. Minh chứng là đường dẫn trong repo.
 
-## Còn thiếu, xếp theo mức ảnh hưởng
+## Còn lại: chỉ Thiên làm được
 
-1. **Sơ đồ model + mô tả đường lọc** (2.5, 2.7), **đề cương 1 trang** (1.1–1.3), **mentor review đề cương** (1.6: gộp vào lần review v1). Việc 9–10 của brief ngày 4.
-2. **Kịch bản trình bày, câu hỏi phản biện** (14.4–14.5): tài liệu ở việc 11; luyện nói là việc của Thiên.
-3. **Ảnh dashboard mới trong README** (trang Commercial, Seller, Fulfillment đã đổi): chụp sau việc 14.
+Mọi mục còn lại đều ✅, trừ 3 mục cần Thiên hoặc mentor:
+
+1. **1.6 Mentor review đề cương**: gửi `docs/de_cuong.md` cùng bản v1 (đã ghi chú trong đề cương).
+2. **14.4 Luyện trình bày 7–10 phút**: theo kịch bản `docs/qa_phan_bien.md`, tự bấm giờ, trả lời được grain, KPI, join, A < B mà không nhìn tài liệu.
+3. **15.x CV**: chốt bullet trong `docs/cv_bullets.md` sau khi mentor review.
+
+Việc kỹ thuật cuối: export slide và dashboard ra PDF vào `docs/`, chụp lại ảnh 8 trang cho README (sau việc 14).
 
 ## Chi tiết
 
@@ -15,7 +19,7 @@ Ký hiệu: ✅ đạt · 🟡 một phần · ⬜ chưa làm. Minh chứng là 
 | 1.1–1.3 | Mục tiêu, ≥3 quyết định, 6–9 câu hỏi | ✅ | `docs/de_cuong.md` (4 quyết định, 9 câu × nguồn × mẫu số) |
 | 1.4 | Kỳ, snapshot, timezone | ✅ | README, Glossary; `DATETIME` giờ VN |
 | 1.5 | Ghi synthetic | ✅ | README, footer mọi trang dashboard, slide |
-| 1.6 | Mentor review đề cương | 🟡 | Chủ động gộp vào review bản v1 |
+| 1.6 | Mentor review đề cương | 🟡 | Việc của Thiên: gộp vào review bản v1, gửi kèm `docs/de_cuong.md` |
 | 2.1–2.6 | Grain, dictionary, PK/FK, dim/fact, đơn vị | ✅ | `dbt/models/staging/_sources.yml` (unique, not_null, relationships), README mục Architecture |
 | 2.7 | Vẽ lại model | ✅ | `docs/model.md`: erDiagram, đường lọc, role-playing date |
 | 3.1–3.7 | Số dòng, PK, missing, orphan, range, thứ tự thời gian, join | ✅ | `dbt/analyses/qa_01…07`, `dbt/tests/`, 167 test pass |
@@ -42,6 +46,7 @@ Ký hiệu: ✅ đạt · 🟡 một phần · ⬜ chưa làm. Minh chứng là 
 | 13.5–13.6 | Slicer, trường hợp không có data | ✅ | Slicer không trùng nghĩa (cả trang = tháng đặt), ghi rõ visual không bị lọc; reset = S1; BLANK thay vì 0 giả |
 | 13.8 | Đối soát ≥5 KPI | ✅ | `docs/kpi_reconciliation.md`: 6 KPI × 3 phạm vi, DAX = SQL |
 | 14.1–14.3 | 6–8 slide, bằng chứng, synthetic trang đầu | ✅ | Slide deck 8 trang |
-| 14.4–14.5 | Luyện trình bày, câu hỏi phản biện | 🟡 | `docs/qa_phan_bien.md`: kịch bản 8 slide ~9 phút, 8 rủi ro phân tích và cách chặn, trả lời ngắn (grain, 14 KPI, join, A < B). Còn: Thiên luyện nói |
+| 14.5 | Câu hỏi phản biện | ✅ | `docs/qa_phan_bien.md`: 8 rủi ro phân tích và cách chặn, trả lời ngắn (grain, 14 KPI, join, A < B) |
+| 14.4 | Luyện trình bày 7–10 phút | 🟡 | Việc của Thiên; kịch bản 8 slide ~9 phút trong `docs/qa_phan_bien.md` |
 | 14.6 | Nộp SQL, Python, PBIP, slide chạy lại được | ✅ | Đủ trong repo; 21 bảng `ana_*` là model dbt (`dbt/models/marts/analysis/`), `dbt build` tạo lại toàn bộ |
-| 15.x | CV, README, link | 🟡 | `docs/cv_bullets.md`, README; chờ mentor review |
+| 15.x | CV, README, link | 🟡 | Việc của Thiên: `docs/cv_bullets.md` (đã cập nhật H3, 8 trang), README, `docs/HOW_TO_REVIEW.md`; chờ mentor review |
