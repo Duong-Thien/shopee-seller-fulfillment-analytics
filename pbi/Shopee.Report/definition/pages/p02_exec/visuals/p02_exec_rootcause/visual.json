@@ -1,11 +1,11 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "p02_exec_rootcause",
   "position": {
     "x": 648,
-    "y": 188,
+    "y": 202,
     "z": 18000,
-    "height": 262,
+    "height": 248,
     "width": 608,
     "tabOrder": 18000
   },
@@ -28,27 +28,7 @@
               },
               "queryRef": "ana_late_root_cause.Cause",
               "nativeQueryRef": "Cause",
-              "active": true,
               "displayName": "Cause"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Share of Late Orders"
-                }
-              },
-              "queryRef": "_Measures.Share of Late Orders",
-              "nativeQueryRef": "Share of late orders",
-              "displayName": "Share of late orders"
             }
           ]
         },
@@ -70,6 +50,25 @@
               "displayName": "Late orders"
             }
           ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Share of Late Orders"
+                }
+              },
+              "queryRef": "_Measures.Share of Late Orders",
+              "nativeQueryRef": "Share of late orders",
+              "displayName": "Share of late orders"
+            }
+          ]
         }
       },
       "sortDefinition": {
@@ -87,9 +86,40 @@
             },
             "direction": "Ascending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Intra-city SLA and Carrier_B → BD/CT account for 73% of 5,041 late orders'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
     "objects": {
       "dataPoint": [
         {
@@ -179,37 +209,7 @@
           }
         }
       ]
-    },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Intra-city SLA and Carrier_B → BD/CT account for 73% of 5,041 late orders'"
-                }
-              }
-            },
-            "titleWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   },
   "filterConfig": {
     "filters": [

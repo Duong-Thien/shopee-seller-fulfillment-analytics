@@ -20,7 +20,7 @@ table ana_cash_reconciliation
 
 	column gross_merchandise_vnd
 		dataType: int64
-		formatString: #,0.0,,,
+		formatString: #,0
 		lineageTag: 124b8ab7-df61-41d5-817a-a0eb0dd3ce04
 		summarizeBy: sum
 		sourceColumn: gross_merchandise_vnd
@@ -29,7 +29,7 @@ table ana_cash_reconciliation
 
 	column item_discount_vnd
 		dataType: int64
-		formatString: #,0.0,,,
+		formatString: #,0
 		lineageTag: 7562811f-8b11-4491-96aa-3b1333c42cd8
 		summarizeBy: sum
 		sourceColumn: item_discount_vnd
@@ -38,7 +38,7 @@ table ana_cash_reconciliation
 
 	column net_merchandise_vnd
 		dataType: int64
-		formatString: #,0.0,,,
+		formatString: #,0
 		lineageTag: 1460a753-8ab8-46a1-a430-04307028c304
 		summarizeBy: sum
 		sourceColumn: net_merchandise_vnd
@@ -65,7 +65,7 @@ table ana_cash_reconciliation
 
 	column customer_due_vnd
 		dataType: int64
-		formatString: #,0.0,,,
+		formatString: #,0
 		lineageTag: c53be0b5-dde8-4cdc-a156-762e4bcb59a1
 		summarizeBy: sum
 		sourceColumn: customer_due_vnd
@@ -74,7 +74,7 @@ table ana_cash_reconciliation
 
 	column charge_success_vnd
 		dataType: int64
-		formatString: #,0.0,,,
+		formatString: #,0
 		lineageTag: 5ccfbfc8-02fd-4340-bd40-81ba3f6d6a32
 		summarizeBy: sum
 		sourceColumn: charge_success_vnd
@@ -83,7 +83,7 @@ table ana_cash_reconciliation
 
 	column refund_cancelled_vnd
 		dataType: int64
-		formatString: #,0.0,,,
+		formatString: #,0
 		lineageTag: 0001850b-4d02-486a-b8cb-696add181491
 		summarizeBy: sum
 		sourceColumn: refund_cancelled_vnd
@@ -92,7 +92,7 @@ table ana_cash_reconciliation
 
 	column refund_partial_return_vnd
 		dataType: int64
-		formatString: #,0.0,,,
+		formatString: #,0
 		lineageTag: e5e5f936-033e-42e4-9cfa-e42d8edaa566
 		summarizeBy: sum
 		sourceColumn: refund_partial_return_vnd
@@ -101,7 +101,7 @@ table ana_cash_reconciliation
 
 	column net_captured_vnd
 		dataType: int64
-		formatString: #,0.0,,,
+		formatString: #,0
 		lineageTag: e7f17816-ecd7-4582-bc6a-9748033df184
 		summarizeBy: sum
 		sourceColumn: net_captured_vnd
@@ -110,7 +110,7 @@ table ana_cash_reconciliation
 
 	column not_collected_vnd
 		dataType: int64
-		formatString: #,0.0,,,
+		formatString: #,0
 		lineageTag: 8f85676b-02ae-4426-8aed-c9c7dfbd3d3c
 		summarizeBy: sum
 		sourceColumn: not_collected_vnd
@@ -132,6 +132,78 @@ table ana_cash_reconciliation
 		lineageTag: d667aafb-8dee-4a15-85c0-fdaef0a13f85
 		summarizeBy: sum
 		sourceColumn: n_charge_failed
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'gross_merchandise (bn)' = DIVIDE ( ana_cash_reconciliation[gross_merchandise_vnd], 1e9 )
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 2a500f20-288d-574d-9f13-ad12cf6210ea
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'item_discount (bn)' = DIVIDE ( ana_cash_reconciliation[item_discount_vnd], 1e9 )
+		dataType: double
+		formatString: #,0.0
+		lineageTag: fc986ff1-6092-5906-8ae9-8801f616980b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'net_merchandise (bn)' = DIVIDE ( ana_cash_reconciliation[net_merchandise_vnd], 1e9 )
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 4ba110e9-a5b9-58b8-8384-7cb7f1a67b72
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'customer_due (bn)' = DIVIDE ( ana_cash_reconciliation[customer_due_vnd], 1e9 )
+		dataType: double
+		formatString: #,0.0
+		lineageTag: b44eea5d-dd77-59e4-800c-7736b208e576
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'charge_success (bn)' = DIVIDE ( ana_cash_reconciliation[charge_success_vnd], 1e9 )
+		dataType: double
+		formatString: #,0.0
+		lineageTag: f07dfcdd-31fc-55a1-bac6-9152c6771b0b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'refund_cancelled (bn)' = DIVIDE ( ana_cash_reconciliation[refund_cancelled_vnd], 1e9 )
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 82f55e1d-bae3-5cee-bc35-92ec77fd53cc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'refund_partial_return (bn)' = DIVIDE ( ana_cash_reconciliation[refund_partial_return_vnd], 1e9 )
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 14a56b96-4095-5a6e-93a9-408075cd3283
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'net_captured (bn)' = DIVIDE ( ana_cash_reconciliation[net_captured_vnd], 1e9 )
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 1b6e9589-1c08-5b13-a264-def7c989ca28
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'not_collected (bn)' = DIVIDE ( ana_cash_reconciliation[not_collected_vnd], 1e9 )
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 43612b36-0e1d-5473-ab1a-444677a6db18
+		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
 

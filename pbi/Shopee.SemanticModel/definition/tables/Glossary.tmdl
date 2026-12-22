@@ -21,19 +21,19 @@ table Glossary
 
 	column Area
 		dataType: string
+		sortByColumn: AreaOrder
 		lineageTag: 33e67862-8dea-5389-9125-a7961a20accf
 		summarizeBy: none
 		sourceColumn: [Area]
-		sortByColumn: AreaOrder
 
 		annotation SummarizationSetBy = Automatic
 
 	column Metric
 		dataType: string
+		sortByColumn: Order
 		lineageTag: 693221b2-b413-5cce-b3b7-8a359e5385d4
 		summarizeBy: none
 		sourceColumn: [Metric]
-		sortByColumn: Order
 
 		annotation SummarizationSetBy = Automatic
 
@@ -85,4 +85,3 @@ table Glossary
 					{24, 6, "Data", "Synthetic data", "All data is simulated for training. Not real Shopee operations.", "Period 2026-01-01 to 2026-06-30; snapshot 2026-07-01 00:00 (Asia/Ho_Chi_Minh); VND."}
 					}
 				)
-

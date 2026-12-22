@@ -87,8 +87,8 @@
                 }
               },
               "queryRef": "_Measures.Processing P90 (h)",
-              "nativeQueryRef": "Processing P90 (h)",
-              "displayName": "Processing P90 (h)"
+              "nativeQueryRef": "P90 proc. (h)",
+              "displayName": "P90 proc. (h)"
             },
             {
               "field": {
@@ -102,8 +102,8 @@
                 }
               },
               "queryRef": "_Measures.Overdue Backlog",
-              "nativeQueryRef": "Overdue backlog",
-              "displayName": "Overdue backlog"
+              "nativeQueryRef": "Overdue",
+              "displayName": "Overdue"
             }
           ]
         }
@@ -179,7 +179,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "80D"
+                  "Value": "70D"
                 }
               }
             }
@@ -193,7 +193,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "58D"
+                  "Value": "52D"
                 }
               }
             }
@@ -207,7 +207,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "58D"
+                  "Value": "54D"
                 }
               }
             }
@@ -221,7 +221,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "58D"
+                  "Value": "54D"
                 }
               }
             }
@@ -235,7 +235,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "66D"
+                  "Value": "54D"
                 }
               }
             }
@@ -249,7 +249,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "62D"
+                  "Value": "56D"
                 }
               }
             }

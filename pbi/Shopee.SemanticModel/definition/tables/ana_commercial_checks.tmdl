@@ -3,18 +3,18 @@ table ana_commercial_checks
 
 	column sort_order
 		dataType: int64
-		lineageTag: d13a467f-269f-528a-a24e-c24dc8fd81c3
 		summarizeBy: none
+		lineageTag: d13a467f-269f-528a-a24e-c24dc8fd81c3
 		sourceColumn: sort_order
 
 		annotation SummarizationSetBy = Automatic
 
 	column check_name
 		dataType: string
+		sortByColumn: sort_order
 		lineageTag: 303ec00c-8581-5aae-8c93-a5eec5bd6c83
 		summarizeBy: none
 		sourceColumn: check_name
-		sortByColumn: sort_order
 
 		annotation SummarizationSetBy = Automatic
 
@@ -40,6 +40,13 @@ table ana_commercial_checks
 		lineageTag: dfdc8a8f-58a2-53db-b4ab-5f0d780e9daa
 		summarizeBy: none
 		sourceColumn: note
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Note short' = SWITCH ( ana_commercial_checks[sort_order], 1, "Gross and discount match on every order", 2, "One checkout split by seller; too few to matter", 3, "Category GMV by item line; other metrics by main category", 4, "No commission data: GMV is not revenue", ana_commercial_checks[note] )
+		dataType: string
+		lineageTag: 85686ef1-9b52-590a-8ca1-c68459d956fa
+		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
 

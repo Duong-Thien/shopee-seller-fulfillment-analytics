@@ -166,11 +166,24 @@ def format_ana_columns() -> None:
     print(f"[model] format strings set on {n} ana_* columns")
 
 
+CASH_COLS = ("gross_merchandise_vnd", "item_discount_vnd", "net_merchandise_vnd", "customer_due_vnd",
+             "charge_success_vnd", "refund_cancelled_vnd", "refund_partial_return_vnd", "net_captured_vnd",
+             "not_collected_vnd")
+
+
+def bn_col(c: str) -> str:
+    return c.removesuffix("_vnd") + " (bn)"
+
+
 def add_calc_column(table: str, name: str, expr: str, dtype: str = "string", fmt: str | None = None) -> None:
     f = TABLES / f"{table}.tmdl"
     s = f.read_text(encoding="utf-8")
     # Desktop bỏ dấu nháy khi tên không có khoảng trắng: kiểm cả hai dạng
-    if re.search(rf"^\tcolumn '?{re.escape(name)}'? =", s, re.M):
+    pat = rf"^\tcolumn '?{re.escape(name)}'? = .*$"
+    if re.search(pat, s, re.M):   # đã có: cập nhật biểu thức (giữ lineageTag)
+        s2 = re.sub(pat, lambda _: f"\tcolumn '{name}' = {expr}", s, count=1, flags=re.M)
+        if s2 != s:
+            f.write_text(s2, encoding="utf-8")
         return
     fmt_line = f"\t\tformatString: {fmt}\n" if fmt else ""
     block = (f"\tcolumn '{name}' = {expr}\n\t\tdataType: {dtype}\n{fmt_line}\t\tlineageTag: {tag(table, name)}\n"
@@ -567,8 +580,16 @@ def build_model() -> None:
     set_column_prop("ana_campaign_month", "Month", "sortByColumn: ordered_month", "sortByColumn")
     add_calc_column("ana_q9_scenarios", "Scenario label",
                     'IF ( LEFT ( ana_q9_scenarios[scenario], 1 ) = "A", "A · 10 sellers + 3 routes", '
-                    '"B · Carrier_B off BD/CT + intra-city 4 days" ) & " · " & '
-                    'FORMAT ( ana_q9_scenarios[n_late_avoidable], "#,0" ) & " orders"')
+                    '"B · Carrier_B off BD/CT + intra-city 4d" ) & " · " & '
+                    'FORMAT ( ana_q9_scenarios[n_late_avoidable], "#,0" )')
+    # ghi chú ngắn cho bảng kiểm tra (bản đầy đủ ở cột note và docs/findings.md)
+    add_calc_column("ana_commercial_checks", "Note short",
+                    'SWITCH ( ana_commercial_checks[sort_order], '
+                    '1, "Gross and discount match on every order", '
+                    '2, "One checkout split by seller; too few to matter", '
+                    '3, "Category GMV by item line; other metrics by main category", '
+                    '4, "No commission data: GMV is not revenue", '
+                    'ana_commercial_checks[note] )')
     add_calc_column("ana_campaign_month", "Day Type",
                     'IF ( ana_campaign_month[is_campaign], "Campaign day", "Normal day" )')
     add_calc_column("ana_campaign_late", "Day Type",
@@ -578,11 +599,12 @@ def build_model() -> None:
     add_calc_column("ana_sla_simulation", "Proposed SLA late rate",
                     'IF ( ana_sla_simulation[route_type] = "Intra-city", ana_sla_simulation[late_rate_if_sla_4d], '
                     'ana_sla_simulation[late_rate_current] )', "double", "0.0%")
-    # bảng đối soát tiền: hiển thị theo tỷ VND, 1 chữ số thập phân
-    for c in ("gross_merchandise_vnd", "item_discount_vnd", "net_merchandise_vnd", "customer_due_vnd",
-              "charge_success_vnd", "refund_cancelled_vnd", "refund_partial_return_vnd", "net_captured_vnd",
-              "not_collected_vnd"):
-        set_column_prop("ana_cash_reconciliation", c, 'formatString: #,0.0,,,', "formatString")
+    # bảng đối soát tiền: hiển thị theo tỷ VND. Power BI không hiểu dấu phẩy co giãn (#,0.0,,,) trong
+    # formatString nên tạo cột "(bn)" = VND / 1e9; cột VND gốc giữ #,0
+    for c in CASH_COLS:
+        set_column_prop("ana_cash_reconciliation", c, "formatString: #,0", "formatString")
+        add_calc_column("ana_cash_reconciliation", bn_col(c),
+                        f"DIVIDE ( ana_cash_reconciliation[{c}], 1e9 )", "double", "#,0.0")
     write_measures_table()
     write_glossary_table()
     write_actions_table()
@@ -914,8 +936,8 @@ def page_exec() -> Page:
              "(no targets in the data).")
     big = 272
     cw = (FULL_W - big - 5 * GAP) // 5
-    hc, hd = 60, 24
-    cards = [("On-time Delivery Rate", "On-time delivery", None, None, 28),
+    hc, hd = 78, 20   # thẻ: số + nhãn; dòng delta nằm dưới, không đè nhãn
+    cards = [("On-time Delivery Rate", "On-time delivery", None, None, 26),
              ("Orders Placed", "Orders placed", None, 0, 20), ("Delivered GMV", "Delivered GMV (VND)", None, 2, 20),
              ("Delivered AOV", "Delivered AOV (VND)", 1000000, 2, 20), ("Cancellation Rate", "Cancellation rate", None, None, 20),
              ("30-day Repeat Rate", "30-day repeat", None, None, 20)]
@@ -925,7 +947,7 @@ def page_exec() -> Page:
         p.card(f"card{i+1}", x, TOP, w, hc, m, lbl, units, prec, size)
         p.card_delta(f"delta{i+1}", x, TOP + hc, w, hd, f"{m} vs Jan-Mar", f"{m} vs Jan-Mar color")
         x += w + GAP
-    r2, h2 = TOP + hc + hd + GAP, 262
+    r2, h2 = TOP + hc + hd + GAP, 248
     p.text("headlines", X1, r2, COL_W, h2, [
         [run("73%", 24, INK, bold=True)],
         [run("of 5,041 late orders avoided by two changes: Carrier_B off Binh Duong/Can Tho, intra-city promise 4 days.", 10)],
@@ -991,7 +1013,9 @@ def page_fulfillment() -> Page:
             sort=[(C("ana_carrier_weekly", "order_week"), "Ascending")],
             filters=date_range_filter("fullweeks", "ana_carrier_weekly", "order_week", "2026-01-05", "2026-06-29"),
             objects={**NO_AXIS_TITLES, "dataPoint": color_by("dim_carrier", "Carrier display", CARRIER_COLORS),
-                     "legend": [{"properties": {"show": lit(False)}}],
+                     # nhãn cuối đường của SPX bị ẩn khi chồng Carrier A: bật legend để đủ 3 carrier
+                     "legend": [{"properties": {"show": lit(True), "position": lit("TopRight"),
+                                                "showTitle": lit(False), "fontSize": lit(9)}}],
                      "seriesLabels": [{"properties": {"show": lit(True), "fontSize": lit(9)}}],
                      "lineStyles": [{"properties": {"strokeWidth": lit(3)},
                                      "selector": {"data": [{"scopeId": {"Comparison": {
@@ -1035,23 +1059,24 @@ def page_fulfillment() -> Page:
             "Same transit, different promise: intra-city late 37.5% → 9.6% with a 4-day promise (excl. Carrier_B → BD/CT)",
             objects={**NO_AXIS_TITLES, "dataPoint": color_measures(sla_colors),
                      "labels": [{"properties": {"show": lit(True), "fontSize": lit(9)}}]})
-    car_cols = [(C("dim_carrier", "Carrier display"), "Carrier", 80), (M("Late Rate (order cohort)"), "Late rate", 58),
-                (M("Transit P50 (h)"), "Transit P50 (h)", 58), (M("Transit P90 (h)"), "Transit P90 (h)", 58),
-                (M("Processing P90 (h)"), "Processing P90 (h)", 66), (M("Overdue Backlog"), "Overdue backlog", 62)]
+    # tổng độ rộng cột ≤ ~340 trong khung 400 để không có thanh cuộn ngang
+    car_cols = [(C("dim_carrier", "Carrier display"), "Carrier", 70), (M("Late Rate (order cohort)"), "Late rate", 52),
+                (M("Transit P50 (h)"), "Transit P50 (h)", 54), (M("Transit P90 (h)"), "Transit P90 (h)", 54),
+                (M("Processing P90 (h)"), "P90 proc. (h)", 54), (M("Overdue Backlog"), "Overdue", 56)]
     p.chart("carriers", xs[1], r2, w3, h2, "tableEx", {"Values": [proj(f, l) for f, l, _ in car_cols]},
             "Carrier_B: transit P90 139h vs ~73h, 48 of 56 overdue orders",
             objects={"values": [{"properties": {"fontSize": lit(9)}}],
                      "columnHeaders": [{"properties": {"fontSize": lit(9), "wordWrap": lit(True)}}],
                      "columnWidth": [{"properties": {"value": lit(w)}, "selector": {"metadata": qref(f)}}
                                      for f, _, w in car_cols]})
-    rt_cols = [(C("ana_route_scorecard", "route"), "Route", 150), (C("ana_route_scorecard", "late_rate"), "Late rate", 58),
-               (A("ana_route_scorecard", "n_carrier_avoidable"), "Carrier-avoidable late", 80),
-               (C("ana_route_scorecard", "Main carrier display"), "Main carrier", 92)]
+    rt_cols = [(C("ana_route_scorecard", "route"), "Route", 140), (C("ana_route_scorecard", "late_rate"), "Late rate", 52),
+               (A("ana_route_scorecard", "n_carrier_avoidable"), "Carrier-avoid.", 70),
+               (C("ana_route_scorecard", "Main carrier display"), "Main carrier", 80)]
     p.chart("routes", xs[2], r2, w3, h2, "tableEx", {"Values": [proj(f, l) for f, l, _ in rt_cols]},
             "Top 3 routes by carrier-avoidable late orders: all Carrier_B into BD/CT (whole period)",
             sort=[(A("ana_route_scorecard", "n_carrier_avoidable"), "Descending")],
             filters=in_filter("sel", "ana_route_scorecard", "is_selected", ["true"]),
-            objects={**NO_TOTALS, "values": [{"properties": {"fontSize": lit(9)}}],
+            objects={**NO_TOTALS, "values": [{"properties": {"fontSize": lit(9), "wordWrap": lit(True)}}],
                      "columnHeaders": [{"properties": {"fontSize": lit(9), "wordWrap": lit(True)}}],
                      "columnWidth": [{"properties": {"value": lit(w)}, "selector": {"metadata": qref(f)}}
                                      for f, _, w in rt_cols]})
@@ -1150,15 +1175,15 @@ def page_campaign_cash() -> Page:
     p.chart("recon", X1, r3, FULL_W, 662 - r3, "tableEx",
             {"Values": [proj(C("ana_cash_reconciliation", "order_status"), "Order status"),
                         proj(A("ana_cash_reconciliation", "n_orders"), "Orders"),
-                        proj(A("ana_cash_reconciliation", "gross_merchandise_vnd"), "Gross merchandise"),
-                        proj(A("ana_cash_reconciliation", "item_discount_vnd"), "Item discount"),
-                        proj(A("ana_cash_reconciliation", "net_merchandise_vnd"), "Net merchandise"),
-                        proj(A("ana_cash_reconciliation", "customer_due_vnd"), "Customer due"),
-                        proj(A("ana_cash_reconciliation", "charge_success_vnd"), "Charged (success)"),
-                        proj(A("ana_cash_reconciliation", "refund_cancelled_vnd"), "Refund: cancelled"),
-                        proj(A("ana_cash_reconciliation", "refund_partial_return_vnd"), "Refund: return"),
-                        proj(A("ana_cash_reconciliation", "net_captured_vnd"), "Net captured"),
-                        proj(A("ana_cash_reconciliation", "not_collected_vnd"), "Not collected")]},
+                        proj(A("ana_cash_reconciliation", "gross_merchandise (bn)"), "Gross merchandise"),
+                        proj(A("ana_cash_reconciliation", "item_discount (bn)"), "Item discount"),
+                        proj(A("ana_cash_reconciliation", "net_merchandise (bn)"), "Net merchandise"),
+                        proj(A("ana_cash_reconciliation", "customer_due (bn)"), "Customer due"),
+                        proj(A("ana_cash_reconciliation", "charge_success (bn)"), "Charged (success)"),
+                        proj(A("ana_cash_reconciliation", "refund_cancelled (bn)"), "Refund: cancelled"),
+                        proj(A("ana_cash_reconciliation", "refund_partial_return (bn)"), "Refund: return"),
+                        proj(A("ana_cash_reconciliation", "net_captured (bn)"), "Net captured"),
+                        proj(A("ana_cash_reconciliation", "not_collected (bn)"), "Not collected")]},
             "Net captured cash 168.8bn = 176.0bn charged − 7.2bn refunded (bn VND)",
             objects={"values": [{"properties": {"fontSize": lit(9)}}],
                      "columnHeaders": [{"properties": {"fontSize": lit(9), "wordWrap": lit(True)}}]})
@@ -1221,9 +1246,9 @@ def page_commercial() -> Page:
                      "columnHeaders": [{"properties": {"fontSize": lit(9), "wordWrap": lit(True)}}],
                      "columnWidth": [{"properties": {"value": lit(w)}, "selector": {"metadata": qref(f)}}
                                      for f, _, w in rat_cols]})
-    chk_cols = [(C("ana_commercial_checks", "check_name"), "Check", 110),
-                (C("ana_commercial_checks", "result"), "Result", 120),
-                (C("ana_commercial_checks", "note"), "Note", 140)]
+    chk_cols = [(C("ana_commercial_checks", "check_name"), "Check", 104),
+                (C("ana_commercial_checks", "result"), "Result", 118),
+                (C("ana_commercial_checks", "Note short"), "Note", 130)]
     p.chart("checks", xs[2], r2, w3, h2, "tableEx", {"Values": [proj(f, l) for f, l, _ in chk_cols]},
             "Σ items = Σ orders to the VND; only 1 same-minute basket in 50,000 orders",
             sort=[(C("ana_commercial_checks", "check_name"), "Ascending")],

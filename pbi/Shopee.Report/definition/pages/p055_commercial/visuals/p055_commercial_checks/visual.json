@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "p055_commercial_checks",
   "position": {
     "x": 856,
@@ -53,10 +53,10 @@
                       "Entity": "ana_commercial_checks"
                     }
                   },
-                  "Property": "note"
+                  "Property": "Note short"
                 }
               },
-              "queryRef": "ana_commercial_checks.note",
+              "queryRef": "ana_commercial_checks.Note short",
               "nativeQueryRef": "Note",
               "displayName": "Note"
             }
@@ -78,9 +78,40 @@
             },
             "direction": "Ascending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Σ items = Σ orders to the VND; only 1 same-minute basket in 50,000 orders'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
     "objects": {
       "total": [
         {
@@ -141,7 +172,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "110D"
+                  "Value": "104D"
                 }
               }
             }
@@ -155,7 +186,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "120D"
+                  "Value": "118D"
                 }
               }
             }
@@ -169,46 +200,16 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "140D"
+                  "Value": "130D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "ana_commercial_checks.note"
+            "metadata": "ana_commercial_checks.Note short"
           }
         }
       ]
-    },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Σ items = Σ orders to the VND; only 1 same-minute basket in 50,000 orders'"
-                }
-              }
-            },
-            "titleWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

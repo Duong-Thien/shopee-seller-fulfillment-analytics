@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "p04_seller_scatter_proc",
   "position": {
     "x": 648,
@@ -28,7 +28,6 @@
               },
               "queryRef": "ana_seller_scorecard.Seller display",
               "nativeQueryRef": "Seller",
-              "active": true,
               "displayName": "Seller"
             }
           ]
@@ -72,7 +71,6 @@
               },
               "queryRef": "Avg(ana_seller_scorecard.processing_p50_h)",
               "nativeQueryRef": "Processing P50 (h)",
-              "active": true,
               "displayName": "Processing P50 (h)"
             }
           ]
@@ -103,6 +101,36 @@
         }
       }
     },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'18 sellers went from ~13h to ~58h median processing on 1 Apr; whole-period medians 19.5–39.7h'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
     "objects": {
       "dataPoint": [
         {
@@ -188,36 +216,6 @@
           }
         }
       ]
-    },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'18 sellers went from ~13h to ~58h median processing on 1 Apr; whole-period medians 19.5–39.7h'"
-                }
-              }
-            },
-            "titleWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

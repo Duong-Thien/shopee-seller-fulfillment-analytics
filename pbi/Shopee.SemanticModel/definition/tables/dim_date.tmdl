@@ -51,10 +51,10 @@ table dim_date
 
 	column month_label
 		dataType: string
+		sortByColumn: month_num
 		lineageTag: 3d1847ff-8d10-4065-89dc-dbe14818f132
 		summarizeBy: none
 		sourceColumn: month_label
-		sortByColumn: month_num
 
 		annotation SummarizationSetBy = Automatic
 
@@ -149,11 +149,11 @@ table dim_date
 
 		annotation SummarizationSetBy = Automatic
 
-	column Month = FORMAT ( dim_date[date_day], "MMM" )
+	column 'Month' = FORMAT ( dim_date[date_day], "MMM" )
 		dataType: string
+		sortByColumn: month_num
 		lineageTag: 97688e9b-fe3d-5286-aaa9-df7c32d0fe3d
 		summarizeBy: none
-		sortByColumn: month_num
 
 		annotation SummarizationSetBy = Automatic
 

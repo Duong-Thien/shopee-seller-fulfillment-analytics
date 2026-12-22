@@ -19,9 +19,9 @@ table ana_q9_scenarios
 
 	column n_late_avoidable
 		dataType: int64
+		summarizeBy: none
 		formatString: #,0
 		lineageTag: 324d1677-0fda-4771-ab71-d5e6f5fa2403
-		summarizeBy: none
 		sourceColumn: n_late_avoidable
 
 		annotation SummarizationSetBy = Automatic
@@ -37,9 +37,9 @@ table ana_q9_scenarios
 
 	column pct_of_late
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: ec1c49ef-0e3c-43ec-9ee6-beec0ee0ad84
-		summarizeBy: none
 		sourceColumn: pct_of_late
 
 		annotation SummarizationSetBy = Automatic
@@ -48,14 +48,14 @@ table ana_q9_scenarios
 
 	column row_order
 		dataType: int64
+		summarizeBy: none
 		formatString: 0
 		lineageTag: 938ecbe7-455f-5e5b-8f88-8bef4bf2b9bc
-		summarizeBy: none
 		sourceColumn: row_order
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Scenario label' = IF ( LEFT ( ana_q9_scenarios[scenario], 1 ) = "A", "A · 10 sellers + 3 routes", "B · Carrier_B off BD/CT + intra-city 4 days" ) & " · " & FORMAT ( ana_q9_scenarios[n_late_avoidable], "#,0" ) & " orders"
+	column 'Scenario label' = IF ( LEFT ( ana_q9_scenarios[scenario], 1 ) = "A", "A · 10 sellers + 3 routes", "B · Carrier_B off BD/CT + intra-city 4d" ) & " · " & FORMAT ( ana_q9_scenarios[n_late_avoidable], "#,0" )
 		dataType: string
 		lineageTag: e7a000d4-0146-5d9e-8a39-cccf091f9766
 		summarizeBy: none

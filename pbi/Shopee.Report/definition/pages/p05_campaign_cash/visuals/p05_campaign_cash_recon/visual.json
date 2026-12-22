@@ -60,13 +60,13 @@
                           "Entity": "ana_cash_reconciliation"
                         }
                       },
-                      "Property": "gross_merchandise_vnd"
+                      "Property": "gross_merchandise (bn)"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(ana_cash_reconciliation.gross_merchandise_vnd)",
+              "queryRef": "Sum(ana_cash_reconciliation.gross_merchandise (bn))",
               "nativeQueryRef": "Gross merchandise",
               "displayName": "Gross merchandise"
             },
@@ -80,13 +80,13 @@
                           "Entity": "ana_cash_reconciliation"
                         }
                       },
-                      "Property": "item_discount_vnd"
+                      "Property": "item_discount (bn)"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(ana_cash_reconciliation.item_discount_vnd)",
+              "queryRef": "Sum(ana_cash_reconciliation.item_discount (bn))",
               "nativeQueryRef": "Item discount",
               "displayName": "Item discount"
             },
@@ -100,13 +100,13 @@
                           "Entity": "ana_cash_reconciliation"
                         }
                       },
-                      "Property": "net_merchandise_vnd"
+                      "Property": "net_merchandise (bn)"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(ana_cash_reconciliation.net_merchandise_vnd)",
+              "queryRef": "Sum(ana_cash_reconciliation.net_merchandise (bn))",
               "nativeQueryRef": "Net merchandise",
               "displayName": "Net merchandise"
             },
@@ -120,13 +120,13 @@
                           "Entity": "ana_cash_reconciliation"
                         }
                       },
-                      "Property": "customer_due_vnd"
+                      "Property": "customer_due (bn)"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(ana_cash_reconciliation.customer_due_vnd)",
+              "queryRef": "Sum(ana_cash_reconciliation.customer_due (bn))",
               "nativeQueryRef": "Customer due",
               "displayName": "Customer due"
             },
@@ -140,13 +140,13 @@
                           "Entity": "ana_cash_reconciliation"
                         }
                       },
-                      "Property": "charge_success_vnd"
+                      "Property": "charge_success (bn)"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(ana_cash_reconciliation.charge_success_vnd)",
+              "queryRef": "Sum(ana_cash_reconciliation.charge_success (bn))",
               "nativeQueryRef": "Charged (success)",
               "displayName": "Charged (success)"
             },
@@ -160,13 +160,13 @@
                           "Entity": "ana_cash_reconciliation"
                         }
                       },
-                      "Property": "refund_cancelled_vnd"
+                      "Property": "refund_cancelled (bn)"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(ana_cash_reconciliation.refund_cancelled_vnd)",
+              "queryRef": "Sum(ana_cash_reconciliation.refund_cancelled (bn))",
               "nativeQueryRef": "Refund: cancelled",
               "displayName": "Refund: cancelled"
             },
@@ -180,13 +180,13 @@
                           "Entity": "ana_cash_reconciliation"
                         }
                       },
-                      "Property": "refund_partial_return_vnd"
+                      "Property": "refund_partial_return (bn)"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(ana_cash_reconciliation.refund_partial_return_vnd)",
+              "queryRef": "Sum(ana_cash_reconciliation.refund_partial_return (bn))",
               "nativeQueryRef": "Refund: return",
               "displayName": "Refund: return"
             },
@@ -200,13 +200,13 @@
                           "Entity": "ana_cash_reconciliation"
                         }
                       },
-                      "Property": "net_captured_vnd"
+                      "Property": "net_captured (bn)"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(ana_cash_reconciliation.net_captured_vnd)",
+              "queryRef": "Sum(ana_cash_reconciliation.net_captured (bn))",
               "nativeQueryRef": "Net captured",
               "displayName": "Net captured"
             },
@@ -220,13 +220,13 @@
                           "Entity": "ana_cash_reconciliation"
                         }
                       },
-                      "Property": "not_collected_vnd"
+                      "Property": "not_collected (bn)"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(ana_cash_reconciliation.not_collected_vnd)",
+              "queryRef": "Sum(ana_cash_reconciliation.not_collected (bn))",
               "nativeQueryRef": "Not collected",
               "displayName": "Not collected"
             }

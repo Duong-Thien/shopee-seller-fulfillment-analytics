@@ -63,4 +63,3 @@ relationship e5872f96-c6a4-5e14-b6bd-7a8abe7bf69b
 relationship 8a6b0569-809c-5fe5-8f4a-227adbba1c7e
 	fromColumn: ana_carrier_route_month.ordered_month
 	toColumn: dim_date.date_day
-
