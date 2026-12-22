@@ -1,11 +1,11 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "p03_fulfillment_sla",
   "position": {
     "x": 24,
-    "y": 404,
+    "y": 374,
     "z": 7000,
-    "height": 276,
+    "height": 306,
     "width": 608,
     "tabOrder": 7000
   },
@@ -28,6 +28,7 @@
               },
               "queryRef": "ana_sla_simulation.route_type",
               "nativeQueryRef": "Route type",
+              "active": true,
               "displayName": "Route type"
             }
           ]
@@ -51,8 +52,8 @@
                 }
               },
               "queryRef": "Avg(ana_sla_simulation.late_rate_current)",
-              "nativeQueryRef": "Current SLA (3d intra / 5d inter)",
-              "displayName": "Current SLA (3d intra / 5d inter)"
+              "nativeQueryRef": "Current promise (3d intra / 5d inter)",
+              "displayName": "Current promise (3d intra / 5d inter)"
             },
             {
               "field": {
@@ -64,63 +65,20 @@
                           "Entity": "ana_sla_simulation"
                         }
                       },
-                      "Property": "late_rate_if_sla_4d"
+                      "Property": "Proposed SLA late rate"
                     }
                   },
                   "Function": 1
                 }
               },
-              "queryRef": "Avg(ana_sla_simulation.late_rate_if_sla_4d)",
-              "nativeQueryRef": "If SLA = 4 days",
-              "displayName": "If SLA = 4 days"
-            },
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "ana_sla_simulation"
-                        }
-                      },
-                      "Property": "late_rate_if_sla_5d"
-                    }
-                  },
-                  "Function": 1
-                }
-              },
-              "queryRef": "Avg(ana_sla_simulation.late_rate_if_sla_5d)",
-              "nativeQueryRef": "If SLA = 5 days",
-              "displayName": "If SLA = 5 days"
+              "queryRef": "Avg(ana_sla_simulation.Proposed SLA late rate)",
+              "nativeQueryRef": "Proposed (intra-city 4d, inter-city unchanged)",
+              "displayName": "Proposed (intra-city 4d, inter-city unchanged)"
             }
           ]
         }
       }
     },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Same transit, different promise: intra-city 37.4% late now, 9.3% at a 4-day SLA (excl. Carrier_B → BD/CT)'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "valueAxis": [
         {
@@ -182,25 +140,7 @@
             }
           },
           "selector": {
-            "metadata": "Avg(ana_sla_simulation.late_rate_if_sla_4d)"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#B8C0C8'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Avg(ana_sla_simulation.late_rate_if_sla_5d)"
+            "metadata": "Avg(ana_sla_simulation.Proposed SLA late rate)"
           }
         }
       ],
@@ -224,6 +164,29 @@
           }
         }
       ]
-    }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Same transit, different promise: intra-city late rate drops from 37.5% to 9.6% at a 4-day promise (excl. Carrier_B → BD/CT)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
   }
 }

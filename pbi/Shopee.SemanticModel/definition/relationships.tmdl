@@ -47,3 +47,4 @@ relationship ab8270bf-29a7-5eb5-b114-386721a779c6
 	isActive: false
 	fromColumn: fct_payments.payment_date
 	toColumn: dim_date.date_day
+

@@ -27,8 +27,8 @@
                 }
               },
               "queryRef": "_Measures.Net Captured Cash",
-              "nativeQueryRef": "Net captured cash (VND)",
-              "displayName": "Net captured cash (VND)"
+              "nativeQueryRef": "Net cash (VND)",
+              "displayName": "Net cash (VND)"
             }
           ]
         }

@@ -3,9 +3,9 @@
   "name": "p05_campaign_cash_gap",
   "position": {
     "x": 648,
-    "y": 340,
+    "y": 330,
     "z": 8000,
-    "height": 150,
+    "height": 144,
     "width": 240,
     "tabOrder": 8000
   },

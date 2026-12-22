@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "ShopeeAnalytics",
+      "name": "ShopeeAnalytics.json",
       "reportVersionAtImport": {
         "visual": "2.6.0",
         "report": "3.1.0",

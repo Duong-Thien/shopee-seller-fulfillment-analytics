@@ -1,11 +1,11 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "p05_campaign_cash_late",
   "position": {
     "x": 648,
     "y": 88,
     "z": 6000,
-    "height": 236,
+    "height": 226,
     "width": 608,
     "tabOrder": 6000
   },
@@ -28,6 +28,7 @@
               },
               "queryRef": "ana_campaign_late.carrier",
               "nativeQueryRef": "Carrier",
+              "active": true,
               "displayName": "Carrier"
             }
           ]
@@ -72,29 +73,6 @@
         }
       }
     },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Within each carrier, campaign days are 2.3–2.8× later (excludes Carrier_B → Binh Duong/Can Tho from 01/04)'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "valueAxis": [
         {
@@ -226,6 +204,29 @@
           }
         }
       ]
-    }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Within each carrier, campaign days are 2.3–2.8× later (excludes Carrier_B → Binh Duong/Can Tho from 01/04)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
   }
 }

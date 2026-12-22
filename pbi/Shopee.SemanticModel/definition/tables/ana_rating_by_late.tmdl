@@ -46,9 +46,9 @@ table ana_rating_by_late
 
 	column response_rate
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: 2a52c4b3-5047-4285-a7b6-d17c45daa4bd
+		summarizeBy: none
 		sourceColumn: response_rate
 
 		annotation SummarizationSetBy = Automatic
@@ -57,9 +57,9 @@ table ana_rating_by_late
 
 	column avg_rating
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0
 		lineageTag: 6470e8a7-3d87-46f9-87fe-576048d74024
+		summarizeBy: none
 		sourceColumn: avg_rating
 
 		annotation SummarizationSetBy = Automatic
@@ -68,9 +68,9 @@ table ana_rating_by_late
 
 	column low_rating_share
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: 950934cf-457d-4f83-aa88-acd27cd68d2c
+		summarizeBy: none
 		sourceColumn: low_rating_share
 
 		annotation SummarizationSetBy = Automatic
@@ -79,9 +79,9 @@ table ana_rating_by_late
 
 	column five_star_share
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: 2d878044-9115-4c07-bb53-917601572563
+		summarizeBy: none
 		sourceColumn: five_star_share
 
 		annotation SummarizationSetBy = Automatic

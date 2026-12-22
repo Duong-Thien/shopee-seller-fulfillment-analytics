@@ -1,11 +1,11 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "p03_fulfillment_heatmap",
   "position": {
     "x": 648,
     "y": 88,
     "z": 6000,
-    "height": 300,
+    "height": 270,
     "width": 608,
     "tabOrder": 6000
   },
@@ -13,25 +13,6 @@
     "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Rows": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "ana_carrier_route_month"
-                    }
-                  },
-                  "Property": "origin_city"
-                }
-              },
-              "queryRef": "ana_carrier_route_month.origin_city",
-              "nativeQueryRef": "Origin",
-              "displayName": "Origin"
-            }
-          ]
-        },
         "Columns": {
           "projections": [
             {
@@ -47,7 +28,28 @@
               },
               "queryRef": "ana_carrier_route_month.delivery_city",
               "nativeQueryRef": "Destination",
+              "active": true,
               "displayName": "Destination"
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ana_carrier_route_month"
+                    }
+                  },
+                  "Property": "origin_city"
+                }
+              },
+              "queryRef": "ana_carrier_route_month.origin_city",
+              "nativeQueryRef": "Origin",
+              "active": true,
+              "displayName": "Origin"
             }
           ]
         },
@@ -72,29 +74,6 @@
         }
       }
     },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Hot spots: the intra-city diagonal and deliveries to Binh Duong / Can Tho'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "values": [
         {
@@ -237,6 +216,29 @@
           }
         }
       ]
-    }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Hot spots: the intra-city diagonal and deliveries to Binh Duong / Can Tho'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
   }
 }

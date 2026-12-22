@@ -20,7 +20,7 @@ table ana_cash_reconciliation
 
 	column gross_merchandise_vnd
 		dataType: int64
-		formatString: #,0
+		formatString: #,0,,
 		lineageTag: 124b8ab7-df61-41d5-817a-a0eb0dd3ce04
 		summarizeBy: sum
 		sourceColumn: gross_merchandise_vnd
@@ -29,7 +29,7 @@ table ana_cash_reconciliation
 
 	column item_discount_vnd
 		dataType: int64
-		formatString: #,0
+		formatString: #,0,,
 		lineageTag: 7562811f-8b11-4491-96aa-3b1333c42cd8
 		summarizeBy: sum
 		sourceColumn: item_discount_vnd
@@ -38,7 +38,7 @@ table ana_cash_reconciliation
 
 	column net_merchandise_vnd
 		dataType: int64
-		formatString: #,0
+		formatString: #,0,,
 		lineageTag: 1460a753-8ab8-46a1-a430-04307028c304
 		summarizeBy: sum
 		sourceColumn: net_merchandise_vnd
@@ -65,7 +65,7 @@ table ana_cash_reconciliation
 
 	column customer_due_vnd
 		dataType: int64
-		formatString: #,0
+		formatString: #,0,,
 		lineageTag: c53be0b5-dde8-4cdc-a156-762e4bcb59a1
 		summarizeBy: sum
 		sourceColumn: customer_due_vnd
@@ -74,7 +74,7 @@ table ana_cash_reconciliation
 
 	column charge_success_vnd
 		dataType: int64
-		formatString: #,0
+		formatString: #,0,,
 		lineageTag: 5ccfbfc8-02fd-4340-bd40-81ba3f6d6a32
 		summarizeBy: sum
 		sourceColumn: charge_success_vnd
@@ -83,7 +83,7 @@ table ana_cash_reconciliation
 
 	column refund_cancelled_vnd
 		dataType: int64
-		formatString: #,0
+		formatString: #,0,,
 		lineageTag: 0001850b-4d02-486a-b8cb-696add181491
 		summarizeBy: sum
 		sourceColumn: refund_cancelled_vnd
@@ -92,7 +92,7 @@ table ana_cash_reconciliation
 
 	column refund_partial_return_vnd
 		dataType: int64
-		formatString: #,0
+		formatString: #,0,,
 		lineageTag: e5e5f936-033e-42e4-9cfa-e42d8edaa566
 		summarizeBy: sum
 		sourceColumn: refund_partial_return_vnd
@@ -101,7 +101,7 @@ table ana_cash_reconciliation
 
 	column net_captured_vnd
 		dataType: int64
-		formatString: #,0
+		formatString: #,0,,
 		lineageTag: e7f17816-ecd7-4582-bc6a-9748033df184
 		summarizeBy: sum
 		sourceColumn: net_captured_vnd
@@ -110,7 +110,7 @@ table ana_cash_reconciliation
 
 	column not_collected_vnd
 		dataType: int64
-		formatString: #,0
+		formatString: #,0,,
 		lineageTag: 8f85676b-02ae-4426-8aed-c9c7dfbd3d3c
 		summarizeBy: sum
 		sourceColumn: not_collected_vnd

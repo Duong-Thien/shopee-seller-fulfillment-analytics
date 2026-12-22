@@ -1,6 +1,6 @@
 table dim_date
-	dataCategory: Time
 	lineageTag: 53bb9fc7-1d3e-44fa-9936-fc21892e8baf
+	dataCategory: Time
 
 	column date_day
 		dataType: dateTime
@@ -51,10 +51,10 @@ table dim_date
 
 	column month_label
 		dataType: string
-		sortByColumn: month_num
 		lineageTag: 3d1847ff-8d10-4065-89dc-dbe14818f132
 		summarizeBy: none
 		sourceColumn: month_label
+		sortByColumn: month_num
 
 		annotation SummarizationSetBy = Automatic
 
