@@ -1,0 +1,10 @@
+# Chuẩn hoá xuống dòng: lưu LF trong repo
+* text=auto eol=lf
+# CSV giữ nguyên từng byte (BOM, xuống dòng gốc)
+*.csv -text
+# File nhị phân
+*.jpg binary
+*.png binary
+*.pbix binary
+*.xlsx binary
+*.pdf binary
