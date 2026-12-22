@@ -50,13 +50,15 @@
 
 **Kết quả** (SQL: [`dbt/analyses/slicer_scenarios.sql`](../dbt/analyses/slicer_scenarios.sql); DAX: [`pbi/dax/slicer_scenarios.dax`](../pbi/dax/slicer_scenarios.dax), cùng filter context với slicer)
 
-| # | Tình huống | Late rate (cohort, bảng carrier) | Overdue backlog | Transit P90 (h) | Weekly late rate | Heatmap late rate | DAX = SQL |
+| # | Tình huống | Late rate (cohort, bảng carrier) | Overdue backlog | Transit P90 (h) | Weekly late rate | Heatmap late rate | DAX = SQL (23/12) |
 |---|---|---:|---:|---:|---:|---:|---|
-| S1 | Không chọn (reset) | 10,73% | 56 | 79,1 | 10,78% | 10,73% | _chờ chạy DAX_ |
-| S2 | Tháng 4 | 15,07% | 0 | 85,5 | 13,45% | 15,07% | _chờ chạy DAX_ |
-| S3 | Carrier_B | 22,25% | 48 | 138,6 | 22,90% | 22,25% | _chờ chạy DAX_ |
-| S4 | Tháng 3 × Carrier_B | 5,88% | 0 | 71,2 | 13,01% | 5,88% | _chờ chạy DAX_ |
-| S5 | Tháng 4–6 × Carrier_A + SPX (chọn nhiều) | 9,77% | 8 | 72,6 | 9,38% | 9,77% | _chờ chạy DAX_ |
+| S1 | Không chọn (reset) | 10,73% | 56 | 79,1 | 10,78% | 10,73% | ✅ |
+| S2 | Tháng 4 | 15,07% | 0 | 85,5 | 13,45% | 15,07% | ✅ |
+| S3 | Carrier_B | 22,25% | 48 | 138,6 | 22,90% | 22,25% | ✅ |
+| S4 | Tháng 3 × Carrier_B | 5,88% | 0 | 71,2 | 13,01% | 5,88% | ✅ |
+| S5 | Tháng 4–6 × Carrier_A + SPX (chọn nhiều) | 9,77% | 8 | 72,6 | 9,38% | 9,77% | ✅ |
+
+Mọi ô DAX = SQL, chênh lệch 0 (DAX chạy trên Desktop sau Refresh 23/12). Overdue backlog = 0 ở S2, S4: DAX trả BLANK, SQL trả 0 (không có dòng nào), ô KPI hiện trống chứ không hiện 0 giả (13.6). Reset: bỏ chọn cả hai slicer thì quay về S1.
 
 Đọc kết quả:
 - S4: weekly (13,0%) cao hơn cohort tháng (5,9%) vì tuần 30/03 chứa đơn đặt 01–05/04, sau điểm gãy của Carrier_B. Đây là quy ước gán tuần vào tháng, không phải lỗi. Tiêu đề chart weekly nêu rõ tuần 30/03.
