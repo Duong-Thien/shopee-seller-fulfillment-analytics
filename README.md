@@ -22,6 +22,8 @@ Late = delivered after `promised_at`; overall late rate **10.6%** (4,985 / 46,91
 
 **Prioritisation (10 sellers + 3 routes):** the 10 sellers and 3 routes ranked by avoidable late orders avoid 1,065 late orders (21%). The two changes above avoid 3,658 (73%); doing the 10 sellers as well brings the total to 4,236 (84%), with no double counting.
 
+**Reviewing this project?** Start with [`docs/HOW_TO_REVIEW.md`](docs/HOW_TO_REVIEW.md).
+
 ## Architecture
 
 ```mermaid
