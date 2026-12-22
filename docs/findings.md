@@ -53,13 +53,14 @@ Mỗi đơn trễ (5.041, gồm backlog) được gán vào **đúng 1 nhóm**, 
 **Đề xuất**: chuyển ngay đơn tới Binh Duong/Can Tho khỏi Carrier_B (sang SPX/Carrier_A, hai hãng đang trễ ~10% trên cùng tuyến). Mở incident với Carrier_B về hub BD/CT từ 01/04.
 **Cách đo**: late rate tuần theo carrier × tỉnh nhận. Mục tiêu: về dưới 12%, tức mức của hãng khác trên cùng tuyến, trong 2 tuần. Theo dõi transit P90 của Carrier_B tới BD/CT.
 
-### H3 — 18 seller (11% đơn delivered) xử lý chậm gấp 1,5–3 lần và trễ 26%, so với 8,7% của 132 seller còn lại
+### H3 — Từ 01/04, 18 seller (11% đơn delivered) xử lý chậm gấp ~4 lần (median ~13h → ~58h) và trễ 46–47%; trước đó họ như mọi seller khác
 **Bằng chứng** (`ana_seller_scorecard`)
-- Median thời gian xử lý (bàn giao − xác nhận) chia hai nhóm rõ ràng: 132 seller ở mức 11,9–14,2h; 18 seller ở mức **19,5–39,7h**. Không seller nào nằm trong khoảng 14,2–19,5h.
-- Late rate: **26,2%** vs **8,7%**. Đúng 18 seller này có cận dưới CI Wilson 95% của late rate cao hơn mức chung 10,6%; không có seller nào khác như vậy.
+- **Điểm gãy 01/04, cùng ngày cho cả 18 seller**: median xử lý (bàn giao − xác nhận) từng seller là 12,2–14,1h ở Jan–Mar và 56,7–60,0h từ 01/04 (theo ngày: 31/03 12,1h → 01/04 54,7h). 132 seller còn lại giữ 12,9–13,1h suốt kỳ.
+- Tính cả kỳ, median của 18 seller là 19,5–39,7h, còn 132 seller khác ở 11,9–14,2h. Khoảng trống 14,2–19,5h chỉ là hệ quả của việc gộp hai nửa kỳ, không phải hai nhóm seller khác nhau từ đầu.
+- Late rate cả kỳ: **26,2%** vs **8,7%**. Đúng 18 seller này có cận dưới CI Wilson 95% của late rate cao hơn mức chung 10,6%; không có seller nào khác như vậy.
 - Mọi seller đều có ≥ 269 đơn delivered nên đều đạt ngưỡng 200. Đây không phải nhiễu do mẫu nhỏ.
 - Nhóm (c) trong phân rã: **965 đơn trễ (19%)**.
-- **Trước/sau (bổ sung 23/12, `ana_seller_month`, `ana_seller_scorecard.late_rate_jan_mar/apr_jun`)**: 18 seller này **không chậm từ đầu kỳ**. Jan–Mar: median xử lý 13,2–13,5h/tháng, late rate 5,0–6,7%, ngang nhóm còn lại (12,9–13,1h; 5,4–5,9%). Từ tháng 4: median **~58h**, late rate **45,7–47,4%** (nhóm còn lại 11,0–12,0%, phần tăng chủ yếu do Carrier_B). Tức là có một điểm gãy ở 01/04 giống Carrier_B, nên khoảng trống 14,2–19,5h ở trên là do gộp hai nửa kỳ. Top 10 seller: 3–9% trễ ở Jan–Mar, 44–53% ở Apr–Jun. Câu cần hỏi seller: điều gì đổi từ tháng 4 (kho, nhân sự, quy trình)?
+- **Trước/sau (bổ sung 23/12, `ana_seller_month`, `ana_seller_scorecard.late_rate_jan_mar/apr_jun`)**: 18 seller này **không chậm từ đầu kỳ**. Jan–Mar: median xử lý 13,2–13,5h/tháng, late rate 5,0–6,7%, ngang nhóm còn lại (12,9–13,1h; 5,4–5,9%). Từ tháng 4: median **~58h**, late rate **45,7–47,4%** (nhóm còn lại 11,0–12,0%, phần tăng chủ yếu do Carrier_B). Điểm gãy trùng ngày với Carrier_B (01/04). Top 10 seller: 3–9% trễ ở Jan–Mar, 44–53% ở Apr–Jun. Câu cần hỏi seller: điều gì đổi từ tháng 4 (kho, nhân sự, quy trình)?
 - **Tier và fulfillment model không giải thích trễ**: mall 10,7% · preferred 10,8% · standard 10,5%; inhouse 10,6% = partner warehouse 10,6%. Các ô tier × fulfillment lệch 8,9–12,4% theo tỷ lệ seller chậm trong ô; bỏ 18 seller chậm thì mọi ô còn 8,3–9,6%.
 
 **Đề xuất**: xem câu 9.

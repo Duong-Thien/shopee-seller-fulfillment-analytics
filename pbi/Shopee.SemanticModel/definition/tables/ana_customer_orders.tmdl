@@ -11,10 +11,10 @@ table ana_customer_orders
 
 	column orders_per_customer
 		dataType: string
+		sortByColumn: orders_bucket_sort
 		lineageTag: b7fa57b1-6450-5d57-a910-69846bca3118
 		summarizeBy: none
 		sourceColumn: orders_per_customer
-		sortByColumn: orders_bucket_sort
 
 		annotation SummarizationSetBy = Automatic
 
@@ -29,9 +29,9 @@ table ana_customer_orders
 
 	column share_customers
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: 61cfb70e-2148-5314-a807-10e22afadf27
-		summarizeBy: none
 		sourceColumn: share_customers
 
 		annotation SummarizationSetBy = Automatic
@@ -47,9 +47,9 @@ table ana_customer_orders
 
 	column share_orders
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: f47be723-e467-582c-a859-482a67df68c6
-		summarizeBy: none
 		sourceColumn: share_orders
 
 		annotation SummarizationSetBy = Automatic

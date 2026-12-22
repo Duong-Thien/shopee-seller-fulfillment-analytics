@@ -88,9 +88,9 @@ table ana_monthly_trend
 
 	column cancellation_rate
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: c8554f84-8b9c-40a2-a8ce-8eaca2f31549
-		summarizeBy: none
 		sourceColumn: cancellation_rate
 
 		annotation SummarizationSetBy = Automatic

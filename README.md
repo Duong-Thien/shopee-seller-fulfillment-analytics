@@ -16,7 +16,7 @@ Late = delivered after `promised_at`; overall late rate **10.6%** (4,985 / 46,91
 
 1. **Intra-city SLA:** 62% of late orders are intra-city, while intra- and inter-city transit are the same (median ~50h). The intra-city promise is 3 days vs 5 for inter-city. In simulation, moving the intra-city SLA to 4 days would remove 2,123 late orders (late rate 10.6% → 6.1%). Trade-off: a longer promise may lower conversion, which this data cannot measure.
 2. **Carrier_B broke on 1 April:** orders to Binh Duong and Can Tho went from 6–7% late to **93%** late (median transit 49h → 145h). Other carriers on the same routes stayed around 10%.
-3. **18 slow sellers** (11% of delivered orders) take 19.5–39.7h to hand over vs ≤ 14.2h for everyone else, with a 26% late rate vs 8.7%. They are the only sellers whose Wilson 95% CI is above the overall rate.
+3. **18 sellers slowed down on 1 April:** their median hand-over time went from ~13h (same as everyone else) to ~58h, and their late rate from 5–7% to 46–47%. Over the period they are 11% of delivered orders, 26% late vs 8.7%, and the only sellers whose Wilson 95% CI is above the overall rate.
 4. **Campaign days** bring 2.9× more orders per day and 2.6× more late deliveries within the same month, carrier and route type, because transit adds about 24h. Seller processing does not slow down.
 5. **Late deliveries rate 2.9★ vs 4.4★** (1–2★ share 27.5% vs 0.15%). This is an observed association, not causal.
 

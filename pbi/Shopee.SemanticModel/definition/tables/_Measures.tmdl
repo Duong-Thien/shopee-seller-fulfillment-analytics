@@ -205,17 +205,17 @@ table _Measures
 		displayFolder: 5. Analysis
 		lineageTag: e370f144-be6f-5d98-b34b-4493f705ccec
 
-	/// Late / delivered, campaign vs normal days, excl. Carrier_B to BD/CT from 01/04.
-	measure 'Campaign Late Rate' = DIVIDE ( SUM ( ana_campaign_late[n_late] ), SUM ( ana_campaign_late[n_delivered] ) )
-		formatString: 0.0%
-		displayFolder: 5. Analysis
-		lineageTag: 63b67d52-2874-546d-8ea9-95c5ccf27721
-
 	/// Late / delivered orders by seller tier, fulfillment model or month (ana_seller_month, order cohort).
 	measure 'Seller Late Rate' = DIVIDE ( SUM ( ana_seller_month[n_late] ), SUM ( ana_seller_month[n_delivered] ) )
 		formatString: 0.0%
 		displayFolder: 5. Analysis
 		lineageTag: e5e97232-6e90-5172-827c-62f9a55f4a34
+
+	/// Late / delivered, campaign vs normal days, excl. Carrier_B to BD/CT from 01/04.
+	measure 'Campaign Late Rate' = DIVIDE ( SUM ( ana_campaign_late[n_late] ), SUM ( ana_campaign_late[n_delivered] ) )
+		formatString: 0.0%
+		displayFolder: 5. Analysis
+		lineageTag: 63b67d52-2874-546d-8ea9-95c5ccf27721
 
 	column _
 		dataType: int64
@@ -233,4 +233,3 @@ table _Measures
 		source = ROW ( "_", 0 )
 
 	annotation PBI_Id = 0
-

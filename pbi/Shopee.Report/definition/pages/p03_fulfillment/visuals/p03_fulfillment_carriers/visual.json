@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "p03_fulfillment_carriers",
   "position": {
-    "x": 648,
+    "x": 440,
     "y": 400,
     "z": 11000,
-    "height": 136,
-    "width": 608,
+    "height": 280,
+    "width": 400,
     "tabOrder": 11000
   },
   "visual": {
@@ -83,21 +83,6 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Processing P50 (h)"
-                }
-              },
-              "queryRef": "_Measures.Processing P50 (h)",
-              "nativeQueryRef": "Processing P50 (h)",
-              "displayName": "Processing P50 (h)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
                   "Property": "Processing P90 (h)"
                 }
               },
@@ -139,6 +124,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Carrier_B: transit P90 139h vs ~73h, 48 of 56 overdue orders'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -187,7 +179,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "86D"
+                  "Value": "80D"
                 }
               }
             }
@@ -201,7 +193,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "66D"
+                  "Value": "58D"
                 }
               }
             }
@@ -215,7 +207,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "74D"
+                  "Value": "58D"
                 }
               }
             }
@@ -229,7 +221,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "74D"
+                  "Value": "58D"
                 }
               }
             }
@@ -243,21 +235,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "84D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Processing P50 (h)"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "84D"
+                  "Value": "66D"
                 }
               }
             }
@@ -271,7 +249,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "80D"
+                  "Value": "62D"
                 }
               }
             }

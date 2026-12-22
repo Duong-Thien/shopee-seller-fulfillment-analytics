@@ -310,7 +310,7 @@ GLOSSARY = [
     ("Cash", "Net Captured Cash", "SUM charge success - SUM refund success.", "By payment date; failed/pending excluded. Not profit."),
     ("Cash", "Shipping Funding Gap", "SUM shipping_cost - (shipping_fee - shipping_subsidy).", "Handed-over shipments only. Shipping only; not company profit."),
     ("Analysis", "Late root cause", "Each late order (incl. overdue backlog) gets exactly one group, in priority: (a) Carrier_B to Binh Duong/Can Tho from 01/04, (b) intra-city and on time if SLA = 4 days, (c) one of 18 slow sellers and processing > overall P90, (d) campaign day, (e) other.", "5,041 late orders."),
-    ("Analysis", "Slow seller", "Seller with median processing >= 18h (natural gap between 14.2h and 19.5h). 18 sellers.", "All sellers have >= 269 delivered orders (threshold 200)."),
+    ("Analysis", "Slow seller", "Seller with whole-period median processing >= 18h. 18 sellers: ~13h in Jan–Mar like everyone else, ~58h from 1 Apr.", "All sellers have >= 269 delivered orders (threshold 200)."),
     ("Analysis", "Seller-avoidable late", "Late order that would be on time if the seller processed in the overall median (13.5h).", "Used to rank sellers."),
     ("Analysis", "Carrier-avoidable late", "Late order that would be on time if transit did not exceed normal-operations P90 (Jan–Mar, normal days: 65h).", "Used to rank routes."),
     ("Analysis", "Wilson 95% CI", "Confidence interval for a late rate; a seller is flagged only if the lower bound exceeds the overall rate.", "Seller scorecard."),
@@ -354,7 +354,7 @@ ACTIONS = [
      "A/B test a 4-day intra-city promise in 1–2 cities",
      "Commercial + Operations", "37.5% intra-city late; 10.6% overall", "Intra-city late rate, 4–6 weeks",
      "Conversion and orders per day in test cities"),
-    ("3", "10 slow sellers: 564 seller-avoidable late orders, processing P50 21–40h",
+    ("3", "10 slow sellers: 564 seller-avoidable late orders; hand-over median ~13h → ~58h from 1 Apr",
      "Hand-over target ≤ 24h; coach, then apply seller penalty policy",
      "Seller Management", "Processing P90 ~70h", "Processing P90 < 21h, 6 weeks",
      "Cancellation rate of the same sellers"),
@@ -717,7 +717,8 @@ class Page:
         if sort:
             q["sortDefinition"] = {"sort": [{"field": f, "direction": d} for f, d in sort], "isDefaultSort": False}
         vis = {"visualType": vtype, "query": q,
-               "visualContainerObjects": {"title": [{"properties": {"show": lit(True), "text": lit(title)}}]},
+               "visualContainerObjects": {"title": [{"properties": {"show": lit(True), "text": lit(title),
+                                                                    "titleWrap": lit(True)}}]},
                "drillFilterOtherVisuals": True}
         if objects:
             vis["objects"] = objects
@@ -731,9 +732,9 @@ class Page:
             "objects": {"data": [{"properties": {"mode": lit("Dropdown")}}],
                         "selection": [{"properties": {"selectAllCheckboxEnabled": lit(True),
                                                       "singleSelect": lit(False)}}],
-                        "header": [{"properties": {"show": lit(True), "fontSize": lit(9), "fontColor": solid(MUTED),
+                        "header": [{"properties": {"show": lit(True), "textSize": lit(9), "fontColor": solid(MUTED),
                                                    "text": lit(label)}}],
-                        "items": [{"properties": {"fontSize": lit(9)}}]},
+                        "items": [{"properties": {"textSize": lit(9)}}]},
             "drillFilterOtherVisuals": True}, filters)
 
     def link(self, vid, x, y, w, h, label: str, target: str, size: int = 12, color: str = PRIMARY,
@@ -936,37 +937,37 @@ def page_fulfillment() -> Page:
                      "subTotals": [{"properties": {"rowSubtotals": lit(False), "columnSubtotals": lit(False)}}]})
     r2 = t1 + h1 + GAP
     h2 = BOTTOM - r2
+    w3 = (FULL_W - 2 * GAP) // 3
+    xs = [X1 + i * (w3 + GAP) for i in range(3)]
     sla_colors = {qref(A("ana_sla_simulation", "late_rate_current", 1)): ISSUE,
                   qref(A("ana_sla_simulation", "Proposed SLA late rate", 1)): PRIMARY}
-    p.chart("sla", X1, r2, COL_W, h2, "clusteredColumnChart",
+    p.chart("sla", xs[0], r2, w3, h2, "clusteredColumnChart",
             {"Category": [proj(C("ana_sla_simulation", "route_type"), "Route type")],
              "Y": [proj(A("ana_sla_simulation", "late_rate_current", 1), "Current promise (3d intra / 5d inter)"),
-                   proj(A("ana_sla_simulation", "Proposed SLA late rate", 1), "Proposed (intra-city 4d, inter-city unchanged)")]},
-            "Same transit, different promise: intra-city late rate drops from 37.5% to 9.6% at a 4-day promise (excl. Carrier_B → BD/CT)",
+                   proj(A("ana_sla_simulation", "Proposed SLA late rate", 1), "Proposed (intra-city 4d)")]},
+            "Same transit, different promise: intra-city late 37.5% → 9.6% with a 4-day promise (excl. Carrier_B → BD/CT)",
             objects={**NO_AXIS_TITLES, "dataPoint": color_measures(sla_colors),
                      "labels": [{"properties": {"show": lit(True), "fontSize": lit(9)}}]})
-    ht = 136
-    p.chart("carriers", X2, r2, COL_W, ht, "tableEx",
-            {"Values": [proj(C("dim_carrier", "carrier_name"), "Carrier"),
-                        proj(M("Late Rate (order cohort)"), "Late rate"),
-                        proj(M("Transit P50 (h)"), "Transit P50 (h)"),
-                        proj(M("Transit P90 (h)"), "Transit P90 (h)"),
-                        proj(M("Processing P50 (h)"), "Processing P50 (h)"),
-                        proj(M("Processing P90 (h)"), "Processing P90 (h)"),
-                        proj(M("Overdue Backlog"), "Overdue backlog")]},
+    car_cols = [(C("dim_carrier", "carrier_name"), "Carrier", 80), (M("Late Rate (order cohort)"), "Late rate", 58),
+                (M("Transit P50 (h)"), "Transit P50 (h)", 58), (M("Transit P90 (h)"), "Transit P90 (h)", 58),
+                (M("Processing P90 (h)"), "Processing P90 (h)", 66), (M("Overdue Backlog"), "Overdue backlog", 62)]
+    p.chart("carriers", xs[1], r2, w3, h2, "tableEx", {"Values": [proj(f, l) for f, l, _ in car_cols]},
             "Carrier_B: transit P90 139h vs ~73h, 48 of 56 overdue orders",
             objects={"values": [{"properties": {"fontSize": lit(9)}}],
                      "columnHeaders": [{"properties": {"fontSize": lit(9), "wordWrap": lit(True)}}],
-                     "columnWidth": [{"properties": {"value": lit(86)}, "selector": {"metadata": "dim_carrier.carrier_name"}}, {"properties": {"value": lit(66)}, "selector": {"metadata": "_Measures.Late Rate (order cohort)"}}, {"properties": {"value": lit(74)}, "selector": {"metadata": "_Measures.Transit P50 (h)"}}, {"properties": {"value": lit(74)}, "selector": {"metadata": "_Measures.Transit P90 (h)"}}, {"properties": {"value": lit(84)}, "selector": {"metadata": "_Measures.Processing P50 (h)"}}, {"properties": {"value": lit(84)}, "selector": {"metadata": "_Measures.Processing P90 (h)"}}, {"properties": {"value": lit(80)}, "selector": {"metadata": "_Measures.Overdue Backlog"}}]})
-    p.chart("routes", X2, r2 + ht + 12, COL_W, h2 - ht - 12, "tableEx",
-            {"Values": [proj(C("ana_route_scorecard", "route"), "Route"),
-                        proj(C("ana_route_scorecard", "late_rate"), "Late rate"),
-                        proj(A("ana_route_scorecard", "n_carrier_avoidable"), "Carrier-avoidable late"),
-                        proj(C("ana_route_scorecard", "top_avoidable_carrier"), "Main carrier")]},
-            "Top 3 routes by carrier-avoidable late orders: all Carrier_B into BD/CT",
+                     "columnWidth": [{"properties": {"value": lit(w)}, "selector": {"metadata": qref(f)}}
+                                     for f, _, w in car_cols]})
+    rt_cols = [(C("ana_route_scorecard", "route"), "Route", 150), (C("ana_route_scorecard", "late_rate"), "Late rate", 58),
+               (A("ana_route_scorecard", "n_carrier_avoidable"), "Carrier-avoidable late", 80),
+               (C("ana_route_scorecard", "top_avoidable_carrier"), "Main carrier", 92)]
+    p.chart("routes", xs[2], r2, w3, h2, "tableEx", {"Values": [proj(f, l) for f, l, _ in rt_cols]},
+            "Top 3 routes by carrier-avoidable late orders: all Carrier_B into BD/CT (whole period)",
             sort=[(A("ana_route_scorecard", "n_carrier_avoidable"), "Descending")],
             filters=in_filter("sel", "ana_route_scorecard", "is_selected", ["true"]),
-            objects={**NO_TOTALS, "values": [{"properties": {"fontSize": lit(9)}}]})
+            objects={**NO_TOTALS, "values": [{"properties": {"fontSize": lit(9)}}],
+                     "columnHeaders": [{"properties": {"fontSize": lit(9), "wordWrap": lit(True)}}],
+                     "columnWidth": [{"properties": {"value": lit(w)}, "selector": {"metadata": qref(f)}}
+                                     for f, _, w in rt_cols]})
     return p
 
 
@@ -986,7 +987,7 @@ def page_seller() -> Page:
              "Series": [proj(C("ana_seller_scorecard", "Seller Group"), "Seller group")],
              "X": [proj(A("ana_seller_scorecard", "processing_p50_h", 1), "Processing P50 (h)")],
              "Y": [proj(A("ana_seller_scorecard", "late_rate", 1), "Late rate")]},
-            "Processing splits sellers in two: ≤ 14.2h vs ≥ 19.5h (18 sellers went from ~13h to ~58h median in April)",
+            "18 sellers went from ~13h to ~58h median processing on 1 Apr; whole-period medians 19.5–39.7h",
             objects={"dataPoint": color_by("ana_seller_scorecard", "Seller Group", SELLER_COLORS)})
     r2 = TOP + h1 + GAP
     wt = 820
@@ -1006,7 +1007,7 @@ def page_seller() -> Page:
                      "columnWidth": [{"properties": {"value": lit(w)}, "selector": {"metadata": pr["queryRef"]}}
                                      for (_, _, w, _), pr in zip(top_cols, top_proj)]})
     xm, wm = X1 + wt + GAP, FULL_W - wt - GAP
-    hm = 200
+    hm = 176
     p.chart("tier", xm, r2, wm, hm, "pivotTable",
             {"Rows": [proj(C("ana_seller_month", "seller_tier"), "Seller tier")],
              "Columns": [proj(C("ana_seller_month", "fulfillment_model"), "Fulfillment")],
@@ -1017,8 +1018,8 @@ def page_seller() -> Page:
                      "rowHeaders": [{"properties": {"fontSize": lit(9)}}]})
     p.text("tier_note", xm, r2 + hm + GAP, wm, BOTTOM - r2 - hm - GAP, [
         [run("Why cells differ", 10, bold=True)],
-        [run("Cell gaps (8.9–12.4%) follow the share of the 18 slow sellers in each cell. Without them every cell is "
-             "8.3–9.6%. Late rate = late / delivered orders, by order month.", 9, MUTED)]], boxed=True)
+        [run("Gaps between cells (8.9–12.4%) follow the share of the 18 slow sellers. Without them every cell is "
+             "8.3–9.6%.", 9, MUTED)]], boxed=True)
     return p
 
 
@@ -1084,7 +1085,7 @@ def page_commercial() -> Page:
     p = Page("p055_commercial", "Commercial & customer")
     p.chrome("Commercial & customer",
              "Category mix, campaign promotion and customers. GMV and cash are not platform revenue: there is no commission data.")
-    h1 = 236
+    h1 = 262
     cat_cols = [(C("ana_category_mix", "category"), "Category", 96), (A("ana_category_mix", "n_orders"), "Orders", 70),
                 (C("ana_category_mix", "share_item_gmv"), "Share of GMV", 84),
                 (C("ana_category_mix", "late_rate"), "Late rate", 70),
@@ -1100,7 +1101,7 @@ def page_commercial() -> Page:
     promo_cols = [(C("ana_campaign_promo", "campaign"), "Campaign", 130),
                   (C("ana_campaign_promo", "orders_per_day"), "Orders per day", 70),
                   (C("ana_campaign_promo", "discount_rate"), "Item discount", 70),
-                  (C("ana_campaign_promo", "subsidy_per_order_vnd"), "Shipping subsidy per order (VND)", 96),
+                  (C("ana_campaign_promo", "subsidy_per_order_vnd"), "Subsidy per order (VND)", 96),
                   (C("ana_campaign_promo", "subsidy_share_of_fee"), "Subsidy / shipping fee", 80),
                   (C("ana_campaign_promo", "cancellation_rate"), "Cancellation", 76)]
     p.chart("promo", X2, TOP, COL_W, h1, "tableEx", {"Values": [proj(f, l) for f, l, _ in promo_cols]},

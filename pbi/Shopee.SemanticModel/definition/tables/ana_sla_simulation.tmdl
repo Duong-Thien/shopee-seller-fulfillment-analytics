@@ -30,9 +30,9 @@ table ana_sla_simulation
 
 	column late_rate_current
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: 8abc1875-2fbc-475e-9d0c-c8d4643608e5
-		summarizeBy: none
 		sourceColumn: late_rate_current
 
 		annotation SummarizationSetBy = Automatic
@@ -41,9 +41,9 @@ table ana_sla_simulation
 
 	column transit_p50_h
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0
 		lineageTag: 1666626f-9245-44f0-96f0-0614c58130f4
-		summarizeBy: none
 		sourceColumn: transit_p50_h
 
 		annotation SummarizationSetBy = Automatic
@@ -52,9 +52,9 @@ table ana_sla_simulation
 
 	column transit_p90_h
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0
 		lineageTag: 2d566bd1-49e8-41e3-9045-9dd8838aecf2
-		summarizeBy: none
 		sourceColumn: transit_p90_h
 
 		annotation SummarizationSetBy = Automatic
@@ -63,9 +63,9 @@ table ana_sla_simulation
 
 	column processing_p50_h
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0
 		lineageTag: 3f997fd1-a1c3-4d77-a145-83d2cd1ae7ba
-		summarizeBy: none
 		sourceColumn: processing_p50_h
 
 		annotation SummarizationSetBy = Automatic
@@ -74,9 +74,9 @@ table ana_sla_simulation
 
 	column lead_time_p50_h
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0
 		lineageTag: bd9589b5-6ed8-46d7-b0c1-1e989ea20d4e
-		summarizeBy: none
 		sourceColumn: lead_time_p50_h
 
 		annotation SummarizationSetBy = Automatic
@@ -85,9 +85,9 @@ table ana_sla_simulation
 
 	column lead_time_p90_h
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0
 		lineageTag: 85ef8087-8aa5-467e-9a29-1cae88a30c14
-		summarizeBy: none
 		sourceColumn: lead_time_p90_h
 
 		annotation SummarizationSetBy = Automatic
@@ -96,9 +96,9 @@ table ana_sla_simulation
 
 	column late_rate_if_sla_3d
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: 1a375631-c784-4ba1-9848-3f3747fbcf81
-		summarizeBy: none
 		sourceColumn: late_rate_if_sla_3d
 
 		annotation SummarizationSetBy = Automatic
@@ -107,9 +107,9 @@ table ana_sla_simulation
 
 	column late_rate_if_sla_4d
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: 202b2f84-89b2-413d-b20c-67f6f419f6e7
-		summarizeBy: none
 		sourceColumn: late_rate_if_sla_4d
 
 		annotation SummarizationSetBy = Automatic
@@ -118,9 +118,9 @@ table ana_sla_simulation
 
 	column late_rate_if_sla_5d
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: ff47507a-8105-4c03-91d9-d23c6bedcc84
-		summarizeBy: none
 		sourceColumn: late_rate_if_sla_5d
 
 		annotation SummarizationSetBy = Automatic
@@ -129,9 +129,9 @@ table ana_sla_simulation
 
 	column 'Proposed SLA late rate' = IF ( ana_sla_simulation[route_type] = "Intra-city", ana_sla_simulation[late_rate_if_sla_4d], ana_sla_simulation[late_rate_current] )
 		dataType: double
+		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: e11f208d-01df-5b13-8b21-f847bbb644e5
-		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
 

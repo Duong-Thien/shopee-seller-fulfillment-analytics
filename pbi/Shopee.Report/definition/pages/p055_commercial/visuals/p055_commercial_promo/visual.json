@@ -1,11 +1,11 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
   "name": "p055_commercial_promo",
   "position": {
     "x": 648,
     "y": 88,
     "z": 6000,
-    "height": 236,
+    "height": 262,
     "width": 608,
     "tabOrder": 6000
   },
@@ -72,8 +72,8 @@
                 }
               },
               "queryRef": "ana_campaign_promo.subsidy_per_order_vnd",
-              "nativeQueryRef": "Shipping subsidy per order (VND)",
-              "displayName": "Shipping subsidy per order (VND)"
+              "nativeQueryRef": "Subsidy per order (VND)",
+              "displayName": "Subsidy per order (VND)"
             },
             {
               "field": {
@@ -123,9 +123,40 @@
             },
             "direction": "Ascending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Every campaign: 8% discount and ~19.7k VND shipping subsidy per order (66% of the fee); normal days 1.5%, none'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
     "objects": {
       "total": [
         {
@@ -259,29 +290,6 @@
           }
         }
       ]
-    },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Every campaign: 8% discount and ~19.7k VND shipping subsidy per order (66% of the fee); normal days 1.5%, none'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

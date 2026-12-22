@@ -251,6 +251,13 @@
                   "Value": "'Net captured cash 168.8bn = 176.0bn charged − 7.2bn refunded (million VND)'"
                 }
               }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }
