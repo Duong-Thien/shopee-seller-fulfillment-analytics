@@ -7,7 +7,8 @@ Script làm:
   Semantic model (pbi/Shopee.SemanticModel/definition)
     1. Tắt Auto date/time; xóa LocalDateTable_* / DateTableTemplate_* và mọi variation trỏ tới chúng.
     2. Viết lại relationships.tmdl: star một chiều dim → fact. dim_date active với ordered_date,
-       inactive với delivered_date / payment_date (dùng USERELATIONSHIP trong measure). ana_* không nối.
+       inactive với delivered_date / payment_date (dùng USERELATIONSHIP trong measure). ana_* không nối,
+       trừ ana_carrier_weekly / ana_carrier_route_month → dim_carrier, dim_date (cho slicer trang Fulfillment).
     3. Đánh dấu dim_date là date table (dataCategory: Time, date_day isKey).
     4. Bảng _Measures (14 KPI của brief + measure phân tích, có display folder + format string).
     5. Bảng Glossary (DATATABLE) cho trang Glossary; cột tính "Day Type"/"Seller Group" cho nhãn dễ đọc.
@@ -84,6 +85,11 @@ RELATIONSHIPS = [
     ("fct_payments.seller_id", "dim_seller.seller_id", True),
     ("fct_payments.customer_id", "dim_customer.customer_id", True),
     ("fct_payments.payment_date", "dim_date.date_day", False),
+    # bảng phân tích có grain carrier × thời gian: nối dim để slicer Tháng/Carrier trang Fulfillment lọc đúng
+    ("ana_carrier_weekly.carrier", "dim_carrier.carrier", True),
+    ("ana_carrier_weekly.order_week", "dim_date.date_day", True),
+    ("ana_carrier_route_month.carrier", "dim_carrier.carrier", True),
+    ("ana_carrier_route_month.ordered_month", "dim_date.date_day", True),
 ]
 
 
@@ -717,6 +723,19 @@ class Page:
             vis["objects"] = objects
         self.add(vid, x, y, w, h, vis, filters)
 
+    def slicer(self, vid, x, y, w, h, field: dict, label: str, filters: dict | None = None):
+        """Slicer dạng dropdown, chọn nhiều, áp cho cả trang (mặc định của slicer)."""
+        self.add(vid, x, y, w, h, {
+            "visualType": "slicer",
+            "query": {"queryState": {"Values": {"projections": [proj(field, label)]}}},
+            "objects": {"data": [{"properties": {"mode": lit("Dropdown")}}],
+                        "selection": [{"properties": {"selectAllCheckboxEnabled": lit(True),
+                                                      "singleSelect": lit(False)}}],
+                        "header": [{"properties": {"show": lit(True), "fontSize": lit(9), "fontColor": solid(MUTED),
+                                                   "text": lit(label)}}],
+                        "items": [{"properties": {"fontSize": lit(9)}}]},
+            "drillFilterOtherVisuals": True}, filters)
+
     def link(self, vid, x, y, w, h, label: str, target: str, size: int = 12, color: str = PRIMARY,
              align: str = "left"):
         """Nút điều hướng dạng link chữ: không nền, không viền."""
@@ -879,8 +898,17 @@ def page_fulfillment() -> Page:
     p = Page("p03_fulfillment", "Fulfillment")
     p.chrome("Fulfillment",
              "Late rate by order week and by route counts overdue backlog (in transit past its promise at snapshot) as late.")
-    h1 = 270
-    p.chart("weekly", X1, TOP, COL_W, h1, "lineChart",
+    # slicer áp cả trang: lọc weekly, heatmap, bảng carrier; không lọc SLA và top routes (số cả kỳ)
+    hs = 48
+    p.slicer("sl_month", X1, TOP, 200, hs, C("dim_date", "month_label"), "Order month",
+             filters=in_filter("inperiod", "dim_date", "is_in_period", ["true"]))
+    p.slicer("sl_carrier", X1 + 200 + GAP, TOP, 200, hs, C("dim_carrier", "carrier_name"), "Carrier")
+    p.text("sl_note", X1 + 2 * (200 + GAP), TOP + 6, FULL_W - 2 * (200 + GAP), hs - 6, [
+        [run("Slicers filter the weekly trend, the heatmap and the carrier table (order month, late incl. overdue backlog). "
+             "The SLA scenario and the top routes are whole-period results and do not change.", 9, MUTED)]])
+    t1 = TOP + hs + 12
+    h1 = 236
+    p.chart("weekly", X1, t1, COL_W, h1, "lineChart",
             {"Category": [proj(C("ana_carrier_weekly", "order_week"), "Order week")],
              "Series": [proj(C("ana_carrier_weekly", "carrier"), "Carrier")],
              "Y": [proj(M("Weekly Late Rate"), "Late rate")]},
@@ -892,7 +920,7 @@ def page_fulfillment() -> Page:
         "min": {"color": {"Literal": {"Value": "'#FFFFFF'"}}},
         "max": {"color": {"Literal": {"Value": f"'{ISSUE}'"}}},
         "nullColoringStrategy": {"strategy": {"Literal": {"Value": "'asZero'"}}}}}}}
-    p.chart("heatmap", X2, TOP, COL_W, h1, "pivotTable",
+    p.chart("heatmap", X2, t1, COL_W, h1, "pivotTable",
             {"Rows": [proj(C("ana_carrier_route_month", "origin_city"), "Origin")],
              "Columns": [proj(C("ana_carrier_route_month", "delivery_city"), "Destination")],
              "Values": [proj(M("Route Late Rate"), "Late rate")]},
@@ -906,7 +934,7 @@ def page_fulfillment() -> Page:
                      "columnWidth": [{"properties": {"value": lit(76)},
                                       "selector": {"metadata": "_Measures.Route Late Rate"}}],
                      "subTotals": [{"properties": {"rowSubtotals": lit(False), "columnSubtotals": lit(False)}}]})
-    r2 = TOP + h1 + GAP
+    r2 = t1 + h1 + GAP
     h2 = BOTTOM - r2
     sla_colors = {qref(A("ana_sla_simulation", "late_rate_current", 1)): ISSUE,
                   qref(A("ana_sla_simulation", "Proposed SLA late rate", 1)): PRIMARY}
@@ -917,10 +945,10 @@ def page_fulfillment() -> Page:
             "Same transit, different promise: intra-city late rate drops from 37.5% to 9.6% at a 4-day promise (excl. Carrier_B → BD/CT)",
             objects={**NO_AXIS_TITLES, "dataPoint": color_measures(sla_colors),
                      "labels": [{"properties": {"show": lit(True), "fontSize": lit(9)}}]})
-    ht = 160
+    ht = 136
     p.chart("carriers", X2, r2, COL_W, ht, "tableEx",
             {"Values": [proj(C("dim_carrier", "carrier_name"), "Carrier"),
-                        proj(M("Late Delivery Rate"), "Late rate"),
+                        proj(M("Late Rate (order cohort)"), "Late rate"),
                         proj(M("Transit P50 (h)"), "Transit P50 (h)"),
                         proj(M("Transit P90 (h)"), "Transit P90 (h)"),
                         proj(M("Processing P50 (h)"), "Processing P50 (h)"),
@@ -929,8 +957,8 @@ def page_fulfillment() -> Page:
             "Carrier_B: transit P90 139h vs ~73h, 48 of 56 overdue orders",
             objects={"values": [{"properties": {"fontSize": lit(9)}}],
                      "columnHeaders": [{"properties": {"fontSize": lit(9), "wordWrap": lit(True)}}],
-                     "columnWidth": [{"properties": {"value": lit(86)}, "selector": {"metadata": "dim_carrier.carrier_name"}}, {"properties": {"value": lit(66)}, "selector": {"metadata": "_Measures.Late Delivery Rate"}}, {"properties": {"value": lit(74)}, "selector": {"metadata": "_Measures.Transit P50 (h)"}}, {"properties": {"value": lit(74)}, "selector": {"metadata": "_Measures.Transit P90 (h)"}}, {"properties": {"value": lit(84)}, "selector": {"metadata": "_Measures.Processing P50 (h)"}}, {"properties": {"value": lit(84)}, "selector": {"metadata": "_Measures.Processing P90 (h)"}}, {"properties": {"value": lit(80)}, "selector": {"metadata": "_Measures.Overdue Backlog"}}]})
-    p.chart("routes", X2, r2 + ht + GAP, COL_W, h2 - ht - GAP, "tableEx",
+                     "columnWidth": [{"properties": {"value": lit(86)}, "selector": {"metadata": "dim_carrier.carrier_name"}}, {"properties": {"value": lit(66)}, "selector": {"metadata": "_Measures.Late Rate (order cohort)"}}, {"properties": {"value": lit(74)}, "selector": {"metadata": "_Measures.Transit P50 (h)"}}, {"properties": {"value": lit(74)}, "selector": {"metadata": "_Measures.Transit P90 (h)"}}, {"properties": {"value": lit(84)}, "selector": {"metadata": "_Measures.Processing P50 (h)"}}, {"properties": {"value": lit(84)}, "selector": {"metadata": "_Measures.Processing P90 (h)"}}, {"properties": {"value": lit(80)}, "selector": {"metadata": "_Measures.Overdue Backlog"}}]})
+    p.chart("routes", X2, r2 + ht + 12, COL_W, h2 - ht - 12, "tableEx",
             {"Values": [proj(C("ana_route_scorecard", "route"), "Route"),
                         proj(C("ana_route_scorecard", "late_rate"), "Late rate"),
                         proj(A("ana_route_scorecard", "n_carrier_avoidable"), "Carrier-avoidable late"),

@@ -47,3 +47,19 @@ relationship ab8270bf-29a7-5eb5-b114-386721a779c6
 	isActive: false
 	fromColumn: fct_payments.payment_date
 	toColumn: dim_date.date_day
+
+relationship d5435540-0c98-5f3a-ad8f-919992be58ef
+	fromColumn: ana_carrier_weekly.carrier
+	toColumn: dim_carrier.carrier
+
+relationship c13620cf-3901-55bf-80c9-1e33a414e333
+	fromColumn: ana_carrier_weekly.order_week
+	toColumn: dim_date.date_day
+
+relationship e5872f96-c6a4-5e14-b6bd-7a8abe7bf69b
+	fromColumn: ana_carrier_route_month.carrier
+	toColumn: dim_carrier.carrier
+
+relationship 8a6b0569-809c-5fe5-8f4a-227adbba1c7e
+	fromColumn: ana_carrier_route_month.ordered_month
+	toColumn: dim_date.date_day

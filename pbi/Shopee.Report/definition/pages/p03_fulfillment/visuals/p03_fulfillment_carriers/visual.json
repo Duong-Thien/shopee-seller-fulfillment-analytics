@@ -3,11 +3,11 @@
   "name": "p03_fulfillment_carriers",
   "position": {
     "x": 648,
-    "y": 374,
-    "z": 8000,
-    "height": 160,
+    "y": 400,
+    "z": 11000,
+    "height": 136,
     "width": 608,
-    "tabOrder": 8000
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "tableEx",
@@ -38,10 +38,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Late Delivery Rate"
+                  "Property": "Late Rate (order cohort)"
                 }
               },
-              "queryRef": "_Measures.Late Delivery Rate",
+              "queryRef": "_Measures.Late Rate (order cohort)",
               "nativeQueryRef": "Late rate",
               "displayName": "Late rate"
             },
@@ -207,7 +207,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Late Delivery Rate"
+            "metadata": "_Measures.Late Rate (order cohort)"
           }
         },
         {

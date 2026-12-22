@@ -38,3 +38,27 @@
 3. 30-day repeat được đếm trên dòng đơn first delivered của khách (cờ `is_repeat_eligible_30d`, `is_repeat_30d`), nên lọc theo carrier nghĩa là "khách có đơn giao đầu tiên do Carrier_B giao".
 
 **Kết luận:** 6 KPI × 3 phạm vi khớp tuyệt đối (chênh lệch 0). Các measure DAX tính đúng như SQL trên mart, cùng mẫu số và cùng trục ngày.
+
+## 3. Slicer trang Fulfillment: 5 tình huống lọc (checklist 5.5, 13.5)
+
+**Thiết kế**
+- 2 slicer áp cho cả trang: **Order month** (`dim_date[month_label]`, chỉ Jan–Jun) và **Carrier** (`dim_carrier[carrier_name]`), dropdown, chọn nhiều.
+- Để slicer lọc đúng, `ana_carrier_weekly` và `ana_carrier_route_month` nối một chiều với `dim_carrier` (carrier) và `dim_date` (`order_week` / `ordered_month`). Các bảng `ana_*` khác không nối dimension.
+- Bảng carrier dùng `Late Rate (order cohort)` theo ngày đặt, cùng trục với weekly và heatmap. Như vậy cả trang dùng một nghĩa của "tháng" (tháng đặt).
+- **Không bị lọc** (ghi trên trang): biểu đồ SLA scenario và Top routes, vì đó là kết quả cả kỳ. Không đặt Cancellation hay Net cash trên trang này (đơn hủy không có carrier; payments không nối carrier, xem ghi chú 1–2).
+- Weekly: một tuần thuộc tháng chứa **ngày đầu tuần** (thứ Hai). Tuần 30/03 thuộc tháng 3 nhưng chứa đơn đặt 01–05/04.
+
+**Kết quả** (SQL: [`dbt/analyses/slicer_scenarios.sql`](../dbt/analyses/slicer_scenarios.sql); DAX: [`pbi/dax/slicer_scenarios.dax`](../pbi/dax/slicer_scenarios.dax), cùng filter context với slicer)
+
+| # | Tình huống | Late rate (cohort, bảng carrier) | Overdue backlog | Transit P90 (h) | Weekly late rate | Heatmap late rate | DAX = SQL |
+|---|---|---:|---:|---:|---:|---:|---|
+| S1 | Không chọn (reset) | 10,73% | 56 | 79,1 | 10,78% | 10,73% | _chờ chạy DAX_ |
+| S2 | Tháng 4 | 15,07% | 0 | 85,5 | 13,45% | 15,07% | _chờ chạy DAX_ |
+| S3 | Carrier_B | 22,25% | 48 | 138,6 | 22,90% | 22,25% | _chờ chạy DAX_ |
+| S4 | Tháng 3 × Carrier_B | 5,88% | 0 | 71,2 | 13,01% | 5,88% | _chờ chạy DAX_ |
+| S5 | Tháng 4–6 × Carrier_A + SPX (chọn nhiều) | 9,77% | 8 | 72,6 | 9,38% | 9,77% | _chờ chạy DAX_ |
+
+Đọc kết quả:
+- S4: weekly (13,0%) cao hơn cohort tháng (5,9%) vì tuần 30/03 chứa đơn đặt 01–05/04, sau điểm gãy của Carrier_B. Đây là quy ước gán tuần vào tháng, không phải lỗi. Tiêu đề chart weekly nêu rõ tuần 30/03.
+- S2, S4: overdue backlog = 0 vì backlog chỉ có ở đơn đặt cuối kỳ (tháng 6).
+- Heatmap = late rate cohort ở mọi tình huống, vì cả hai cùng đếm late incl. backlog / resolved theo tháng đặt.

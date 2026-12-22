@@ -3,11 +3,11 @@
   "name": "p03_fulfillment_sla",
   "position": {
     "x": 24,
-    "y": 374,
-    "z": 7000,
-    "height": 306,
+    "y": 400,
+    "z": 10000,
+    "height": 280,
     "width": 608,
-    "tabOrder": 7000
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "clusteredColumnChart",

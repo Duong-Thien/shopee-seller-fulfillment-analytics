@@ -3,11 +3,11 @@
   "name": "p03_fulfillment_weekly",
   "position": {
     "x": 24,
-    "y": 88,
-    "z": 5000,
-    "height": 270,
+    "y": 148,
+    "z": 8000,
+    "height": 236,
     "width": 608,
-    "tabOrder": 5000
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "lineChart",
