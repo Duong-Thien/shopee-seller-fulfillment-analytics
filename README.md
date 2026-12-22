@@ -30,7 +30,7 @@ flowchart LR
     B -->|dbt staging<br/>views| C[(Dan_Shopee_staging)]
     C -->|dbt intermediate + marts<br/>dims, facts| D[(Dan_Shopee_mart)]
     D -->|dbt marts/analysis<br/>root cause, scenarios, Wilson CI| E[ana_* tables]
-    D --> F[Power BI<br/>Import, 6 pages]
+    D --> F[Power BI<br/>Import, 8 pages]
     E --> F
     G[python/20_build_pbi.py] -->|writes TMDL + PBIR| F
 ```
@@ -44,12 +44,14 @@ Model: star schema, one-directional filters. `fct_orders` is one row per seller 
 | ![Contents](docs/img/01_contents.jpg) | ![Fulfillment](docs/img/03_fulfillment.jpg) |
 | ![Seller](docs/img/04_seller.jpg) | ![Campaign & cash](docs/img/05_campaign_cash.jpg) |
 
+8 pages: Contents · Executive overview · Fulfillment (month and carrier slicers) · Seller · Campaign & cash · Commercial & customer · Action · Glossary.
 Every visual title is a conclusion with its number. A Glossary page defines numerator, denominator and scope for each metric.
+KPIs are reconciled DAX vs SQL under the same filters in [`docs/kpi_reconciliation.md`](docs/kpi_reconciliation.md).
 
 ## Pipeline
 
 CSV → `python/01_load_raw.py` (translate values to English, enforce types, load) → BigQuery `Dan_Shopee_raw`
-→ **dbt** (`staging` views → `intermediate` → `marts` tables → `marts/analysis`: 15 `ana_*` tables; 152 tests incl. reconciliation of every `ana_*` total against `fct_orders`) → Power BI (PBIP, Import mode).
+→ **dbt** (`staging` views → `intermediate` → `marts` tables → `marts/analysis`: 21 `ana_*` tables; 167 tests incl. reconciliation of every `ana_*` total against `fct_orders`) → Power BI (PBIP, Import mode).
 
 All analysis logic is SQL in dbt: Wilson 95% CI (`macros/wilson.sql`), exact median/P90 (`percentile_cont`), minimum-sample ranking of sellers and routes, mutually exclusive root-cause groups and the Q9 scenarios. Thresholds are dbt vars in `dbt_project.yml`. `python/10_analysis.py` only prints a read-only summary.
 
