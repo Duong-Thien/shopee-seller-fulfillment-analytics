@@ -11,6 +11,6 @@ select
   safe_divide(sum(if(is_delivered, net_merchandise_vnd, 0)), countif(is_delivered)) as delivered_aov_vnd,
   safe_divide(countif(is_cancelled), count(*))               as cancellation_rate,
   countif(is_campaign)                                       as campaign_orders
-from `jda-k1.Dan_Shopee_mart.fct_orders`
+from {{ ref('fct_orders') }}
 group by 1
 order by 1

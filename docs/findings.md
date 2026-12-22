@@ -1,6 +1,6 @@
 # Findings — Shopee Seller Performance & Fulfillment (H1 2026)
 
-> **Synthetic simulated data.** Mọi số tính từ `Dan_Shopee_mart` (dbt, 130 test pass) bằng `python/10_analysis.py` + `sql/analysis/*.sql`.
+> **Synthetic simulated data.** Mọi số tính từ `Dan_Shopee_mart` (dbt, 130 test pass) bằng các model dbt `dbt/models/marts/analysis/` (bảng `ana_*`; median/P90 = `percentile_cont`, chính xác).
 > Kỳ 01/01–30/06/2026, snapshot 01/07/2026 00:00. Các liên hệ là **quan sát**, không khẳng định nhân quả.
 > Cập nhật 18/12/2026.
 
@@ -35,8 +35,8 @@ Mỗi đơn trễ (5.041, gồm backlog) được gán vào **đúng 1 nhóm**, 
 ### H2 — 62% đơn trễ là đơn nội tỉnh; đổi SLA nội tỉnh từ 3 lên 4 ngày giảm 2.123 đơn trễ (late rate chung 10,6% → 6,1%)
 **Bằng chứng** (`ana_sla_simulation`, KPI chính trên đơn delivered)
 - 3.108 / 4.985 đơn trễ (**62,3%**) là đơn nội tỉnh, trong khi nội tỉnh chỉ chiếm 17% số vận đơn.
-- Late rate nội tỉnh 37,4% vs liên tỉnh 1,6% (loại phần gãy của Carrier_B). Transit hai nhóm như nhau: median **49,7h vs 49,8h**, P90 72,1h vs 72,5h. Thời gian xử lý cũng như nhau: 13,7h vs 13,5h.
-- SLA cam kết: nội tỉnh đúng **3 ngày**, liên tỉnh đúng **5 ngày** cho mọi đơn (QA `qa_03`). Lead time P90 nội tỉnh là 94,5h (≈ 3,9 ngày), vượt hạn 72h.
+- Late rate nội tỉnh 37,4% vs liên tỉnh 1,6% (loại phần gãy của Carrier_B). Transit hai nhóm như nhau: median **49,7h vs 49,8h**, P90 72,0h vs 72,6h. Thời gian xử lý cũng như nhau: 13,8h vs 13,5h.
+- SLA cam kết: nội tỉnh đúng **3 ngày**, liên tỉnh đúng **5 ngày** cho mọi đơn (QA `qa_03`). Lead time P90 nội tỉnh là 95,1h (≈ 4,0 ngày), vượt hạn 72h.
 - Mô phỏng SLA nội tỉnh **4 ngày**, giữ nguyên mọi thứ khác: số đơn trễ giảm **2.123** (4.985 → 2.862), **late rate chung 10,62% → 6,10%**. Late rate nội tỉnh còn 9,3% (loại phần gãy Carrier_B).
 - **Trade-off**: hứa giao lâu hơn có thể làm giảm conversion lúc khách đặt hàng. Data này không có lượt xem hay giỏ hàng bị bỏ nên **không đo được** tác động đó. Con số trên chỉ là phần trễ giảm được, không phải lợi ích ròng.
 

@@ -14,7 +14,12 @@ vars:
   snapshot_at: "2026-07-01 00:00:00"   # snapshot của data (giờ VN, DATETIME)
   period_start: "2026-01-01"
   period_end: "2026-06-30"
-  min_seller_orders: 200                # ngưỡng mẫu tối thiểu khi xếp hạng seller
+  min_seller_orders: 200                # ngưỡng mẫu tối thiểu (đơn delivered) khi xếp hạng seller
+  min_route_delivered: 200              # ngưỡng mẫu tối thiểu (đơn delivered) khi xếp hạng tuyến
+  top_sellers: 10                       # số seller chọn cho kế hoạch (câu 9)
+  top_routes: 3                         # số tuyến chọn cho kế hoạch (câu 9)
+  slow_seller_p50_h: 18                 # median xử lý ≥ 18h = seller chậm (khoảng trống tự nhiên 14,2h → 19,5h)
+  wilson_z: 1.96                        # z cho khoảng tin cậy Wilson 95%
   dry: false                            # true = mọi model ephemeral: chạy test bằng SELECT, không tạo object trên BQ
 
 models:

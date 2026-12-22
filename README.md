@@ -28,8 +28,8 @@ Late = delivered after `promised_at`; overall late rate **10.6%** (4,985 / 46,91
 flowchart LR
     A[9 CSV files<br/>~300k rows] -->|python/01_load_raw.py<br/>translate, type, validate| B[(BigQuery<br/>Dan_Shopee_raw)]
     B -->|dbt staging<br/>views| C[(Dan_Shopee_staging)]
-    C -->|dbt intermediate + marts<br/>dims, facts, 130 tests| D[(Dan_Shopee_mart)]
-    D -->|python/10_analysis.py<br/>root cause, scenarios, Wilson CI| E[ana_* tables]
+    C -->|dbt intermediate + marts<br/>dims, facts| D[(Dan_Shopee_mart)]
+    D -->|dbt marts/analysis<br/>root cause, scenarios, Wilson CI| E[ana_* tables]
     D --> F[Power BI<br/>Import, 6 pages]
     E --> F
     G[python/20_build_pbi.py] -->|writes TMDL + PBIR| F
@@ -49,14 +49,15 @@ Every visual title is a conclusion with its number. A Glossary page defines nume
 ## Pipeline
 
 CSV → `python/01_load_raw.py` (translate values to English, enforce types, load) → BigQuery `Dan_Shopee_raw`
-→ **dbt** (`staging` views → `intermediate` → `marts` tables, 130 tests) → `python/10_analysis.py` (`Dan_Shopee_mart.ana_*`) → Power BI (PBIP, Import mode).
+→ **dbt** (`staging` views → `intermediate` → `marts` tables → `marts/analysis`: 15 `ana_*` tables; 152 tests incl. reconciliation of every `ana_*` total against `fct_orders`) → Power BI (PBIP, Import mode).
+
+All analysis logic is SQL in dbt: Wilson 95% CI (`macros/wilson.sql`), exact median/P90 (`percentile_cont`), minimum-sample ranking of sellers and routes, mutually exclusive root-cause groups and the Q9 scenarios. Thresholds are dbt vars in `dbt_project.yml`. `python/10_analysis.py` only prints a read-only summary.
 
 ## Repository
 
 ```
-python/   01_load_raw.py · 10_analysis.py · 20_build_pbi.py (Power BI model + report as code)
-dbt/      staging · intermediate · marts, sources and tests
-sql/      analysis queries behind the ana_* tables
+python/   01_load_raw.py · 10_analysis.py (read-only summary) · 20_build_pbi.py (Power BI model + report as code)
+dbt/      staging · intermediate · marts · marts/analysis (ana_*), sources and tests
 pbi/      Shopee.pbip (open in Power BI Desktop) · theme/
 docs/     findings · data quality report · images
 ```
@@ -67,9 +68,9 @@ docs/     findings · data quality report · images
 python python/01_load_raw.py                 # load raw (WRITE_TRUNCATE)
 cd dbt
 cp profiles.example.yml profiles.yml          # point keyfile to your service account
-PYTHONUTF8=1 dbt build                        # models + tests (run from inside dbt/)
+PYTHONUTF8=1 dbt build                        # models + ana_* tables + tests (run from inside dbt/)
 PYTHONUTF8=1 dbt build --vars '{dry: true}'   # tests only, every model ephemeral, writes nothing
-cd .. && python python/10_analysis.py         # analysis tables ana_*
+cd .. && python python/10_analysis.py         # optional: print key results (read-only)
 python python/20_build_pbi.py                 # model + report files; then open pbi/Shopee.pbip and Refresh
 ```
 
@@ -81,9 +82,9 @@ The class project `jda-k1` runs in **BigQuery sandbox mode (billing disabled)**.
 |---|---|---|
 | `Dan_Shopee_raw` | load jobs (`01_load_raw.py`) | **None** — checked 2026-12-18: dataset has no default expiration and all 9 tables have `expires = None` |
 | `Dan_Shopee_staging` | dbt (views) | Dataset default **60 days** (set 2026-12-18) |
-| `Dan_Shopee_mart` | dbt (tables) + analysis (`ana_*`) | Dataset default **60 days** (set 2026-12-18) |
+| `Dan_Shopee_mart` | dbt (tables, incl. `ana_*`) | Dataset default **60 days** (set 2026-12-18) |
 
-Sandbox blocks `CREATE TABLE/VIEW` unless the dataset has a default expiration ≤ 60 days. Each `dbt build` recreates the objects and resets the 60-day clock; if the Power BI refresh fails with "table not found", rerun `dbt build` and `python/10_analysis.py`.
+Sandbox blocks `CREATE TABLE/VIEW` unless the dataset has a default expiration ≤ 60 days. Each `dbt build` recreates the objects and resets the 60-day clock; if the Power BI refresh fails with "table not found", rerun `dbt build`.
 
 ## Data quality
 

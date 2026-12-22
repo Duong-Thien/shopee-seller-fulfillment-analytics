@@ -10,6 +10,6 @@ select
   avg(rating)                                                as avg_rating,
   safe_divide(countif(rating <= 2), countif(has_review))      as low_rating_share,
   safe_divide(countif(rating = 5), countif(has_review))      as five_star_share
-from `jda-k1.Dan_Shopee_mart.fct_orders`
+from {{ ref('fct_orders') }}
 where is_delivered
 group by 1, 2, 3

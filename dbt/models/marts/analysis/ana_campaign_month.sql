@@ -16,5 +16,5 @@ select
   countif(main_category = 'Beauty') / count(*)               as share_beauty,
   countif(main_category = 'Home') / count(*)                 as share_home,
   countif(main_category = 'Sports') / count(*)               as share_sports
-from `jda-k1.Dan_Shopee_mart.fct_orders`
+from {{ ref('fct_orders') }}
 group by 1, 2

@@ -384,7 +384,7 @@ def write_actions_table() -> None:
 
 
 def ensure_column(table: str, col: str, dtype: str, fmt: str) -> None:
-    """Thêm vào TMDL cột mới mà 10_analysis.py đã thêm vào bảng BQ."""
+    """Thêm vào TMDL cột mới mà model dbt ana_* đã thêm vào bảng BQ."""
     f = TABLES / f"{table}.tmdl"
     s = f.read_text(encoding="utf-8")
     if any(n == col for _, _, n in column_blocks(s)):

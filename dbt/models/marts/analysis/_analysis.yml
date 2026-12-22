@@ -1,0 +1,98 @@
+version: 2
+
+# Bảng kết quả phân tích (trước đây python/10_analysis.py ghi). Tên giữ nguyên để Power BI không đổi.
+# Data synthetic. Mọi liên hệ là quan sát, không khẳng định nhân quả.
+models:
+  - name: int_late_classified
+    description: "Ephemeral. 1 dòng/đơn trễ (gồm backlog) + root_cause_code a–e (loại trừ nhau, ưu tiên a → e)."
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: root_cause_code
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: ['a', 'b', 'c', 'd', 'e']}
+
+  - name: ana_monthly_trend
+    description: "Câu 1: đơn, delivered, GMV, AOV theo tháng đặt."
+    columns:
+      - name: ordered_month
+        data_tests: [unique, not_null]
+  - name: ana_campaign_month
+    description: "Câu 2: ngày campaign vs ngày thường trong cùng tháng đặt."
+    columns:
+      - {name: ordered_month, data_tests: [not_null]}
+      - {name: is_campaign, data_tests: [not_null]}
+  - name: ana_campaign_late
+    description: "H4: trễ ngày campaign vs ngày thường trong cùng tháng × carrier × loại tuyến (loại phần gãy Carrier_B BD/CT)."
+    columns:
+      - {name: ordered_month, data_tests: [not_null]}
+      - {name: carrier, data_tests: [not_null]}
+  - name: ana_carrier_weekly
+    description: "H1 / câu 5: late rate (gồm backlog) theo tuần đặt × carrier."
+    columns:
+      - {name: order_week, data_tests: [not_null]}
+      - {name: carrier, data_tests: [not_null]}
+  - name: ana_carrier_route_month
+    description: "H1 / câu 5: carrier trên cùng tuyến và cùng tháng đặt."
+    columns:
+      - {name: ordered_month, data_tests: [not_null]}
+      - {name: carrier, data_tests: [not_null]}
+      - {name: route, data_tests: [not_null]}
+  - name: ana_sla_simulation
+    description: "H2: late rate nội tỉnh vs liên tỉnh với SLA hiện tại và SLA giả định 3/4/5 ngày."
+    columns:
+      - name: route_type
+        data_tests: [unique, not_null]
+  - name: ana_rating_by_late
+    description: "H5 / câu 6: rating theo trễ × category × carrier. Mẫu số = đơn có review."
+    columns:
+      - {name: main_category, data_tests: [not_null]}
+      - {name: carrier, data_tests: [not_null]}
+  - name: ana_cash_reconciliation
+    description: "Câu 7: đối soát tiền theo trạng thái đơn."
+    columns:
+      - name: order_status
+        data_tests: [unique, not_null]
+  - name: ana_repeat_cohort
+    description: "Câu 8: repeat 30 ngày theo tháng first delivered (chỉ khách đủ 30 ngày quan sát vào mẫu số)."
+    columns:
+      - name: first_delivered_month
+        data_tests: [unique, not_null]
+  - name: ana_repeat_contribution
+    description: "Câu 8: đóng góp của khách mua lại vào đơn và GMV delivered."
+    columns:
+      - name: customer_group
+        data_tests: [unique, not_null]
+  - name: ana_seller_scorecard
+    description: "Câu 3, 4, 9: 1 dòng/seller, late rate + Wilson CI 95%, xếp hạng chỉ seller đủ mẫu."
+    columns:
+      - name: seller_id
+        data_tests: [unique, not_null]
+      - name: priority_rank
+        description: "Null khi seller không đủ mẫu."
+  - name: ana_route_scorecard
+    description: "Câu 4, 5, 9: 1 dòng/tuyến, xếp hạng theo đơn trễ carrier-avoidable, chỉ chọn tuyến đủ mẫu."
+    columns:
+      - name: top_avoidable_carrier
+        description: "Carrier có nhiều đơn carrier-avoidable nhất trên tuyến; hoà thì lấy tên carrier theo ABC (bản pandas cũ chọn ngẫu nhiên khi hoà, lệch 6 tuyến không được chọn)."
+      - name: route
+        data_tests: [unique, not_null]
+      - name: priority_rank
+        data_tests: [unique, not_null]
+  - name: ana_late_root_cause
+    description: "Câu 4: đơn trễ (gồm backlog) theo 5 nhóm nguyên nhân loại trừ nhau."
+    columns:
+      - name: root_cause_code
+        data_tests: [unique, not_null]
+  - name: ana_late_root_cause_month
+    description: "Câu 4: nhóm nguyên nhân theo tháng đặt."
+    columns:
+      - {name: ordered_month, data_tests: [not_null]}
+      - {name: root_cause_code, data_tests: [not_null]}
+  - name: ana_q9_scenarios
+    description: "Câu 9: đơn trễ tránh được theo 2 kịch bản, có dòng tổng riêng từng kịch bản."
+    columns:
+      - {name: scenario, data_tests: [not_null]}
+      - {name: component, data_tests: [not_null]}

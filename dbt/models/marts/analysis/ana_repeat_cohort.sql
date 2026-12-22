@@ -5,7 +5,7 @@ select
   countif(is_repeat_eligible_30d)                            as n_eligible,
   countif(is_repeat_30d)                                     as n_repeat,
   safe_divide(countif(is_repeat_30d), countif(is_repeat_eligible_30d)) as repeat_rate_30d
-from `jda-k1.Dan_Shopee_mart.fct_orders`
+from {{ ref('fct_orders') }}
 where is_first_delivered_order
 group by 1
 order by 1

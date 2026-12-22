@@ -16,5 +16,5 @@ select
   if(order_status = 'cancelled', null, sum(customer_due_vnd) - sum(charge_success_vnd)) as not_collected_vnd,
   countif(payment_method is null)                            as n_orders_not_charged,
   sum(n_charge_failed)                                       as n_charge_failed
-from `jda-k1.Dan_Shopee_mart.fct_orders`
+from {{ ref('fct_orders') }}
 group by 1

@@ -11,3 +11,13 @@ models:
     columns:
       - name: order_id
         data_tests: [unique, not_null]
+  - name: int_late_orders
+    description: "Đơn delivered + cờ trễ có thể tránh (seller_avoidable, carrier_avoidable, sla_only) theo phản thực. Nguồn cho scorecard seller/tuyến."
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+  - name: int_late_incl_backlog
+    description: "Mọi đơn trễ theo cohort đặt (đã giao trễ + overdue backlog), kèm still_late_if_sla_4d và P90 xử lý toàn sàn."
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]

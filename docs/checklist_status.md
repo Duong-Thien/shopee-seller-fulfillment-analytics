@@ -21,7 +21,7 @@ Ký hiệu: ✅ đạt · 🟡 một phần · ⬜ chưa làm. Minh chứng là 
 | 1.6 | Mentor review đề cương | 🟡 | Chủ động gộp vào review bản v1 |
 | 2.1–2.6 | Grain, dictionary, PK/FK, dim/fact, đơn vị | ✅ | `dbt/models/staging/_sources.yml` (unique, not_null, relationships), README mục Architecture |
 | 2.7 | Vẽ lại model | 🟡 | Mô tả trong README; chưa có sơ đồ riêng |
-| 3.1–3.7 | Số dòng, PK, missing, orphan, range, thứ tự thời gian, join | ✅ | `dbt/analyses/qa_01…07`, `dbt/tests/`, 130 test pass |
+| 3.1–3.7 | Số dòng, PK, missing, orphan, range, thứ tự thời gian, join | ✅ | `dbt/analyses/qa_01…07`, `dbt/tests/`, 152 test pass |
 | 3.8 | Báo cáo chất lượng data | ✅ | `docs/data_quality_report.md` |
 | 4.1–4.8 | Giữ raw, type, null, mapping, đối soát sau cleaning, script chạy lại | ✅ | `python/01_load_raw.py`, `mappings/value_mapping.csv`, `dbt/tests/recon_*` |
 | 5.1–5.4 | Star schema, DimDate, filter một chiều, aggregate fact | ✅ | `pbi/…/relationships.tmdl` (12 quan hệ), `fct_orders` = order_360 |
@@ -46,5 +46,5 @@ Ký hiệu: ✅ đạt · 🟡 một phần · ⬜ chưa làm. Minh chứng là 
 | 13.8 | Đối soát ≥5 KPI | 🟡 | Test đối soát tổng ở dbt; thiếu bảng DAX vs SQL |
 | 14.1–14.3 | 6–8 slide, bằng chứng, synthetic trang đầu | ✅ | Slide deck 8 trang |
 | 14.4–14.5 | Luyện trình bày, câu hỏi phản biện | ⬜ | Việc của Thiên |
-| 14.6 | Nộp SQL, Python, PBIP, slide chạy lại được | 🟡 | Đủ trong repo; còn chuyển `ana_*` sang dbt |
+| 14.6 | Nộp SQL, Python, PBIP, slide chạy lại được | ✅ | Đủ trong repo; 15 bảng `ana_*` là model dbt (`dbt/models/marts/analysis/`), `dbt build` tạo lại toàn bộ |
 | 15.x | CV, README, link | 🟡 | `docs/cv_bullets.md`, README; chờ mentor review |
