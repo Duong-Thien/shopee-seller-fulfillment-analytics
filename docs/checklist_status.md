@@ -12,12 +12,12 @@ Ký hiệu: ✅ đạt · 🟡 một phần · ⬜ chưa làm. Minh chứng là 
 
 | # | Hạng mục | Trạng thái | Minh chứng / ghi chú |
 |---|---|---|---|
-| 1.1–1.3 | Mục tiêu, ≥3 quyết định, 6–9 câu hỏi | 🟡 | `docs/findings.md` trả lời 9 câu; chưa có đề cương 1 trang riêng |
+| 1.1–1.3 | Mục tiêu, ≥3 quyết định, 6–9 câu hỏi | ✅ | `docs/de_cuong.md` (4 quyết định, 9 câu × nguồn × mẫu số) |
 | 1.4 | Kỳ, snapshot, timezone | ✅ | README, Glossary; `DATETIME` giờ VN |
 | 1.5 | Ghi synthetic | ✅ | README, footer mọi trang dashboard, slide |
 | 1.6 | Mentor review đề cương | 🟡 | Chủ động gộp vào review bản v1 |
 | 2.1–2.6 | Grain, dictionary, PK/FK, dim/fact, đơn vị | ✅ | `dbt/models/staging/_sources.yml` (unique, not_null, relationships), README mục Architecture |
-| 2.7 | Vẽ lại model | 🟡 | Mô tả trong README; chưa có sơ đồ riêng |
+| 2.7 | Vẽ lại model | ✅ | `docs/model.md`: erDiagram, đường lọc, role-playing date |
 | 3.1–3.7 | Số dòng, PK, missing, orphan, range, thứ tự thời gian, join | ✅ | `dbt/analyses/qa_01…07`, `dbt/tests/`, 167 test pass |
 | 3.8 | Báo cáo chất lượng data | ✅ | `docs/data_quality_report.md` |
 | 4.1–4.8 | Giữ raw, type, null, mapping, đối soát sau cleaning, script chạy lại | ✅ | `python/01_load_raw.py`, `mappings/value_mapping.csv`, `dbt/tests/recon_*` |

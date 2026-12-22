@@ -35,7 +35,7 @@ flowchart LR
     G[python/20_build_pbi.py] -->|writes TMDL + PBIR| F
 ```
 
-Model: star schema, one-directional filters. `fct_orders` is one row per seller sub-order (order_360: payments, shipment and review aggregated to the order before joining, so no fan-out). `dim_date` is active on order date, inactive on delivery and payment dates.
+Model ([`docs/model.md`](docs/model.md): ER diagram, dim/fact classification, filter paths): star schema, one-directional filters. `fct_orders` is one row per seller sub-order (order_360: payments, shipment and review aggregated to the order before joining, so no fan-out). `dim_date` is active on order date, inactive on delivery and payment dates.
 
 ## Dashboard
 
