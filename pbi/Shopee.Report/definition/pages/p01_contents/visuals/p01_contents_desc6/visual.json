@@ -3,7 +3,7 @@
   "name": "p01_contents_desc6",
   "position": {
     "x": 304,
-    "y": 619,
+    "y": 587,
     "z": 18000,
     "height": 26,
     "width": 952,
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Definition and scope of every metric; limitations.",
+                    "value": "Five actions with owner, baseline, measurement window and guardrail.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",

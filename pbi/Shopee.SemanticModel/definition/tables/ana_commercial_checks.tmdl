@@ -1,0 +1,55 @@
+table ana_commercial_checks
+	lineageTag: 4aed6e34-06ad-56e1-9223-4beab0b90c7c
+
+	column sort_order
+		dataType: int64
+		summarizeBy: none
+		lineageTag: d13a467f-269f-528a-a24e-c24dc8fd81c3
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column check_name
+		dataType: string
+		sortByColumn: sort_order
+		lineageTag: 303ec00c-8581-5aae-8c93-a5eec5bd6c83
+		summarizeBy: none
+		sourceColumn: check_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column result
+		dataType: string
+		lineageTag: b121e2e1-174b-5c2c-8452-99b245585fb5
+		summarizeBy: none
+		sourceColumn: result
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_exceptions
+		dataType: int64
+		formatString: #,0
+		lineageTag: f415b653-b11c-509b-a84e-d272b42b8cad
+		summarizeBy: sum
+		sourceColumn: n_exceptions
+
+		annotation SummarizationSetBy = Automatic
+
+	column note
+		dataType: string
+		lineageTag: dfdc8a8f-58a2-53db-b4ab-5f0d780e9daa
+		summarizeBy: none
+		sourceColumn: note
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ana_commercial_checks = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([BillingProject="jda-k1"]),
+				    #"jda-k1" = Source{[Name="jda-k1"]}[Data],
+				    Dan_Shopee_mart_Schema = #"jda-k1"{[Name="Dan_Shopee_mart",Kind="Schema"]}[Data],
+				    ana_commercial_checks_Table = Dan_Shopee_mart_Schema{[Name="ana_commercial_checks",Kind="Table"]}[Data]
+				in
+				    ana_commercial_checks_Table

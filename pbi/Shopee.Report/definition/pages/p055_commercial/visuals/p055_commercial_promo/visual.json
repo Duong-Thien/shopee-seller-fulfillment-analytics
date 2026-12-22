@@ -1,0 +1,288 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "p055_commercial_promo",
+  "position": {
+    "x": 648,
+    "y": 88,
+    "z": 6000,
+    "height": 236,
+    "width": 608,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ana_campaign_promo"
+                    }
+                  },
+                  "Property": "campaign"
+                }
+              },
+              "queryRef": "ana_campaign_promo.campaign",
+              "nativeQueryRef": "Campaign",
+              "displayName": "Campaign"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ana_campaign_promo"
+                    }
+                  },
+                  "Property": "orders_per_day"
+                }
+              },
+              "queryRef": "ana_campaign_promo.orders_per_day",
+              "nativeQueryRef": "Orders per day",
+              "displayName": "Orders per day"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ana_campaign_promo"
+                    }
+                  },
+                  "Property": "discount_rate"
+                }
+              },
+              "queryRef": "ana_campaign_promo.discount_rate",
+              "nativeQueryRef": "Item discount",
+              "displayName": "Item discount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ana_campaign_promo"
+                    }
+                  },
+                  "Property": "subsidy_per_order_vnd"
+                }
+              },
+              "queryRef": "ana_campaign_promo.subsidy_per_order_vnd",
+              "nativeQueryRef": "Shipping subsidy per order (VND)",
+              "displayName": "Shipping subsidy per order (VND)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ana_campaign_promo"
+                    }
+                  },
+                  "Property": "subsidy_share_of_fee"
+                }
+              },
+              "queryRef": "ana_campaign_promo.subsidy_share_of_fee",
+              "nativeQueryRef": "Subsidy / shipping fee",
+              "displayName": "Subsidy / shipping fee"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ana_campaign_promo"
+                    }
+                  },
+                  "Property": "cancellation_rate"
+                }
+              },
+              "queryRef": "ana_campaign_promo.cancellation_rate",
+              "nativeQueryRef": "Cancellation",
+              "displayName": "Cancellation"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ana_campaign_promo"
+                  }
+                },
+                "Property": "campaign"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Every campaign: 8% discount and ~19.7k VND shipping subsidy per order (66% of the fee); normal days 1.5%, none'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "130D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ana_campaign_promo.campaign"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "70D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ana_campaign_promo.orders_per_day"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "70D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ana_campaign_promo.discount_rate"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "96D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ana_campaign_promo.subsidy_per_order_vnd"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "80D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ana_campaign_promo.subsidy_share_of_fee"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "76D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "ana_campaign_promo.cancellation_rate"
+          }
+        }
+      ]
+    }
+  }
+}

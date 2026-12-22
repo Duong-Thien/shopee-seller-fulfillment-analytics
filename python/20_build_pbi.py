@@ -412,7 +412,33 @@ NEW_TABLES: dict[str, list[tuple[str, str]]] = {
         ("main_category", "str"), ("is_slow_processing", "bool"), ("n_orders", "int"), ("n_cancelled", "int"),
         ("cancellation_rate", "float"), ("n_delivered", "int"), ("n_late", "int"), ("late_rate", "float"),
         ("delivered_gmv_vnd", "int"), ("processing_p50_h", "float"), ("n_reviews", "int"), ("avg_rating", "float")],
+    "ana_category_mix": [
+        ("category", "str"), ("n_orders", "int"), ("share_orders", "float"), ("item_gmv_vnd", "int"),
+        ("share_item_gmv", "float"), ("units", "int"), ("discount_rate", "float"), ("n_cancelled", "int"),
+        ("cancellation_rate", "float"), ("n_delivered", "int"), ("n_late", "int"), ("late_rate", "float"),
+        ("n_reviews", "int"), ("avg_rating", "float")],
+    "ana_campaign_promo": [
+        ("campaign", "str"), ("sort_date", "date"), ("list_discount_rate", "float"), ("subsidy_cap_vnd", "int"),
+        ("n_days", "int"), ("n_orders", "int"), ("orders_per_day", "float"), ("gmv_vnd", "int"),
+        ("item_discount_vnd", "int"), ("discount_rate", "float"), ("shipping_fee_vnd", "int"),
+        ("shipping_subsidy_vnd", "int"), ("subsidy_per_order_vnd", "float"), ("subsidy_share_of_fee", "float"),
+        ("shipping_funding_gap_vnd", "int"), ("cancellation_rate", "float")],
+    "ana_customer_orders": [
+        ("orders_bucket_sort", "int"), ("orders_per_customer", "str"), ("n_customers", "int"),
+        ("share_customers", "float"), ("n_orders", "int"), ("share_orders", "float"),
+        ("n_customers_2plus_delivered", "int")],
+    "ana_commercial_checks": [
+        ("sort_order", "int"), ("check_name", "str"), ("result", "str"), ("n_exceptions", "int"), ("note", "str")],
+    "ana_rating_confounding": [
+        ("sort_key", "int"), ("dim_order", "int"), ("dimension", "str"), ("segment", "str"), ("segment_label", "str"),
+        ("n_reviews", "int"), ("n_reviews_late", "int"), ("avg_rating_on_time", "float"),
+        ("avg_rating_late", "float"), ("rating_gap", "float")],
 }
+# cột hiển thị sắp theo cột khác (bảng, cột, cột sắp)
+SORT_BY = [("ana_campaign_promo", "campaign", "sort_date"),
+           ("ana_customer_orders", "orders_per_customer", "orders_bucket_sort"),
+           ("ana_commercial_checks", "check_name", "sort_order"),
+           ("ana_rating_confounding", "segment_label", "sort_key")]
 # cột mới thêm vào bảng ana_* đã có (bảng, cột, kiểu)
 NEW_COLUMNS = [("ana_seller_scorecard", "late_rate_jan_mar", "float"),
                ("ana_seller_scorecard", "late_rate_apr_jun", "float")]
@@ -473,6 +499,11 @@ def build_model() -> None:
     rename_column("ana_cash_reconciliation", "due_not_charged_vnd", "not_collected_vnd")
     ensure_column("ana_q9_scenarios", "row_order", "int64", "0")
     format_ana_columns()
+    for table, col, by in SORT_BY:
+        set_column_prop(table, col, f"sortByColumn: {by}", "sortByColumn")
+    for col in ("avg_rating_on_time", "avg_rating_late", "rating_gap"):
+        set_column_prop("ana_rating_confounding", col, "formatString: 0.00", "formatString")
+    set_column_prop("ana_category_mix", "avg_rating", "formatString: 0.00", "formatString")
     set_column_prop("ana_seller_scorecard", "priority_rank", "formatString: 0", "formatString")
     set_column_prop("ana_route_scorecard", "priority_rank", "formatString: 0", "formatString")
     no_summarize_ana()
@@ -774,11 +805,12 @@ def page_contents() -> Page:
            ("p03_fulfillment", "Fulfillment", "Late rate by week and carrier, origin × destination heatmap, SLA scenarios."),
            ("p04_seller", "Seller", "Volume vs late rate for every seller, and the 10 sellers to act on."),
            ("p05_campaign_cash", "Campaign & cash", "Campaign vs normal days within the same month; GMV to cash reconciliation."),
+           ("p055_commercial", "Commercial & customer", "Category mix, campaign discount and shipping subsidy, orders per customer, rating within segments."),
            ("p07_action", "Action", "Five actions with owner, baseline, measurement window and guardrail."),
            ("p06_glossary", "Glossary", "Definition and scope of every metric; limitations.")]
     for i, (target, label, desc) in enumerate(nav):
-        y = 350 + i * 52
-        p.link(f"nav{i+1}", X1, y, 260, 40, label + " →", target, size=12)
+        y = 348 + i * 46
+        p.link(f"nav{i+1}", X1, y, 260, 38, label + " →", target, size=12)
         p.text(f"desc{i+1}", X1 + 280, y + 9, FULL_W - 280, 26, [[run(desc, 11, MUTED)]])
     p.footer()
     return p
@@ -1020,6 +1052,72 @@ def page_campaign_cash() -> Page:
     return p
 
 
+def page_commercial() -> Page:
+    p = Page("p055_commercial", "Commercial & customer")
+    p.chrome("Commercial & customer",
+             "Category mix, campaign promotion and customers. GMV and cash are not platform revenue: there is no commission data.")
+    h1 = 236
+    cat_cols = [(C("ana_category_mix", "category"), "Category", 96), (A("ana_category_mix", "n_orders"), "Orders", 70),
+                (C("ana_category_mix", "share_item_gmv"), "Share of GMV", 84),
+                (C("ana_category_mix", "late_rate"), "Late rate", 70),
+                (C("ana_category_mix", "cancellation_rate"), "Cancellation", 84),
+                (C("ana_category_mix", "avg_rating"), "Avg rating", 70)]
+    p.chart("category", X1, TOP, COL_W, h1, "tableEx", {"Values": [proj(f, l) for f, l, _ in cat_cols]},
+            "Category does not drive lateness: each has 19–22% of GMV, late 10.2–11.3%, rating 4.24–4.27",
+            sort=[(A("ana_category_mix", "n_orders"), "Descending")],
+            objects={**NO_TOTALS, "values": [{"properties": {"fontSize": lit(9)}}],
+                     "columnHeaders": [{"properties": {"fontSize": lit(9), "wordWrap": lit(True)}}],
+                     "columnWidth": [{"properties": {"value": lit(w)}, "selector": {"metadata": qref(f)}}
+                                     for f, _, w in cat_cols]})
+    promo_cols = [(C("ana_campaign_promo", "campaign"), "Campaign", 130),
+                  (C("ana_campaign_promo", "orders_per_day"), "Orders per day", 70),
+                  (C("ana_campaign_promo", "discount_rate"), "Item discount", 70),
+                  (C("ana_campaign_promo", "subsidy_per_order_vnd"), "Shipping subsidy per order (VND)", 96),
+                  (C("ana_campaign_promo", "subsidy_share_of_fee"), "Subsidy / shipping fee", 80),
+                  (C("ana_campaign_promo", "cancellation_rate"), "Cancellation", 76)]
+    p.chart("promo", X2, TOP, COL_W, h1, "tableEx", {"Values": [proj(f, l) for f, l, _ in promo_cols]},
+            "Every campaign: 8% discount and ~19.7k VND shipping subsidy per order (66% of the fee); normal days 1.5%, none",
+            sort=[(C("ana_campaign_promo", "campaign"), "Ascending")],
+            objects={**NO_TOTALS, "values": [{"properties": {"fontSize": lit(9)}}],
+                     "columnHeaders": [{"properties": {"fontSize": lit(9), "wordWrap": lit(True)}}],
+                     "columnWidth": [{"properties": {"value": lit(w)}, "selector": {"metadata": qref(f)}}
+                                     for f, _, w in promo_cols]})
+    r2 = TOP + h1 + GAP
+    h2 = BOTTOM - r2
+    w3 = (FULL_W - 2 * GAP) // 3
+    xs = [X1 + i * (w3 + GAP) for i in range(3)]
+    p.chart("customers", xs[0], r2, w3, h2, "clusteredColumnChart",
+            {"Category": [proj(C("ana_customer_orders", "orders_per_customer"), "Orders per customer")],
+             "Y": [proj(A("ana_customer_orders", "n_customers"), "Customers")],
+             "Tooltips": [proj(A("ana_customer_orders", "share_orders"), "Share of orders")]},
+            "24% of customers place 6+ orders and make 61% of all orders",
+            sort=[(C("ana_customer_orders", "orders_per_customer"), "Ascending")],
+            objects={**NO_AXIS_TITLES, "dataPoint": [{"properties": {"fill": solid(PRIMARY)}}],
+                     "labels": [{"properties": {"show": lit(True), "fontSize": lit(9)}}]})
+    rat_cols = [(C("ana_rating_confounding", "segment_label"), "Within", 170),
+                (C("ana_rating_confounding", "avg_rating_on_time"), "On time", 60),
+                (C("ana_rating_confounding", "avg_rating_late"), "Late", 56),
+                (C("ana_rating_confounding", "rating_gap"), "Gap", 50)]
+    p.chart("rating", xs[1], r2, w3, h2, "tableEx", {"Values": [proj(f, l) for f, l, _ in rat_cols]},
+            "Late orders score 1.4–1.8★ lower inside every category, seller group and route type",
+            sort=[(C("ana_rating_confounding", "segment_label"), "Ascending")],
+            objects={**NO_TOTALS, "values": [{"properties": {"fontSize": lit(9)}}],
+                     "columnHeaders": [{"properties": {"fontSize": lit(9), "wordWrap": lit(True)}}],
+                     "columnWidth": [{"properties": {"value": lit(w)}, "selector": {"metadata": qref(f)}}
+                                     for f, _, w in rat_cols]})
+    chk_cols = [(C("ana_commercial_checks", "check_name"), "Check", 110),
+                (C("ana_commercial_checks", "result"), "Result", 120),
+                (C("ana_commercial_checks", "note"), "Note", 140)]
+    p.chart("checks", xs[2], r2, w3, h2, "tableEx", {"Values": [proj(f, l) for f, l, _ in chk_cols]},
+            "Σ items = Σ orders to the VND; only 1 same-minute basket in 50,000 orders",
+            sort=[(C("ana_commercial_checks", "check_name"), "Ascending")],
+            objects={**NO_TOTALS, "values": [{"properties": {"fontSize": lit(8), "wordWrap": lit(True)}}],
+                     "columnHeaders": [{"properties": {"fontSize": lit(9), "wordWrap": lit(True)}}],
+                     "columnWidth": [{"properties": {"value": lit(w)}, "selector": {"metadata": qref(f)}}
+                                     for f, _, w in chk_cols]})
+    return p
+
+
 def page_action() -> Page:
     p = Page("p07_action", "Action")
     p.chrome("Action", "Five actions ranked by late orders avoided. Each has an owner, a baseline, a measurement window and a guardrail.")
@@ -1098,8 +1196,8 @@ def build_report() -> None:
     if pages_dir.exists():
         shutil.rmtree(pages_dir)
     pages_dir.mkdir(parents=True)
-    pages = [page_contents(), page_exec(), page_fulfillment(), page_seller(), page_campaign_cash(), page_action(),
-             page_glossary()]
+    pages = [page_contents(), page_exec(), page_fulfillment(), page_seller(), page_campaign_cash(), page_commercial(),
+             page_action(), page_glossary()]
     for p in pages:
         p.write(pages_dir)
     (pages_dir / "pages.json").write_text(json.dumps({

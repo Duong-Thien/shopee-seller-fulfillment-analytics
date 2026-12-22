@@ -1,0 +1,75 @@
+table ana_customer_orders
+	lineageTag: 810b5c34-c4df-5875-b7e3-08bcf137a11d
+
+	column orders_bucket_sort
+		dataType: int64
+		lineageTag: 4efeaba9-2839-5a54-ae37-55e48dfc0dc0
+		summarizeBy: sum
+		sourceColumn: orders_bucket_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column orders_per_customer
+		dataType: string
+		sortByColumn: orders_bucket_sort
+		lineageTag: b7fa57b1-6450-5d57-a910-69846bca3118
+		summarizeBy: none
+		sourceColumn: orders_per_customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_customers
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2e2442b0-2706-5502-90e3-70a50f072a1e
+		summarizeBy: sum
+		sourceColumn: n_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_customers
+		dataType: double
+		summarizeBy: none
+		formatString: 0.0%
+		lineageTag: 61cfb70e-2148-5314-a807-10e22afadf27
+		sourceColumn: share_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: 653b7d27-e1a8-5261-9a57-cc9361ea6aaa
+		summarizeBy: sum
+		sourceColumn: n_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_orders
+		dataType: double
+		summarizeBy: none
+		formatString: 0.0%
+		lineageTag: f47be723-e467-582c-a859-482a67df68c6
+		sourceColumn: share_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_customers_2plus_delivered
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9081581e-21d7-519d-b48f-457dbb1d87f2
+		summarizeBy: sum
+		sourceColumn: n_customers_2plus_delivered
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ana_customer_orders = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([BillingProject="jda-k1"]),
+				    #"jda-k1" = Source{[Name="jda-k1"]}[Data],
+				    Dan_Shopee_mart_Schema = #"jda-k1"{[Name="Dan_Shopee_mart",Kind="Schema"]}[Data],
+				    ana_customer_orders_Table = Dan_Shopee_mart_Schema{[Name="ana_customer_orders",Kind="Table"]}[Data]
+				in
+				    ana_customer_orders_Table

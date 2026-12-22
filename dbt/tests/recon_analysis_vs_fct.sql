@@ -40,6 +40,14 @@ checks as (
   union all select 'seller_month.orders', (select sum(n_orders) from {{ ref('ana_seller_month') }}), n_orders from f
   union all select 'seller_month.late', (select sum(n_late) from {{ ref('ana_seller_month') }}), n_late_delivered from f
   union all select 'seller_month.delivered_gmv', (select sum(delivered_gmv_vnd) from {{ ref('ana_seller_month') }}), delivered_gmv from f
+  union all select 'category_mix.orders', (select sum(n_orders) from {{ ref('ana_category_mix') }}), n_orders from f
+  union all select 'category_mix.item_gmv', (select sum(item_gmv_vnd) from {{ ref('ana_category_mix') }}), gmv from f
+  union all select 'category_mix.late', (select sum(n_late) from {{ ref('ana_category_mix') }}), n_late_delivered from f
+  union all select 'campaign_promo.orders', (select sum(n_orders) from {{ ref('ana_campaign_promo') }}), n_orders from f
+  union all select 'campaign_promo.gmv', (select sum(gmv_vnd) from {{ ref('ana_campaign_promo') }}), gmv from f
+  union all select 'customer_orders.customers', (select sum(n_customers) from {{ ref('ana_customer_orders') }}), n_customers from f
+  union all select 'customer_orders.orders', (select sum(n_orders) from {{ ref('ana_customer_orders') }}), n_orders from f
+  union all select 'commercial_checks.item_vs_order', (select n_exceptions from {{ ref('ana_commercial_checks') }} where sort_order = 1), 0 from f
   -- cấu trúc kết quả
   union all select 'seller_scorecard.n_sellers', (select count(*) from {{ ref('ana_seller_scorecard') }}), (select count(*) from {{ ref('dim_seller') }}) from f
   union all select 'seller_scorecard.n_slow', (select countif(is_slow_processing) from {{ ref('ana_seller_scorecard') }}), 18 from f

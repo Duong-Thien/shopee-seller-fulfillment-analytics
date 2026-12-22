@@ -3,7 +3,7 @@
   "name": "p01_contents_desc5",
   "position": {
     "x": 304,
-    "y": 567,
+    "y": 541,
     "z": 16000,
     "height": 26,
     "width": 952,
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Five actions with owner, baseline, measurement window and guardrail.",
+                    "value": "Category mix, campaign discount and shipping subsidy, orders per customer, rating within segments.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",

@@ -3,9 +3,9 @@
   "name": "p01_contents_nav5",
   "position": {
     "x": 24,
-    "y": 558,
+    "y": 532,
     "z": 15000,
-    "height": 40,
+    "height": 38,
     "width": 260,
     "tabOrder": 15000
   },
@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Action →'"
+                  "Value": "'Commercial & customer →'"
                 }
               }
             },
@@ -135,7 +135,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'p07_action'"
+                  "Value": "'p055_commercial'"
                 }
               }
             }

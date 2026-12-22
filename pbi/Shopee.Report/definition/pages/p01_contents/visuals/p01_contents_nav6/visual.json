@@ -3,9 +3,9 @@
   "name": "p01_contents_nav6",
   "position": {
     "x": 24,
-    "y": 610,
+    "y": 578,
     "z": 17000,
-    "height": 40,
+    "height": 38,
     "width": 260,
     "tabOrder": 17000
   },
@@ -45,7 +45,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Glossary →'"
+                  "Value": "'Action →'"
                 }
               }
             },
@@ -135,7 +135,7 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'p06_glossary'"
+                  "Value": "'p07_action'"
                 }
               }
             }

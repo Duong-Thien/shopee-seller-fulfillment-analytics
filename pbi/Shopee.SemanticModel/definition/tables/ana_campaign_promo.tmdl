@@ -1,0 +1,159 @@
+table ana_campaign_promo
+	lineageTag: d41bef8a-1fa7-5b8b-988d-a9500c712a4c
+
+	column campaign
+		dataType: string
+		sortByColumn: sort_date
+		lineageTag: 9ce4626e-64ac-53df-b13d-09d2d66611d3
+		summarizeBy: none
+		sourceColumn: campaign
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 639b6a82-07f3-5c03-b469-2a8400abd727
+		summarizeBy: none
+		sourceColumn: sort_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column list_discount_rate
+		dataType: double
+		summarizeBy: none
+		formatString: 0.0%
+		lineageTag: d2321fd5-d4e3-57c7-b939-fef0e5a4edda
+		sourceColumn: list_discount_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column subsidy_cap_vnd
+		dataType: int64
+		formatString: #,0
+		lineageTag: e8def8a4-e285-5119-966e-0d300689a0cb
+		summarizeBy: sum
+		sourceColumn: subsidy_cap_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_days
+		dataType: int64
+		formatString: #,0
+		lineageTag: a1c96185-d366-52d8-b775-aebdb243ce72
+		summarizeBy: sum
+		sourceColumn: n_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3018499f-4cec-57f2-801f-05779e317bea
+		summarizeBy: sum
+		sourceColumn: n_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column orders_per_day
+		dataType: double
+		summarizeBy: none
+		formatString: 0.0
+		lineageTag: 2021bc67-7b9f-521b-839f-4430e148132f
+		sourceColumn: orders_per_day
+
+		annotation SummarizationSetBy = Automatic
+
+	column gmv_vnd
+		dataType: int64
+		formatString: #,0
+		lineageTag: 125ee184-95e5-5e35-857c-f78d53982f56
+		summarizeBy: sum
+		sourceColumn: gmv_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_discount_vnd
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3003c18e-0727-5455-bc89-6af3a818df13
+		summarizeBy: sum
+		sourceColumn: item_discount_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount_rate
+		dataType: double
+		summarizeBy: none
+		formatString: 0.0%
+		lineageTag: a31e97b8-8e36-56ce-870c-7fbb8a083fb0
+		sourceColumn: discount_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_fee_vnd
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4798790f-f44d-5178-91c9-98834572be50
+		summarizeBy: sum
+		sourceColumn: shipping_fee_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_subsidy_vnd
+		dataType: int64
+		formatString: #,0
+		lineageTag: fea833c5-f8ab-5100-ae44-1e4655e89076
+		summarizeBy: sum
+		sourceColumn: shipping_subsidy_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column subsidy_per_order_vnd
+		dataType: double
+		formatString: #,0
+		lineageTag: 782fa84d-12df-5ad9-a00b-e931ab4d793f
+		summarizeBy: none
+		sourceColumn: subsidy_per_order_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column subsidy_share_of_fee
+		dataType: double
+		summarizeBy: none
+		formatString: 0.0%
+		lineageTag: e32fcd7a-b799-5584-a3d7-44a9bbd5e86c
+		sourceColumn: subsidy_share_of_fee
+
+		annotation SummarizationSetBy = Automatic
+
+	column shipping_funding_gap_vnd
+		dataType: int64
+		formatString: #,0
+		lineageTag: 450683e5-1b89-54c8-be80-fdf1b12798a7
+		summarizeBy: sum
+		sourceColumn: shipping_funding_gap_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column cancellation_rate
+		dataType: double
+		summarizeBy: none
+		formatString: 0.0%
+		lineageTag: b4131db5-63b4-55a0-9ecf-45f8a6683c38
+		sourceColumn: cancellation_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ana_campaign_promo = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([BillingProject="jda-k1"]),
+				    #"jda-k1" = Source{[Name="jda-k1"]}[Data],
+				    Dan_Shopee_mart_Schema = #"jda-k1"{[Name="Dan_Shopee_mart",Kind="Schema"]}[Data],
+				    ana_campaign_promo_Table = Dan_Shopee_mart_Schema{[Name="ana_campaign_promo",Kind="Table"]}[Data]
+				in
+				    ana_campaign_promo_Table

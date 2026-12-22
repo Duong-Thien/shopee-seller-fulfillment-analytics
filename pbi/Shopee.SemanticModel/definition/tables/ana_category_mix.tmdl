@@ -1,0 +1,137 @@
+table ana_category_mix
+	lineageTag: 1c0eb87c-8183-5c9a-af5e-cb7fba9a07d8
+
+	column category
+		dataType: string
+		lineageTag: 759efeaa-d5c3-5c0a-b6a9-12793361a5ab
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_orders
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2f81b3f8-9d7c-51c8-aeb1-7776a4e055f0
+		summarizeBy: sum
+		sourceColumn: n_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_orders
+		dataType: double
+		summarizeBy: none
+		formatString: 0.0%
+		lineageTag: 0b2dc849-3138-5458-b2f0-ca73eb2b95a0
+		sourceColumn: share_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_gmv_vnd
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6099d4d1-9c04-53a8-aa32-66ba3996f7fb
+		summarizeBy: sum
+		sourceColumn: item_gmv_vnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_item_gmv
+		dataType: double
+		summarizeBy: none
+		formatString: 0.0%
+		lineageTag: f61f639b-527a-5eb1-8c0f-e5b424a1ff67
+		sourceColumn: share_item_gmv
+
+		annotation SummarizationSetBy = Automatic
+
+	column units
+		dataType: int64
+		lineageTag: 7ac081fd-b4c9-54fd-81f6-1613989af26c
+		summarizeBy: sum
+		sourceColumn: units
+
+		annotation SummarizationSetBy = Automatic
+
+	column discount_rate
+		dataType: double
+		summarizeBy: none
+		formatString: 0.0%
+		lineageTag: 9a37c48c-ce39-5355-ab54-5c5b306f798e
+		sourceColumn: discount_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_cancelled
+		dataType: int64
+		formatString: #,0
+		lineageTag: a8cf4cbd-b79e-5a48-b91e-682f53d6a5da
+		summarizeBy: sum
+		sourceColumn: n_cancelled
+
+		annotation SummarizationSetBy = Automatic
+
+	column cancellation_rate
+		dataType: double
+		summarizeBy: none
+		formatString: 0.0%
+		lineageTag: 4e92dbdb-4dca-5d2e-baaa-c303b676bb64
+		sourceColumn: cancellation_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_delivered
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8ddde501-b625-5719-b1a8-ca9fbb96faad
+		summarizeBy: sum
+		sourceColumn: n_delivered
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_late
+		dataType: int64
+		formatString: #,0
+		lineageTag: 691bc90f-f14e-578a-8894-3d29fcc3d8fa
+		summarizeBy: sum
+		sourceColumn: n_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column late_rate
+		dataType: double
+		summarizeBy: none
+		formatString: 0.0%
+		lineageTag: 237d82ca-3a4f-5b03-bca5-04db442b01da
+		sourceColumn: late_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_reviews
+		dataType: int64
+		formatString: #,0
+		lineageTag: d1e26b3d-c4a2-566b-8e12-0ca68904c3ad
+		summarizeBy: sum
+		sourceColumn: n_reviews
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_rating
+		dataType: double
+		summarizeBy: none
+		formatString: 0.00
+		lineageTag: fe47f984-e170-5ae6-be80-7fee02e7ab62
+		sourceColumn: avg_rating
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ana_category_mix = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([BillingProject="jda-k1"]),
+				    #"jda-k1" = Source{[Name="jda-k1"]}[Data],
+				    Dan_Shopee_mart_Schema = #"jda-k1"{[Name="Dan_Shopee_mart",Kind="Schema"]}[Data],
+				    ana_category_mix_Table = Dan_Shopee_mart_Schema{[Name="ana_category_mix",Kind="Table"]}[Data]
+				in
+				    ana_category_mix_Table

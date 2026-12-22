@@ -106,3 +106,29 @@ models:
     columns:
       - {name: scenario, data_tests: [not_null]}
       - {name: component, data_tests: [not_null]}
+
+  - name: ana_category_mix
+    description: "9.1: cơ cấu category. GMV theo item; đơn/trễ/hủy/rating theo main_category của đơn."
+    columns:
+      - name: category
+        data_tests: [unique, not_null]
+  - name: ana_campaign_promo
+    description: "9.2, 9.3: chiết khấu và trợ giá ship theo campaign; ngày thường 1 dòng."
+    columns:
+      - name: campaign
+        data_tests: [unique, not_null]
+  - name: ana_customer_orders
+    description: "9.5: phân bố số đơn/khách."
+    columns:
+      - name: orders_per_customer
+        data_tests: [unique, not_null]
+  - name: ana_commercial_checks
+    description: "9.5, 9.6, 11.2: đối soát item vs order, luật gom giỏ, đơn nhiều category, platform revenue."
+    columns:
+      - name: check_name
+        data_tests: [unique, not_null]
+  - name: ana_rating_confounding
+    description: "10.5, 10.6: rating đúng hạn vs trễ trong từng category / nhóm seller / loại tuyến."
+    columns:
+      - name: segment_label
+        data_tests: [unique, not_null]

@@ -1,0 +1,99 @@
+table ana_rating_confounding
+	lineageTag: c6652c2d-a448-5415-9f35-dec4e96f2cf0
+
+	column sort_key
+		dataType: int64
+		lineageTag: 3c046839-4638-5e03-a432-8bc76a76406e
+		summarizeBy: sum
+		sourceColumn: sort_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column dim_order
+		dataType: int64
+		lineageTag: 7e316dd3-8f39-506a-a160-c2826a84feb9
+		summarizeBy: sum
+		sourceColumn: dim_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column dimension
+		dataType: string
+		lineageTag: 9cf83e49-107e-5052-8320-1f3f121a16fe
+		summarizeBy: none
+		sourceColumn: dimension
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment
+		dataType: string
+		lineageTag: 248983f9-6b32-54d1-88ea-fb75dec40e08
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment_label
+		dataType: string
+		sortByColumn: sort_key
+		lineageTag: c2715d21-b6ef-5e49-9271-652793479fab
+		summarizeBy: none
+		sourceColumn: segment_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_reviews
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4ad27af1-89c0-5301-b59d-dd8110e9402e
+		summarizeBy: sum
+		sourceColumn: n_reviews
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_reviews_late
+		dataType: int64
+		formatString: #,0
+		lineageTag: c32dd5cd-c63d-5bb2-b7c1-f681ec15f571
+		summarizeBy: sum
+		sourceColumn: n_reviews_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_rating_on_time
+		dataType: double
+		summarizeBy: none
+		formatString: 0.00
+		lineageTag: 22e4f032-98bb-5803-92b7-c7dcdefbf3b5
+		sourceColumn: avg_rating_on_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_rating_late
+		dataType: double
+		summarizeBy: none
+		formatString: 0.00
+		lineageTag: 7b3b8b35-316d-5a14-9551-5c86fd10576d
+		sourceColumn: avg_rating_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column rating_gap
+		dataType: double
+		formatString: 0.00
+		lineageTag: cca67777-92bf-546a-b96d-1ad3b1931a0a
+		summarizeBy: none
+		sourceColumn: rating_gap
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ana_rating_confounding = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([BillingProject="jda-k1"]),
+				    #"jda-k1" = Source{[Name="jda-k1"]}[Data],
+				    Dan_Shopee_mart_Schema = #"jda-k1"{[Name="Dan_Shopee_mart",Kind="Schema"]}[Data],
+				    ana_rating_confounding_Table = Dan_Shopee_mart_Schema{[Name="ana_rating_confounding",Kind="Table"]}[Data]
+				in
+				    ana_rating_confounding_Table

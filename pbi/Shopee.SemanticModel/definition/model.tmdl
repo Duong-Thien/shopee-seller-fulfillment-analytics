@@ -37,6 +37,11 @@ ref table dim_campaign
 ref table ana_sla_simulation
 ref table ana_seller_scorecard
 ref table ana_seller_month
+ref table ana_category_mix
+ref table ana_campaign_promo
+ref table ana_customer_orders
+ref table ana_commercial_checks
+ref table ana_rating_confounding
 ref table _Measures
 ref table Glossary
 ref table Actions
