@@ -1,0 +1,12 @@
+# Profile giả cho CI: không có credentials, chỉ dùng cho dbt parse / docs generate --no-compile.
+# Không lệnh nào trong CI kết nối BigQuery.
+shopee:
+  target: ci
+  outputs:
+    ci:
+      type: bigquery
+      method: oauth
+      project: ci-placeholder
+      dataset: Dan_Shopee_staging
+      location: US
+      threads: 1

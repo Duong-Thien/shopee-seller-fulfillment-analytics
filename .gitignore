@@ -9,6 +9,7 @@ client_secret*.json
 *_key.json
 jda-k1*.json
 profiles.yml
+!ci/profiles.yml
 .env
 
 # ---- Data & course materials (not redistributable) ----
@@ -25,6 +26,7 @@ __pycache__/
 dbt/target/
 dbt/logs/
 dbt/.user.yml
+ci/.user.yml
 dbt_packages/
 dbt/dbt_packages/
 logs/

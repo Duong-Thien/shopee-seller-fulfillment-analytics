@@ -1,8 +1,10 @@
 # Shopee Seller Performance & Fulfillment — Analytics Engineering project
 
+**[dbt docs & lineage](https://duong-thien.github.io/shopee-seller-fulfillment-analytics/)** (models, columns, tests, lineage graph)
+
 > ⚠️ **Synthetic simulated data.** All sellers, customers, carriers and numbers are generated for training purposes. Nothing here describes real Shopee operations.
 
-**Stack:** Python · BigQuery · dbt (130 tests) · Power BI (PBIP, generated from code) · Git
+**Stack:** Python · BigQuery · dbt (167 tests) · Power BI (PBIP, generated from code) · Git
 
 **Business question:** which sellers, carriers and routes degrade delivery service, and what do shopping events do to orders, delivery and cash? Users: Head of Operations, Seller Management, Commercial.
 
@@ -76,6 +78,14 @@ PYTHONUTF8=1 dbt build                        # models + ana_* tables + tests (r
 PYTHONUTF8=1 dbt build --vars '{dry: true}'   # tests only, every model ephemeral, writes nothing
 cd .. && python python/10_analysis.py         # optional: print key results (read-only)
 python python/20_build_pbi.py                 # model + report files; then open pbi/Shopee.pbip and Refresh
+```
+
+## dbt docs (GitHub Pages)
+
+`.github/workflows/dbt-docs.yml` publishes the dbt docs site on every push to `main` without connecting to BigQuery: `dbt parse` + `dbt docs generate --no-compile --empty-catalog` with a placeholder profile (`ci/profiles.yml`, no credentials), then the column catalog committed at `docs/dbt/catalog.json` is copied in. After changing model columns, refresh the catalog on a machine with BigQuery access:
+
+```bash
+cd dbt && PYTHONUTF8=1 dbt docs generate --no-compile && cp target/catalog.json ../docs/dbt/catalog.json
 ```
 
 ## BigQuery storage & expiration (sandbox)
