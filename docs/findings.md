@@ -46,7 +46,7 @@ Mỗi đơn trễ (5.041, gồm backlog) được gán vào **đúng 1 nhóm**, 
 ### H1 — Carrier_B gãy từ 01/04: đơn giao tới Binh Duong và Can Tho trễ 93%, so với 6–7% trước đó
 **Bằng chứng**
 - Late rate tuần của Carrier_B (cohort đặt): 3–5% ở tuần thường T1–T3 → **34–42%** từ tuần 30/03. Carrier_A và SPX ở tuần thường chỉ lên ~6–10% (`ana_carrier_weekly`).
-- Trên cùng tuyến, Carrier_B trước và sau 01/04: tới **Binh Duong 5,9% → 93,8%**, tới **Can Tho 6,8% → 93,3%**. Các tỉnh khác: 3,5–6,8% → 7–12%, ngang Carrier_A trên cùng tỉnh (`ana_carrier_route_month`).
+- Trên cùng tuyến, Carrier_B trước 01/04 so với từ tuần 30/03 (cohort đặt, gồm backlog): tới **Binh Duong 5,9% → 93,8%**, tới **Can Tho 6,8% → 93,3%**. Tính đúng từ 01/04 thì là 94,6% và 95,3%; số 93% dùng trong slide là ước lượng thận trọng. Các tỉnh khác: 3,5–6,8% → 7–12%, ngang Carrier_A trên cùng tỉnh (`ana_carrier_route_month`).
 - Ngày gãy: đơn đặt ngày 31/03 trễ 0%, ngày 01/04 trễ 90%, từ 03/04 trễ 100%. Transit median trên các tuyến này tăng từ **49h lên 145h**, còn thời gian seller xử lý không đổi. Vậy vấn đề nằm ở hãng vận chuyển, không ở seller.
 - Nhóm (a) trong phân rã: **1.530 đơn trễ (30%)**.
 

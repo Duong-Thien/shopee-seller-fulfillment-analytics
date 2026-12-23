@@ -76,6 +76,8 @@ docs/     findings · data quality report · images
 
 ## How to rerun
 
+> The 9 source CSVs (`data_raw/`) are course material and are **not included** in this repo. To rerun from scratch, place them in `data_raw/` first. Without them, everything from `dbt/` onward can still be read, linted and parsed (see CI), and the results are in `docs/` and the PDFs.
+
 ```bash
 python python/01_load_raw.py                 # load raw (WRITE_TRUNCATE)
 cd dbt
