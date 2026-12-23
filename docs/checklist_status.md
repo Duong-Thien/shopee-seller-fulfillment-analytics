@@ -10,7 +10,7 @@ Mọi mục còn lại đều ✅, trừ 3 mục cần Thiên hoặc mentor:
 2. **14.4 Luyện trình bày 7–10 phút**: theo kịch bản `docs/qa_phan_bien.md`, tự bấm giờ, trả lời được grain, KPI, join, A < B mà không nhìn tài liệu.
 3. **15.x CV**: chốt bullet trong `docs/cv_bullets.md` sau khi mentor review.
 
-Việc kỹ thuật cuối: export slide và dashboard ra PDF vào `docs/`, chụp lại ảnh 8 trang cho README (sau việc 14).
+Việc kỹ thuật: xong hết. PDF slide và dashboard (8 trang mỗi file) ở `docs/`, ảnh 8 trang trong README, dbt docs trên GitHub Pages.
 
 ## Chi tiết
 
@@ -42,11 +42,11 @@ Việc kỹ thuật cuối: export slide và dashboard ra PDF vào `docs/`, ch�
 | 11.3–11.6 | Phạm vi ảnh hưởng, cơ cấu tuyến, giới hạn, dữ liệu cần thêm | ✅ | Root-cause split, heatmap, Glossary Limitations |
 | 12.1, 12.5 | Trang Action, KPI theo dõi có baseline/cửa sổ/guardrail | ✅ | Trang Action (5 action: người phụ trách, baseline, cửa sổ đo, guardrail) |
 | 12.2–12.4, 12.6 | Số liệu → vấn đề → action, ưu tiên theo tác động, bằng chứng vs giả thuyết | ✅ | Executive, slide 4–8 |
-| 13.1–13.4, 13.7 | Overview → detail, chart đúng mục đích, màu, đơn vị | ✅ | 8 trang, theme riêng, tiêu đề là kết luận |
+| 13.1–13.4, 13.7 | Overview → detail, chart đúng mục đích, màu, đơn vị | ✅ | 8 trang (ảnh `docs/img/01…08`), theme riêng, tiêu đề là kết luận |
 | 13.5–13.6 | Slicer, trường hợp không có data | ✅ | Slicer không trùng nghĩa (cả trang = tháng đặt), ghi rõ visual không bị lọc; reset = S1; BLANK thay vì 0 giả |
 | 13.8 | Đối soát ≥5 KPI | ✅ | `docs/kpi_reconciliation.md`: 6 KPI × 3 phạm vi, DAX = SQL |
-| 14.1–14.3 | 6–8 slide, bằng chứng, synthetic trang đầu | ✅ | Slide deck 8 trang |
+| 14.1–14.3 | 6–8 slide, bằng chứng, synthetic trang đầu | ✅ | `docs/Shopee_slides.pdf` (8 trang); dashboard export `docs/Shopee_dashboard.pdf` |
 | 14.5 | Câu hỏi phản biện | ✅ | `docs/qa_phan_bien.md`: 8 rủi ro phân tích và cách chặn, trả lời ngắn (grain, 14 KPI, join, A < B) |
 | 14.4 | Luyện trình bày 7–10 phút | 🟡 | Việc của Thiên; kịch bản 8 slide ~9 phút trong `docs/qa_phan_bien.md` |
 | 14.6 | Nộp SQL, Python, PBIP, slide chạy lại được | ✅ | Đủ trong repo; 21 bảng `ana_*` là model dbt (`dbt/models/marts/analysis/`), `dbt build` tạo lại toàn bộ |
-| 15.x | CV, README, link | 🟡 | Việc của Thiên: `docs/cv_bullets.md` (đã cập nhật H3, 8 trang), README, `docs/HOW_TO_REVIEW.md`; chờ mentor review |
+| 15.x | CV, README, link | 🟡 | Việc của Thiên: `docs/cv_bullets.md` (đã cập nhật H3, 8 trang), README (ảnh 8 trang, link PDF, link dbt docs https://duong-thien.github.io/shopee-seller-fulfillment-analytics/), `docs/HOW_TO_REVIEW.md`; chờ mentor review |

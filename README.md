@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Duong-Thien/shopee-seller-fulfillment-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/Duong-Thien/shopee-seller-fulfillment-analytics/actions/workflows/ci.yml)
 
-**[dbt docs & lineage](https://duong-thien.github.io/shopee-seller-fulfillment-analytics/)** (models, columns, tests, lineage graph)
+**[dbt docs & lineage](https://duong-thien.github.io/shopee-seller-fulfillment-analytics/)** (models, columns, tests, lineage graph) · **[Slides (PDF)](docs/Shopee_slides.pdf)** · **[Dashboard (PDF)](docs/Shopee_dashboard.pdf)**
 
 > ⚠️ **Synthetic simulated data.** All sellers, customers, carriers and numbers are generated for training purposes. Nothing here describes real Shopee operations.
 
@@ -45,10 +45,14 @@ Model ([`docs/model.md`](docs/model.md): ER diagram, dim/fact classification, fi
 
 ## Dashboard
 
+**PDF:** [dashboard, 8 pages](docs/Shopee_dashboard.pdf) · [slides, 8 pages](docs/Shopee_slides.pdf)
+
 | | |
 |---|---|
-| ![Contents](docs/img/01_contents.jpg) | ![Fulfillment](docs/img/03_fulfillment.jpg) |
-| ![Seller](docs/img/04_seller.jpg) | ![Campaign & cash](docs/img/05_campaign_cash.jpg) |
+| ![Contents](docs/img/01_contents.jpg) | ![Executive overview](docs/img/02_executive.jpg) |
+| ![Fulfillment](docs/img/03_fulfillment.jpg) | ![Seller](docs/img/04_seller.jpg) |
+| ![Campaign & cash](docs/img/05_campaign_cash.jpg) | ![Commercial & customer](docs/img/06_commercial.jpg) |
+| ![Action](docs/img/07_action.jpg) | ![Glossary](docs/img/08_glossary.jpg) |
 
 8 pages: Contents · Executive overview · Fulfillment (month and carrier slicers) · Seller · Campaign & cash · Commercial & customer · Action · Glossary.
 Every visual title is a conclusion with its number. A Glossary page defines numerator, denominator and scope for each metric.
