@@ -111,7 +111,7 @@ base as (
     left join it using (order_id)
 ),
 
--- Repeat 30 ngày (cohort first delivered) — định nghĩa Thiên duyệt 18/12/2026:
+-- Repeat 30 ngày (cohort first delivered) — định nghĩa chốt 18/12/2026:
 --   t0 = delivered_at SỚM NHẤT của khách (đơn được giao đầu tiên);
 --   đủ điều kiện quan sát khi t0 + 30 ngày <= snapshot;
 --   repeat = khách có đơn KHÁC, không cancelled, đặt (ordered_at) trong (t0, t0 + 30 ngày].

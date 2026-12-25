@@ -36,9 +36,3 @@ logs/
 pbi/**/.pbi/cache.abf
 pbi/**/localSettings.json
 
-# ---- Local working notes (not part of the project) ----
-CLAUDE.md
-docs/BRIEF_*.md
-docs/FEEDBACK.md
-docs/STATUS.md
-docs/cv_bullets.md

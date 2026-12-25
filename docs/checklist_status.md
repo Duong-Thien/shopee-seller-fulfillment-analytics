@@ -2,9 +2,9 @@
 
 Ký hiệu: ✅ đạt · 🟡 một phần · ⬜ chưa làm. Minh chứng là đường dẫn trong repo.
 
-## Còn lại: chỉ Thiên làm được
+## Còn lại
 
-Mọi mục còn lại đều ✅, trừ 3 mục cần Thiên hoặc mentor:
+Mọi mục đều ✅, trừ 3 mục còn mở:
 
 1. **1.6 Mentor review đề cương**: gửi `docs/de_cuong.md` cùng bản v1 (đã ghi chú trong đề cương).
 2. **14.4 Luyện trình bày 7–10 phút**: theo kịch bản `docs/qa_phan_bien.md`, tự bấm giờ, trả lời được grain, KPI, join, A < B mà không nhìn tài liệu.
@@ -19,7 +19,7 @@ Việc kỹ thuật: xong hết. PDF slide và dashboard (8 trang mỗi file) �
 | 1.1–1.3 | Mục tiêu, ≥3 quyết định, 6–9 câu hỏi | ✅ | `docs/de_cuong.md` (4 quyết định, 9 câu × nguồn × mẫu số) |
 | 1.4 | Kỳ, snapshot, timezone | ✅ | README, Glossary; `DATETIME` giờ VN |
 | 1.5 | Ghi synthetic | ✅ | README, footer mọi trang dashboard, slide |
-| 1.6 | Mentor review đề cương | 🟡 | Việc của Thiên: gộp vào review bản v1, gửi kèm `docs/de_cuong.md` |
+| 1.6 | Mentor review đề cương | 🟡 | Gộp vào review bản v1, gửi kèm `docs/de_cuong.md` |
 | 2.1–2.6 | Grain, dictionary, PK/FK, dim/fact, đơn vị | ✅ | `dbt/models/staging/_sources.yml` (unique, not_null, relationships), README mục Architecture |
 | 2.7 | Vẽ lại model | ✅ | `docs/model.md`: erDiagram, đường lọc, role-playing date |
 | 3.1–3.7 | Số dòng, PK, missing, orphan, range, thứ tự thời gian, join | ✅ | `dbt/analyses/qa_01…07`, `dbt/tests/`, 167 test pass |
@@ -47,6 +47,6 @@ Việc kỹ thuật: xong hết. PDF slide và dashboard (8 trang mỗi file) �
 | 13.8 | Đối soát ≥5 KPI | ✅ | `docs/kpi_reconciliation.md`: 6 KPI × 3 phạm vi, DAX = SQL |
 | 14.1–14.3 | 6–8 slide, bằng chứng, synthetic trang đầu | ✅ | `docs/Shopee_slides.pdf` (8 trang); dashboard export `docs/Shopee_dashboard.pdf` |
 | 14.5 | Câu hỏi phản biện | ✅ | `docs/qa_phan_bien.md`: 8 rủi ro phân tích và cách chặn, trả lời ngắn (grain, 14 KPI, join, A < B) |
-| 14.4 | Luyện trình bày 7–10 phút | 🟡 | Việc của Thiên; kịch bản 8 slide ~9 phút trong `docs/qa_phan_bien.md` |
+| 14.4 | Luyện trình bày 7–10 phút | 🟡 | Kịch bản 8 slide ~9 phút trong `docs/qa_phan_bien.md` |
 | 14.6 | Nộp SQL, Python, PBIP, slide chạy lại được | ✅ | Đủ trong repo; 21 bảng `ana_*` là model dbt (`dbt/models/marts/analysis/`), `dbt build` tạo lại toàn bộ |
-| 15.x | CV, README, link | 🟡 | Việc của Thiên: CV giữ ngoài repo, README (ảnh 8 trang, link PDF, link dbt docs https://duong-thien.github.io/shopee-seller-fulfillment-analytics/), `docs/HOW_TO_REVIEW.md`; chờ mentor review |
+| 15.x | CV, README, link | 🟡 | CV giữ ngoài repo, README (ảnh 8 trang, link PDF, link dbt docs https://duong-thien.github.io/shopee-seller-fulfillment-analytics/), `docs/HOW_TO_REVIEW.md`; chờ mentor review |

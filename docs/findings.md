@@ -35,9 +35,9 @@ Mỗi đơn trễ (5.041, gồm backlog) được gán vào **đúng 1 nhóm**, 
 ### H2 — 62% đơn trễ là đơn nội tỉnh; đổi SLA nội tỉnh từ 3 lên 4 ngày giảm 2.123 đơn trễ (late rate chung 10,6% → 6,1%)
 **Bằng chứng** (`ana_sla_simulation`, KPI chính trên đơn delivered)
 - 3.108 / 4.985 đơn trễ (**62,3%**) là đơn nội tỉnh, trong khi nội tỉnh chỉ chiếm 17% số vận đơn.
-- Late rate nội tỉnh 37,4% vs liên tỉnh 1,6% (loại phần gãy của Carrier_B). Transit hai nhóm như nhau: median **49,7h vs 49,8h**, P90 72,0h vs 72,6h. Thời gian xử lý cũng như nhau: 13,8h vs 13,5h.
+- Late rate nội tỉnh 37,5% vs liên tỉnh 1,6% (loại phần gãy của Carrier_B). Transit hai nhóm như nhau: median **49,7h vs 49,8h**, P90 72,0h vs 72,6h. Thời gian xử lý cũng như nhau: 13,8h vs 13,5h.
 - SLA cam kết: nội tỉnh đúng **3 ngày**, liên tỉnh đúng **5 ngày** cho mọi đơn (QA `qa_03`). Lead time P90 nội tỉnh là 95,1h (≈ 4,0 ngày), vượt hạn 72h.
-- Mô phỏng SLA nội tỉnh **4 ngày**, giữ nguyên mọi thứ khác: số đơn trễ giảm **2.123** (4.985 → 2.862), **late rate chung 10,62% → 6,10%**. Late rate nội tỉnh còn 9,3% (loại phần gãy Carrier_B).
+- Mô phỏng SLA nội tỉnh **4 ngày**, giữ nguyên mọi thứ khác: số đơn trễ giảm **2.123** (4.985 → 2.862), **late rate chung 10,62% → 6,10%**. Late rate nội tỉnh còn 9,6% (loại phần gãy Carrier_B).
 - **Trade-off**: hứa giao lâu hơn có thể làm giảm conversion lúc khách đặt hàng. Data này không có lượt xem hay giỏ hàng bị bỏ nên **không đo được** tác động đó. Con số trên chỉ là phần trễ giảm được, không phải lợi ích ròng.
 
 **Đề xuất**: A/B test SLA nội tỉnh 4 ngày ở 1–2 thành phố, đo cả late rate lẫn conversion. Nếu Commercial muốn giữ cam kết 3 ngày thì phải rút ngắn transit nội tỉnh, vì hiện transit nội tỉnh không nhanh hơn liên tỉnh.
