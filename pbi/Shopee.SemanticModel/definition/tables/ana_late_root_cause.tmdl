@@ -11,10 +11,10 @@ table ana_late_root_cause
 
 	column root_cause
 		dataType: string
-		sortByColumn: sort_order
 		lineageTag: e3170ef2-a543-46a0-95b8-c144ab918298
 		summarizeBy: none
 		sourceColumn: root_cause
+		sortByColumn: sort_order
 
 		annotation SummarizationSetBy = Automatic
 
@@ -29,9 +29,9 @@ table ana_late_root_cause
 
 	column pct_of_late
 		dataType: double
-		summarizeBy: none
 		formatString: 0.0%
 		lineageTag: 0ce3cd41-2888-4366-ab90-4f17256f3e1b
+		summarizeBy: none
 		sourceColumn: pct_of_late
 
 		annotation SummarizationSetBy = Automatic
@@ -40,18 +40,18 @@ table ana_late_root_cause
 
 	column sort_order
 		dataType: int64
-		summarizeBy: none
 		formatString: 0
 		lineageTag: 1912e406-1ed2-4add-918b-1c00087b37f5
+		summarizeBy: none
 		sourceColumn: sort_order
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Cause' = SWITCH ( ana_late_root_cause[root_cause_code], "a", "Carrier_B → Binh Duong/Can Tho (from 01/04)", "b", "Intra-city SLA 3 days", "c", "18 slow sellers, processing > P90", "d", "Campaign day", "Other" )
+	column Cause = SWITCH ( ana_late_root_cause[root_cause_code], "a", "Carrier_B → Binh Duong/Can Tho (from 01/04)", "b", "Intra-city SLA 3 days", "c", "18 slow sellers, processing > P90", "d", "Campaign day", "Other" )
 		dataType: string
-		sortByColumn: sort_order
 		lineageTag: 044ae2e6-6074-5cf4-977f-c0d26a537da0
 		summarizeBy: none
+		sortByColumn: sort_order
 
 		annotation SummarizationSetBy = Automatic
 

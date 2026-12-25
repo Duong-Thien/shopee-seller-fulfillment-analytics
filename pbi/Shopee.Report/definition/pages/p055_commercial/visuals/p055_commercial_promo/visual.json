@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "p055_commercial_promo",
   "position": {
     "x": 648,
@@ -123,40 +123,9 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Every campaign: 8% discount and ~19.7k VND shipping subsidy per order (66% of the fee); normal days 1.5%, none'"
-                }
-              }
-            },
-            "titleWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "total": [
         {
@@ -290,6 +259,124 @@
           }
         }
       ]
-    }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Every campaign: 8% discount and ~19.7k VND shipping subsidy per order (66% of the fee); normal days 1.5%, none'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "579adfd9c657e6666023",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ana_campaign_promo"
+              }
+            },
+            "Property": "campaign"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "7344c0cd02e34bea5050",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ana_campaign_promo"
+              }
+            },
+            "Property": "orders_per_day"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "36ddcf43e94c46c18edb",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ana_campaign_promo"
+              }
+            },
+            "Property": "discount_rate"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "afc7f060839daabd88b6",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ana_campaign_promo"
+              }
+            },
+            "Property": "subsidy_per_order_vnd"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f994e35a5d0960c3a228",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ana_campaign_promo"
+              }
+            },
+            "Property": "subsidy_share_of_fee"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "c152e8189a919aa898eb",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ana_campaign_promo"
+              }
+            },
+            "Property": "cancellation_rate"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

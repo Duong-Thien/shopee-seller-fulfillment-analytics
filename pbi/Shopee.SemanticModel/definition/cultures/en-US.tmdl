@@ -261,7 +261,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Processing P90 (h)": {
+			          "P90 proc. (h)": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -282,7 +282,7 @@ cultureInfo en-US
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "Overdue backlog": {
+			          "Overdue": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -1392,19 +1392,7 @@ cultureInfo en-US
 			          "ConceptualProperty": "note"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Note": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "ana_customer_orders.orders_per_customer": {
 			      "Definition": {
@@ -1900,6 +1888,27 @@ cultureInfo en-US
 			      "Terms": [
 			        {
 			          "Carrier": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ana_commercial_checks.note_short": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "ana_commercial_checks",
+			          "ConceptualProperty": "Note short"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Note": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

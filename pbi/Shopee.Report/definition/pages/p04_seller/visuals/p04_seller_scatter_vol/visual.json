@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "p04_seller_scatter_vol",
   "position": {
     "x": 24,
@@ -28,6 +28,7 @@
               },
               "queryRef": "ana_seller_scorecard.Seller display",
               "nativeQueryRef": "Seller",
+              "active": true,
               "displayName": "Seller"
             }
           ]
@@ -71,6 +72,7 @@
               },
               "queryRef": "Sum(ana_seller_scorecard.n_delivered)",
               "nativeQueryRef": "Delivered orders",
+              "active": true,
               "displayName": "Delivered orders"
             }
           ]
@@ -101,36 +103,6 @@
         }
       }
     },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'18 slow sellers run 24–30% late at the same volume as everyone else (8.7%); all of it from April'"
-                }
-              }
-            },
-            "titleWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "dataPoint": [
         {
@@ -216,6 +188,106 @@
           }
         }
       ]
-    }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'18 slow sellers run 24–30% late at the same volume as everyone else (8.7%); all of it from April'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "25911ab261cb0490b103",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ana_seller_scorecard"
+              }
+            },
+            "Property": "Seller display"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "7094abfdc9105a08a9e3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ana_seller_scorecard"
+              }
+            },
+            "Property": "Seller Group"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "3fb1cce3626909815835",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ana_seller_scorecard"
+                  }
+                },
+                "Property": "n_delivered"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b47557175bb0b0e884e2",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ana_seller_scorecard"
+                  }
+                },
+                "Property": "late_rate"
+              }
+            },
+            "Function": 1
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

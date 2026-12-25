@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "p055_commercial_rating",
   "position": {
     "x": 440,
@@ -93,40 +93,9 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Late orders score 1.4–1.8★ lower inside every category, seller group and route type'"
-                }
-              }
-            },
-            "titleWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "total": [
         {
@@ -232,6 +201,96 @@
           }
         }
       ]
-    }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Late orders score 1.4–1.8★ lower inside every category, seller group and route type'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "cf650a184ebedac116e4",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ana_rating_confounding"
+              }
+            },
+            "Property": "segment_label"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ff5a2ca90e2b02260095",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ana_rating_confounding"
+              }
+            },
+            "Property": "avg_rating_on_time"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "54767b0d64492de01cad",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ana_rating_confounding"
+              }
+            },
+            "Property": "avg_rating_late"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "329a8f957b10cc0d35b5",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ana_rating_confounding"
+              }
+            },
+            "Property": "rating_gap"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }
