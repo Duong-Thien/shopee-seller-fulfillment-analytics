@@ -28,11 +28,13 @@ Late = delivered after `promised_at`; overall late rate **10.6%** (4,985 / 46,91
 
 **Reviewing this project?** Start with [`docs/HOW_TO_REVIEW.md`](docs/HOW_TO_REVIEW.md).
 
+**Language:** this README, the dashboard, the slides and the dbt docs are in English. The detailed write-ups in `docs/` (findings, data quality, model, KPI reconciliation) are in Vietnamese, the language of the course.
+
 ## Architecture
 
 ```mermaid
 flowchart LR
-    A[9 CSV files<br/>~300k rows] -->|python/01_load_raw.py<br/>translate, type, validate| B[(BigQuery<br/>Dan_Shopee_raw)]
+    A[9 CSV files<br/>~300k rows] -->|python/01_load_raw.py<br/>map labels, type, validate| B[(BigQuery<br/>Dan_Shopee_raw)]
     B -->|dbt staging<br/>views| C[(Dan_Shopee_staging)]
     C -->|dbt intermediate + marts<br/>dims, facts| D[(Dan_Shopee_mart)]
     D -->|dbt marts/analysis<br/>root cause, scenarios, Wilson CI| E[ana_* tables]
@@ -60,7 +62,7 @@ KPIs are reconciled DAX vs SQL under the same filters in [`docs/kpi_reconciliati
 
 ## Pipeline
 
-CSV → `python/01_load_raw.py` (translate values to English, enforce types, load) → BigQuery `Dan_Shopee_raw`
+CSV → `python/01_load_raw.py` (map Vietnamese source labels to English through `mappings/value_mapping.csv`, checked in both directions; enforce types; load) → BigQuery `Dan_Shopee_raw`
 → **dbt** (`staging` views → `intermediate` → `marts` tables → `marts/analysis`: 21 `ana_*` tables; 167 tests incl. reconciliation of every `ana_*` total against `fct_orders`) → Power BI (PBIP, Import mode).
 
 All analysis logic is SQL in dbt: Wilson 95% CI (`macros/wilson.sql`), exact median/P90 (`percentile_cont`), minimum-sample ranking of sellers and routes, mutually exclusive root-cause groups and the Q9 scenarios. Thresholds are dbt vars in `dbt_project.yml`. `python/10_analysis.py` only prints a read-only summary.
@@ -71,7 +73,9 @@ All analysis logic is SQL in dbt: Wilson 95% CI (`macros/wilson.sql`), exact med
 python/   01_load_raw.py · 10_analysis.py (read-only summary) · 20_build_pbi.py (Power BI model + report as code)
 dbt/      staging · intermediate · marts · marts/analysis (ana_*), sources and tests
 pbi/      Shopee.pbip (open in Power BI Desktop) · theme/
-docs/     findings · data quality report · images
+ci/       placeholder dbt profile for CI (no credentials)
+mappings/ value_mapping.csv (Vietnamese source label → English)
+docs/     findings · data quality · model · KPI reconciliation · review guide · PDFs · images
 ```
 
 ## How to rerun

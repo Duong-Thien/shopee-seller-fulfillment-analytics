@@ -8,7 +8,7 @@ Mọi mục còn lại đều ✅, trừ 3 mục cần Thiên hoặc mentor:
 
 1. **1.6 Mentor review đề cương**: gửi `docs/de_cuong.md` cùng bản v1 (đã ghi chú trong đề cương).
 2. **14.4 Luyện trình bày 7–10 phút**: theo kịch bản `docs/qa_phan_bien.md`, tự bấm giờ, trả lời được grain, KPI, join, A < B mà không nhìn tài liệu.
-3. **15.x CV**: chốt bullet trong `docs/cv_bullets.md` sau khi mentor review.
+3. **15.x CV**: chốt CV (giữ ngoài repo) sau khi mentor review.
 
 Việc kỹ thuật: xong hết. PDF slide và dashboard (8 trang mỗi file) ở `docs/`, ảnh 8 trang trong README, dbt docs trên GitHub Pages.
 
@@ -49,4 +49,4 @@ Việc kỹ thuật: xong hết. PDF slide và dashboard (8 trang mỗi file) �
 | 14.5 | Câu hỏi phản biện | ✅ | `docs/qa_phan_bien.md`: 8 rủi ro phân tích và cách chặn, trả lời ngắn (grain, 14 KPI, join, A < B) |
 | 14.4 | Luyện trình bày 7–10 phút | 🟡 | Việc của Thiên; kịch bản 8 slide ~9 phút trong `docs/qa_phan_bien.md` |
 | 14.6 | Nộp SQL, Python, PBIP, slide chạy lại được | ✅ | Đủ trong repo; 21 bảng `ana_*` là model dbt (`dbt/models/marts/analysis/`), `dbt build` tạo lại toàn bộ |
-| 15.x | CV, README, link | 🟡 | Việc của Thiên: `docs/cv_bullets.md` (đã cập nhật H3, 8 trang), README (ảnh 8 trang, link PDF, link dbt docs https://duong-thien.github.io/shopee-seller-fulfillment-analytics/), `docs/HOW_TO_REVIEW.md`; chờ mentor review |
+| 15.x | CV, README, link | 🟡 | Việc của Thiên: CV giữ ngoài repo, README (ảnh 8 trang, link PDF, link dbt docs https://duong-thien.github.io/shopee-seller-fulfillment-analytics/), `docs/HOW_TO_REVIEW.md`; chờ mentor review |
